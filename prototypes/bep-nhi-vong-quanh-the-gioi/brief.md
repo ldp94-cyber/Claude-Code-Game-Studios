@@ -7,6 +7,8 @@
 
 > After play: Test lại các chữ không lỗi, thêm agent âm thanh sinh động, thêm các agent làm chỉnh chu chạy test
 
+> After play: Hiệu ứng hình ảnh quá đơn điệu, là chi tiết và tốt nhất
+
 **Pitch:** Bé làm đầu bếp nhí, tự tay thái, xào, hấp, lắc, rót hơn 1.000 món ăn và thức uống để đãi những vị khách thú dễ thương trên hành trình từ châu Á sang châu Âu.
 
 **Genre:** nấu ăn bằng thao tác tay *(guessed)*
@@ -20,7 +22,7 @@
 **Intent:** soft or no failure *(provisional)*
 
 ## Look and references
-- Look: hoạt hình rực rỡ, hình bo tròn, viền nâu ấm. Bếp gỗ mật ong và gạch xanh bạc hà làm nền, món ăn có màu tươi nhất màn hình. Mọi hình đều được vẽ, không dùng emoji. *(guessed)*
+- Look: hoạt hình rực rỡ, hình bo tròn, viền nâu ấm. Mặt bếp gỗ mật ong; mỗi nước một căn bếp riêng (gạch, rèm, dây treo, thắng cảnh ngoài cửa sổ). Mọi hình có khối sáng tối, món ăn có màu tươi nhất màn hình. Mọi hình đều được vẽ, không dùng emoji. *(guessed)*
 - Signature: cái nồi có khuôn mặt, đổi nét mặt theo việc bé đang làm *(guessed)*
 - References: Cooking Mama (mỗi bước là một thao tác nhỏ), Toca Kitchen (không thua, khách phản ứng vui) *(guessed)*
 - View: 2D · Camera: đứng yên, nhìn cận mặt bếp *(provisional)*
@@ -48,11 +50,13 @@ Không thua, không bị giục giờ, khách luôn chờ. Từ khoảng món th
 - [x] Sổ sưu tập, tìm món theo nước *(guessed)*
 - [x] Hướng dẫn bằng hình, đọc tên món bằng giọng nói nếu máy có giọng tiếng Việt, tự lưu tiến trình *(guessed)*
 - [x] Âm thanh sinh động: mỗi thao tác một tiếng riêng, nhạc nền theo từng vùng, tiếng kêu của 10 bạn thú
+- [x] 28 căn bếp theo nước, bản đồ quả cầu thắng cảnh, hiệu ứng riêng cho từng thao tác, tự giảm khi máy chậm
 
 ## Keep
 -
 
 ## Avoid
+- "Hiệu ứng hình ảnh quá đơn điệu" *(you said)*
 - Tên, nhân vật và hình ảnh của Cooking Mama hay Toca Kitchen
 
 ## Out of scope

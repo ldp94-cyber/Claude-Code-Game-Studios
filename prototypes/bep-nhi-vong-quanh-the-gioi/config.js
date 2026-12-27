@@ -37,6 +37,11 @@ window.CONFIG = {
   shapeTime: { value: 1.4, min: 0.5, max: 4, step: 0.1 },            // giây nặn tới vòng
   blendTime: { value: 2.8, min: 1, max: 8, step: 0.1 },
   tolerance: { value: 1, min: 0.4, max: 2.5, step: 0.05 },           // độ rộng lượng của mọi vùng xanh
+  // Hình ảnh
+  fxLevel: { value: 1, min: 0, max: 1, step: 0.05 },                 // độ dày hiệu ứng; máy chậm tự giảm thêm
+  fxParticles: { value: 260, min: 40, max: 600, step: 10 },          // số hạt nhiều nhất cùng lúc
+  shakeAmount: { value: 1, min: 0, max: 2, step: 0.1 },              // rung và phóng nhẹ màn hình
+  wipeTime: { value: 0.55, min: 0, max: 1.5, step: 0.05 },           // giây chuyển cảnh
   // Âm thanh
   sfxGain: { value: 0.62, min: 0, max: 1.5, step: 0.02 }, // tiếng bếp, trước bộ nén
   musicGain: { value: 3.2, min: 0, max: 6, step: 0.1 }, // nhân với musicVolume

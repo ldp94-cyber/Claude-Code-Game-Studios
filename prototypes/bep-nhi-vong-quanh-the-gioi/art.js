@@ -14,16 +14,53 @@ const lum = c => { const [r, v, b] = hex(c); return r * 0.3 + v * 0.59 + b * 0.1
 let LK = 1;                         // hệ số nét viền: hình phóng to vẫn giữ nét vừa mắt
 
 // ---- Bút vẽ -------------------------------------------------------------------------------
-function paint(fill, lw = 4) { if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw * LK; g.strokeStyle = LINE; g.lineJoin = g.lineCap = 'round'; g.stroke(); } }
-function E(x, y, rx, ry, fill, lw = 4, rot = 0) { g.beginPath(); g.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, TAU); paint(fill, lw); }
-function R(x, y, w, h, r, fill, lw = 4) { g.beginPath(); g.roundRect(x, y, w, h, r); paint(fill, lw); }
-function L(pts, col, lw = 4) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.lineWidth = lw > 5 ? lw : lw * LK; g.strokeStyle = col || LINE; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
-function C(d, fill, lw = 4) { const p = new Path2D(d); if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw * LK; g.strokeStyle = LINE; g.lineJoin = g.lineCap = 'round'; g.stroke(p); } }
+// Mọi hình có viền đều được tô khối: sáng ở góc trên trái, đậm dần xuống dưới. Dải màu dựng
+// trong ô 1x1 rồi phóng theo hình, nên mỗi màu chỉ tạo một lần.
+const UG = new Map();
+const shadeOf = c => { const [r, v, b] = hex(c), t = [r * 0.87, v * 0.68, b * 0.72]; return '#' + t.map(q => Math.round(q).toString(16).padStart(2, '0')).join(''); };
+const memo = fn => { const m = new Map(); return c => { let v = m.get(c); if (v === undefined) { if (m.size > 900) m.clear(); m.set(c, v = fn(c)); } return v; }; };
+const lineOf = memo(c => mix(LINE, shadeOf(c), lum(c) > 215 ? 0.12 : 0.26));   // viền ngả theo màu của hình
+const tones = memo(c => { const L0 = lum(c), sh = shadeOf(c); return [light(c, L0 > 225 ? 0.6 : 0.4), light(c, 0.1), c, mix(c, sh, L0 > 225 ? 0.22 : 0.5), mix(c, sh, L0 > 225 ? 0.42 : 0.86)]; });
+function ug(kind, c) {
+  const k = kind + c; let q = UG.get(k); if (q) return q; if (UG.size > 1200) UG.clear(); const [hi, a, m, d, e] = tones(c);
+  if (kind === 'o') { q = g.createRadialGradient(-0.36, -0.46, 0.02, -0.1, -0.12, 1.16); q.addColorStop(0, hi); q.addColorStop(0.3, a); q.addColorStop(0.55, m); q.addColorStop(0.86, d); q.addColorStop(0.97, e); q.addColorStop(1, d); }
+  else if (kind === 'l') { q = g.createLinearGradient(0, -1, 0, 1); q.addColorStop(0, d); q.addColorStop(0.3, m); q.addColorStop(0.75, a); q.addColorStop(1, hi); }      // lòng đĩa, mặt nước: tối ở mép xa
+  else { q = g.createLinearGradient(-0.12, -1, 0.12, 1); q.addColorStop(0, hi); q.addColorStop(0.16, a); q.addColorStop(0.5, m); q.addColorStop(0.84, d); q.addColorStop(1, e); }
+  UG.set(k, q); return q;
+}
+const solidHex = c => typeof c === 'string' && c.length === 7 && c !== LINE;
+function paint(fill, lw = 4, x, y, w, h, kind) { // x, y, w, h: tâm và nửa cỡ của hình
+  if (fill) { if (kind && solidHex(fill)) { g.save(); g.translate(x, y); g.scale(w, h); g.fillStyle = ug(kind, fill); g.fill(); g.restore(); } else { g.fillStyle = fill; g.fill(); } }
+  if (lw) { g.lineWidth = lw * LK; g.strokeStyle = solidHex(fill) ? lineOf(fill) : LINE; g.lineJoin = g.lineCap = 'round'; g.stroke(); }
+}
+function E(x, y, rx, ry, fill, lw = 4, rot = 0) { rx = Math.max(0.1, rx); ry = Math.max(0.1, ry); g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, TAU); paint(fill, lw, x, y, rx, ry, lw && Math.min(rx, ry) > 6 ? rx > ry * 2.1 ? 'l' : 'o' : ''); }
+// Hình không viền nhưng vẫn tô khối: mặt dầu, mặt nước
+function EV(x, y, rx, ry, fill, kind = 'l') { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); paint(fill, 0, x, y, rx, ry, kind); }
+function R(x, y, w, h, r, fill, lw = 4) { g.beginPath(); g.roundRect(x, y, w, h, r); paint(fill, lw, x + w / 2, y + h / 2, Math.abs(w / 2) || 1, Math.abs(h / 2) || 1, lw && Math.min(w, h) > 9 ? 'r' : ''); }
+function L(pts, col, lw = 4) {
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.lineWidth = lw > 5 ? lw : lw * LK; g.strokeStyle = col || LINE; g.lineCap = g.lineJoin = 'round'; g.stroke();
+  if (lw > 11 && solidHex(col) && lum(col) < 245) { g.save(); g.translate(-lw * 0.16, -lw * 0.16); g.lineWidth = lw * 0.3; g.strokeStyle = tones(col)[0]; g.globalAlpha *= 0.75; g.stroke(); g.restore(); } // ống tròn: thêm vệt sáng
+}
+const PATHS = new Map();
+function pathOf(d) { // giữ lại nét và khung của mỗi hình để khỏi đọc lại chuỗi
+  let e = PATHS.get(d); if (e) return e; if (PATHS.size > 1500) PATHS.clear(); e = { p: new Path2D(d), b: null, q: new Map() };
+  if (/^[MLCQSZz\d\s.,e+-]+$/.test(d)) { const n = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i + 1 < n.length; i += 2) { const x = +n[i], y = +n[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (Math.min(x1 - x0, y1 - y0) > 12) e.b = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0]; }
+  PATHS.set(d, e); return e;
+}
+function C(d, fill, lw = 4) {
+  const e = pathOf(d);
+  if (fill) { let f = fill; if (e.b && lw && solidHex(fill)) { f = e.q.get(fill); if (!f) { const [x, y, w, h] = e.b, [hi, a, m, dk, en] = tones(fill); f = g.createRadialGradient(x - w * 0.24, y - h * 0.32, 0, x - w * 0.1, y - h * 0.12, Math.hypot(w, h) * 0.62); f.addColorStop(0, hi); f.addColorStop(0.28, a); f.addColorStop(0.52, m); f.addColorStop(0.82, dk); f.addColorStop(1, en); if (e.q.size > 8) e.q.clear(); e.q.set(fill, f); } } g.fillStyle = f; g.fill(e.p); }
+  if (lw) { g.lineWidth = lw * LK; g.strokeStyle = solidHex(fill) ? lineOf(fill) : LINE; g.lineJoin = g.lineCap = 'round'; g.stroke(e.p); }
+}
 function shine(x, y, rx, ry, rot = -0.5, a = 0.5) { g.globalAlpha *= a; E(x, y, rx, ry, '#ffffff', 0, rot); g.globalAlpha /= a; }
 function at(x, y, s, rot, fn) { g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(s, s); fn(); g.restore(); }
-function star(x, y, r, fill = '#ffcb2e', lw = 4) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.5 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); paint(fill, lw); }
+function star(x, y, r, fill = '#ffcb2e', lw = 4) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.5 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); paint(fill, lw, x, y, r, r, lw && r > 9 ? 'o' : ''); }
 function heart(x, y, s, fill = '#ff5c7a') { at(x, y, s, 0, () => C('M0 14 C-30 -6 -16 -26 0 -12 C16 -26 30 -6 0 14Z', fill)); }
-function shadow(x, y, rx, ry, a = 0.18) { g.globalAlpha *= a; E(x, y, rx, ry, '#4a1f10', 0); g.globalAlpha /= a; }
+let softShadow = null;
+function shadow(x, y, rx, ry, a = 0.18) { // bóng đổ mềm
+  if (!softShadow) { softShadow = g.createRadialGradient(0, 0, 0, 0, 0, 1); softShadow.addColorStop(0, 'rgba(66,24,14,1)'); softShadow.addColorStop(0.5, 'rgba(66,24,14,.78)'); softShadow.addColorStop(0.8, 'rgba(66,24,14,.25)'); softShadow.addColorStop(1, 'rgba(66,24,14,0)'); }
+  g.save(); g.globalAlpha *= Math.min(1, a * 1.7); g.translate(x, y); g.scale(rx * 1.18, ry * 1.4); g.fillStyle = softShadow; g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill(); g.restore();
+}
 
 // ---- Nguyên liệu: s = 1 cỡ khoảng 100 px ---------------------------------------------------
 const SHAPES = {
@@ -260,9 +297,9 @@ function drawGlass(t, fill, c, o = {}) { // fill 0..1
   const solid = t === 'cup' || t === 'mug';
   g.lineCap = 'round'; if (t === 'mug') { g.beginPath(); g.arc(50, 2, 24, -1.3, 1.3); g.lineWidth = 20; g.strokeStyle = LINE; g.stroke(); g.lineWidth = 12; g.strokeStyle = o.v || '#ff8f7a'; g.stroke(); }
   if (t === 'cup') { E(0, bot - 2, 84, 16, '#fffdf8'); g.beginPath(); g.arc(54, -6, 20, -1.4, 1.5); g.lineWidth = 17; g.strokeStyle = LINE; g.stroke(); g.lineWidth = 9; g.strokeStyle = o.v || '#8fd08a'; g.stroke(); }
-  if (solid) { glassShape(t, top, bot); paint(o.v || (t === 'mug' ? '#ff8f7a' : '#8fd08a')); g.globalAlpha *= 0.5; L([[-rt * 0.62, top + 28], [-rt * 0.52, bot - 20]], '#fff', 8); g.globalAlpha /= 0.5; E(0, top, rt, rt * 0.27, '#fffdf8'); if (fill > 0.05) E(0, top + 2 + (1 - fill) * 8, (rt - 8) * (0.7 + 0.3 * fill), rt * 0.2, c, 0); return; }
+  if (solid) { glassShape(t, top, bot); paint(o.v || (t === 'mug' ? '#ff8f7a' : '#8fd08a'), 4, 0, 0, rt, h / 2, 'o'); g.globalAlpha *= 0.5; L([[-rt * 0.62, top + 28], [-rt * 0.52, bot - 20]], '#fff', 8); g.globalAlpha /= 0.5; E(0, top, rt, rt * 0.27, '#fffdf8'); if (fill > 0.05) E(0, top + 2 + (1 - fill) * 8, (rt - 8) * (0.7 + 0.3 * fill), rt * 0.2, c, 0); return; }
   g.globalAlpha *= 0.55; glassShape(t, top, bot); paint('#e6f8fc', 0); g.globalAlpha /= 0.55;
-  if (fill > 0.01) { const y = bot - 6 - (h - 18) * fill; glassShape(t, y, bot - 5, 6); if (o.c2) { const q = g.createLinearGradient(0, y, 0, bot); q.addColorStop(0, c); q.addColorStop(0.55, c); q.addColorStop(1, o.c2); g.fillStyle = q; g.fill(); } else paint(c, 0); if (fill > 0.12) { glassShape(t, y, y + 7, 6); paint(light(c, 0.4), 0); } }
+  if (fill > 0.01) { const y = bot - 6 - (h - 18) * fill; glassShape(t, y, bot - 5, 6); if (o.c2) { const q = g.createLinearGradient(0, y, 0, bot); q.addColorStop(0, c); q.addColorStop(0.55, c); q.addColorStop(1, o.c2); g.fillStyle = q; g.fill(); } else paint(c, 0, 0, (y + bot) / 2, rt, (bot - y) / 2, 'r'); if (fill > 0.12) { glassShape(t, y, y + 7, 6); paint(light(c, 0.4), 0); } }
   if (o.inside) o.inside(top, bot, h);
   glassShape(t, top, bot); paint(null); L([[-rt + 13, top + 18], [-rt + 17, bot - 34]], 'rgba(255,255,255,.8)', 6);
 }
@@ -315,7 +352,7 @@ function face(x, y, s, mood, t = 0) {
     const blink = (t % 3.4) < 0.12;
     if (mood === 'vui' || blink) { for (const d of [-1, 1]) { g.beginPath(); g.arc(d * 26, 2, 9, Math.PI, TAU); g.lineWidth = 6; g.strokeStyle = LINE; g.lineCap = 'round'; g.stroke(); } }
     else if (mood === 'sao') for (const d of [-1, 1]) star(d * 26, 0, 15, '#ffd23e', 3);
-    else for (const d of [-1, 1]) { const r = mood === 'wow' ? 11 : 8; E(d * 26, 0, r, r * 1.15, LINE, 0); E(d * 26 + 2.5, -3.5, r * 0.38, r * 0.38, '#fff', 0); }
+    else for (const d of [-1, 1]) { const r = mood === 'wow' ? 11 : 8; E(d * 26, 0, r, r * 1.15, LINE, 0); E(d * 26 + 2.5, -3.5, r * 0.4, r * 0.42, '#fff', 0); E(d * 26 - r * 0.32, r * 0.5, r * 0.2, r * 0.2, '#fff', 0); }
     g.globalAlpha *= 0.55; E(-44, 15, 11, 7, '#ff8f8f', 0); E(44, 15, 11, 7, '#ff8f8f', 0); g.globalAlpha /= 0.55;
     if (mood === 'wow') E(0, 20, 8, 10, '#a8322e', 3);
     else if (mood === 'an') { const k = 5 + 4 * Math.abs(Math.sin(t * 12)); E(0, 18, 12, k, '#a8322e', 3); }
@@ -333,7 +370,7 @@ const ANIMALS = [
 function drawAnimal(k, x, y, s, mood = 'cho', t = 0, o = {}) {
   const wave = o.wave ? Math.sin(t * 9) * 0.4 - 2.2 : 0.25;
   const arm = (d, a, col) => at(d * 58, -118, 1, d * -a, () => { R(-13, 0, 26, 66, 13, col); });
-  const body = (col, shirt, w = 66) => { E(-28, -6, 26, 14, col); E(28, -6, 26, 14, col); C(`M${-w} -14 C${-w - 8} -90 ${-w + 14} -140 0 -140 C${w - 14} -140 ${w + 8} -90 ${w} -14 C${w - 20} 2 ${-w + 20} 2 ${-w} -14Z`, col); C(`M${-w + 6} -44 C${-w + 6} -100 -30 -126 0 -126 C30 -126 ${w - 6} -100 ${w - 6} -44 C30 -30 -30 -30 ${-w + 6} -44Z`, shirt, 3); };
+  const body = (col, shirt, w = 66) => { E(-28, -6, 26, 14, col); E(28, -6, 26, 14, col); C(`M${-w} -14 C${-w - 8} -90 ${-w + 14} -140 0 -140 C${w - 14} -140 ${w + 8} -90 ${w} -14 C${w - 20} 2 ${-w + 20} 2 ${-w} -14Z`, col); C(`M${-w + 6} -44 C${-w + 6} -100 -30 -126 0 -126 C30 -126 ${w - 6} -100 ${w - 6} -44 C30 -30 -30 -30 ${-w + 6} -44Z`, shirt, 3); L([[-24, -122], [-20, -138]], shadeOf(shirt), 5); L([[24, -122], [20, -138]], shadeOf(shirt), 5); C('M-22 -70 L22 -70 C22 -46 12 -40 0 -40 C-12 -40 -22 -46 -22 -70Z', light(shirt, 0.28), 2.5); g.setLineDash([4, 4]); L([[-18, -64], [18, -64]], '#fffaf0', 2); g.setLineDash([]); heart(0, -54, 0.34, light(shirt, 0.75)); };
   at(x, y, s, 0, () => {
     shadow(0, 2, 84, 14);
     if (k === 'gautruc') {
