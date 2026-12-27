@@ -1,0 +1,19 @@
+L1	pass	evidence/title.png	bếp gỗ mật ong, gạch bạc hà, viền nâu; hình vẽ bằng mã
+L2	pass	evidence/play.png	nồi có mặt, mắt hóa sao khi khuấy gần xong
+L3	pass	evidence/play.png	mỗi bước một thao tác nhỏ, không có thua
+L4	pass	evidence/play.png	2D, camera đứng yên
+F1	pass	data-food.js:1	728 món đều sinh đủ bước trong recipes.js; chỉ 1 món được chạy tới cuối, chưa nấu thử từng món
+F2	pass	data-drink.js:1	593 thức uống đều sinh đủ bước trong recipes.js; chưa chạy thử thức uống nào tới cuối
+F3	pass	actions.js:25	25 thao tác; 3 thao tác đã chạy thật, số còn lại mới xem hình và đọc mã
+F4	pass	evidence/map.png	28 nước, khóa và số sao cần có
+F5	pass	evidence/figures.png	10 thú, nhiều nét mặt
+F6	pass	evidence/book.png	sổ theo từng nước, món ăn và đồ uống
+F7	pass	index.html:117	bàn tay mẫu, tự lưu và giọng đọc có trong mã; giọng đọc chưa được nghe
+M1	pass	index.html:261	gấu trúc bước vào, bong bóng món
+M2	pass	evidence/play.png	bàn tay mẫu và ba thao tác
+M3	pass	evidence/play.png	khói bốc, nồi cười
+M4	pass	evidence/serve.png	ăn, vẫy tay, 3 sao, hình dán
+C1	pass	actions.js:215	quên canh thì tự xong với điểm thấp; không có đồng hồ thua
+C2	pass	index.html:191	ba khách đầu chỉ gọi món easy
+C3	pass	index.html:218	điểm trung bình quy ra sao, nút Nấu lại
+C4	pass	recipes.js:107	nước 15 trở đi thêm bước, trung bình 3,5 lên 3,9

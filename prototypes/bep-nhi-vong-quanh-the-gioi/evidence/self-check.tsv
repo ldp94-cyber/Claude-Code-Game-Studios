@@ -1,0 +1,36 @@
+time	2026-12-27 15:48:33
+keep	lines	0	pinned	0
+checklist	L1	unlisted	-	Look: hoạt hình rực rỡ, hình bo tròn, viền nâu ấm. Bếp gỗ mật ong và gạch xanh bạc hà làm nền, món ăn có màu tươi nhất màn hình. Mọi hình đều được vẽ, không dùng emoji. *(guessed)*	
+checklist	L2	unlisted	-	Signature: cái nồi có khuôn mặt, đổi nét mặt theo việc bé đang làm *(guessed)*	
+checklist	L3	unlisted	-	References: Cooking Mama (mỗi bước là một thao tác nhỏ), Toca Kitchen (không thua, khách phản ứng vui) *(guessed)*	
+checklist	L4	unlisted	-	View: 2D · Camera: đứng yên, nhìn cận mặt bếp *(provisional)*	
+checklist	F1	unlisted	-	Hơn 500 món ăn Á–Âu, món nào cũng nấu được	
+checklist	F2	unlisted	-	Hơn 500 thức uống Á–Âu, thức nào cũng pha được	
+checklist	F3	unlisted	-	15–20 thao tác khác nhau (thái, xào, chiên, hấp, nướng, nhào, lắc, rót, ép…)	
+checklist	F4	unlisted	-	Bản đồ hành trình từ Á sang Âu, mở dần bằng sao *(guessed)*	
+checklist	F5	unlisted	-	Khách thú có biểu cảm *(guessed)*	
+checklist	F6	unlisted	-	Sổ sưu tập, tìm món theo nước *(guessed)*	
+checklist	F7	unlisted	-	Hướng dẫn bằng hình, đọc tên món bằng giọng nói nếu máy có giọng tiếng Việt, tự lưu tiến trình *(guessed)*	
+checklist	M1	unlisted	-	Bạn gấu trúc bước vào, bong bóng hiện hình một món.	
+checklist	M2	unlisted	-	Bàn tay mẫu chỉ cách vuốt để thái, rồi thả nguyên liệu vào nồi và xoay tròn để khuấy.	
+checklist	M3	unlisted	-	Khói bốc lên, nồi cười, món được bày ra đĩa.	
+checklist	M4	unlisted	-	Gấu trúc ăn, nhảy mừng, tặng sao, và món đầu tiên được dán vào sổ sưu tập.	
+checklist	M5	unlisted	-	*(guessed)*	
+checklist	C1	unlisted	-	Không thua, không bị giục giờ, khách luôn chờ.	
+checklist	C2	unlisted	-	Từ khoảng món thứ 4 có thêm thao tác cần canh, như tắt bếp khi món vừa vàng.	
+checklist	C3	unlisted	-	Làm lệch thì được 1–2 sao thay vì 3, và được nấu lại ngay.	
+checklist	C4	unlisted	-	Các nước sau có món nhiều bước hơn.	
+checklist	C5	unlisted	-	*(provisional)*	
+browser	HeadlessChrome/159.0.0.0
+scene	play	0	title
+scene	play	1	play
+digits	log	bold 34px "Baloo 2", Nunito, Quicksand, "Arial Rounded MT Bold", "Segoe UI", sans-serif	proportional	8.334
+digits	log	bold 24px "Baloo 2", Nunito, Quicksand, "Arial Rounded MT Bold", "Segoe UI", sans-serif	proportional	5.883
+measure	step-time	play	0.011	2.400	2002
+lane	play	stop	33.4	632
+uncaught	play	0
+text	play	canvas	347,25,734,62	46.5	12.60	inside	Xoay vòng tròn để khuấy
+text	play	canvas	132,96,360,121	36.0	12.78	inside	Canh cà chua trứng
+screen	play	drawn
+shot	play	prototypes/bep-nhi-vong-quanh-the-gioi/evidence/play.png
+responds	changed	124

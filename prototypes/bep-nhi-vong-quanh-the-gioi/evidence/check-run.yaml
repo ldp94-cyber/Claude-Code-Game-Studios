@@ -1,0 +1,115 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-27 15:48:33"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Look: hoạt hình rực rỡ, hình bo tròn, viền nâu ấm. Bếp gỗ mật ong và gạch xanh bạc hà làm nền, món ăn có màu tươi nhất màn hình. Mọi hình đều được vẽ, không dùng emoji. *(guessed)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Signature: cái nồi có khuôn mặt, đổi nét mặt theo việc bé đang làm *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: Cooking Mama (mỗi bước là một thao tác nhỏ), Toca Kitchen (không thua, khách phản ứng vui) *(guessed)*"
+  - id: L4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 2D · Camera: đứng yên, nhìn cận mặt bếp *(provisional)*"
+  - id: F1
+    result: pass
+    evidence: "data-food.js:1"
+    item: "Hơn 500 món ăn Á–Âu, món nào cũng nấu được"
+  - id: F2
+    result: pass
+    evidence: "data-drink.js:1"
+    item: "Hơn 500 thức uống Á–Âu, thức nào cũng pha được"
+  - id: F3
+    result: pass
+    evidence: "actions.js:25"
+    item: "15–20 thao tác khác nhau (thái, xào, chiên, hấp, nướng, nhào, lắc, rót, ép…)"
+  - id: F4
+    result: pass
+    evidence: "evidence/map.png"
+    item: "Bản đồ hành trình từ Á sang Âu, mở dần bằng sao *(guessed)*"
+  - id: F5
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Khách thú có biểu cảm *(guessed)*"
+  - id: F6
+    result: pass
+    evidence: "evidence/book.png"
+    item: "Sổ sưu tập, tìm món theo nước *(guessed)*"
+  - id: F7
+    result: pass
+    evidence: "index.html:117"
+    item: "Hướng dẫn bằng hình, đọc tên món bằng giọng nói nếu máy có giọng tiếng Việt, tự lưu tiến trình *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "index.html:261"
+    item: "Bạn gấu trúc bước vào, bong bóng hiện hình một món."
+  - id: M2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Bàn tay mẫu chỉ cách vuốt để thái, rồi thả nguyên liệu vào nồi và xoay tròn để khuấy."
+  - id: M3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Khói bốc lên, nồi cười, món được bày ra đĩa."
+  - id: M4
+    result: pass
+    evidence: "evidence/serve.png"
+    item: "Gấu trúc ăn, nhảy mừng, tặng sao, và món đầu tiên được dán vào sổ sưu tập *(guessed)*."
+  - id: C1
+    result: pass
+    evidence: "actions.js:215"
+    item: "Không thua, không bị giục giờ, khách luôn chờ."
+  - id: C2
+    result: pass
+    evidence: "index.html:191"
+    item: "Từ khoảng món thứ 4 có thêm thao tác cần canh, như tắt bếp khi món vừa vàng."
+  - id: C3
+    result: pass
+    evidence: "index.html:218"
+    item: "Làm lệch thì được 1–2 sao thay vì 3, và được nấu lại ngay."
+  - id: C4
+    result: pass
+    evidence: "recipes.js:107"
+    item: "Các nước sau có món nhiều bước hơn *(provisional)*."
+measures:
+  - id: step-time
+    value: 2.400
+    unit: ms
+    by: browser
+    detail: "mean 0.011 ms, slowest 2.400 ms, 2002 steps"
