@@ -33,7 +33,7 @@ thila|thì là|la|#6bb552|#b6e58f|rua
 tiato|lá tía tô|la|#8c3b72|#d07bb0|rua
 raubina|rau chân vịt|la|#2f8a45|#7cc96b|rua
 rauxanh|rau xanh|la|#4aa83a|#9bdc6a|rua
-raungo|rau thơm nấu nước|la|#5fae5a|#a8dc8c|rua
+raungo|lá thơm|la|#5fae5a|#a8dc8c|rua
 xalach|xà lách|bap|#8fd35a|#d5f4a0|rua
 cai|cải xanh|bap|#5cb84c|#f3fbe0|rua
 bapcai|bắp cải|bap|#b8e07a|#eefbc9|thai
@@ -108,7 +108,7 @@ hatdecuoi|hạt dẻ cười|hat|#a9c25a|#e6efb0|gia
 hatde|hạt dẻ|hat|#8a4a2c|#e6b98a|gia
 hatsen|hạt sen|hat|#fff1cf|#c8dc9a|rua
 hatchia|hạt chia|hat|#5b5563|#b9b3c4|
-cugau|hạt củ gấu|hat|#b98a55|#f4e3bd|rua
+cugau|củ gấu|hat|#b98a55|#f4e3bd|rua
 cari|bột cà ri|lo|#e59a1e|#ffd26a|
 que|quế|que|#a8602f|#dc9a62|gia
 hoi|hoa hồi|que|#8f5230|#c98e5c|gia

@@ -12,7 +12,7 @@ const COUNTRIES = [ // thứ tự hành trình: 14 chặng châu Á rồi 14 ch�
 ].map(([id, ten, chao], i) => ({ id, ten, chao, i, au: i >= 14 }));
 
 // Bước dùng chung. Mỗi hàm trả về một bước: a = thao tác, noi = làm trong đồ gì, t = lời dặn.
-const VAT = { noi: 'nồi', chao: 'chảo', to: 'tô', dia: 'đĩa', ly: 'ly', may: 'máy xay', banh: 'bánh', la: 'lá', cuon: 'bánh cuốn', khay: 'khay' };
+const VAT = { noi: 'nồi', chao: 'chảo', to: 'tô', dia: 'đĩa', ly: 'ly', may: 'máy xay', banh: 'bánh', la: 'lá', cuon: 'vỏ cuốn', khay: 'khay' };
 const S = {
   tha: (noi, ks) => ({ a: 'tha', noi, ks, t: `Kéo nguyên liệu vào ${VAT[noi]}` }),
   khuay: () => ({ a: 'khuay', t: 'Xoay vòng tròn để khuấy' }),
@@ -24,7 +24,7 @@ const S = {
   hap: () => ({ a: 'hap', timed: 1, t: 'Kim tới vùng xanh thì chạm mở nắp' }),
   nuong: () => ({ a: 'nuong', t: 'Quạt qua quạt lại, giữ lửa vừa' }),
   lo: () => ({ a: 'lo', t: 'Xoay núm tới ngôi sao' }),
-  rac: gi => ({ a: 'rac', gi, t: `Kéo lắc để rắc ${gi}` }),
+  rac: gi => ({ a: 'rac', gi, t: `Kéo lắc để ${gi === ING.mat.ten ? 'rưới' : 'rắc'} ${gi}` }),
   nhao: () => ({ a: 'nhao', t: 'Chạm chỗ sáng để nhào bột' }),
   can: () => ({ a: 'can', t: 'Kéo lên kéo xuống để cán bột' }),
   nan: gi => ({ a: 'nan', t: `Nhấn giữ để nặn ${gi || 'bánh'}, thả khi vừa vòng` }),
@@ -36,8 +36,9 @@ const S = {
   pha: () => ({ a: 'pha', t: 'Kéo lên kéo xuống để nhúng trà' }),
   phin: () => ({ a: 'phin', t: 'Xoay ấm nước quanh phin cà phê' }),
 };
+const CAT = ['chanhday', 'gac', 'bael', 'kokum', 'duahau'], BOC = ['chuoi', 'vai', 'nhan', 'salak', 'thanhlong', 'saurieng']; // quả to thì cắt, vỏ mềm hay gai thì bóc
 const PREP = {
-  thai: k => ({ a: 'thai', k, t: `Vuốt xuống để thái ${ING[k].ten}` }), got: k => ({ a: 'got', k, t: `Vuốt xuống để gọt vỏ ${ING[k].ten}` }),
+  thai: k => ({ a: 'thai', k, t: `Vuốt xuống để ${CAT.includes(k) ? 'cắt' : 'thái'} ${ING[k].ten}` }), got: k => ({ a: 'got', k, t: `Vuốt xuống để ${BOC.includes(k) ? 'bóc' : 'gọt'} vỏ ${ING[k].ten}` }),
   rua: k => ({ a: 'rua', k, t: `Chà cho sạch ${ING[k].ten}` }), gia: k => ({ a: 'gia', k, t: `Chạm liên tục để giã ${ING[k].ten}` }),
   trung: k => ({ a: 'trung', k, t: 'Chạm để đập trứng' }), ep: k => S.ep(k),
 };
@@ -50,7 +51,11 @@ function prep(r, n, skip = []) {
 }
 const HERB = ['hanhla', 'rauthom', 'hungque', 'vung', 'thila', 'bacha', 'lac', 'phomai', 'duong', 'que', 'muoi', 'ot', 'socola', 'cacao', 'mat', 'hatdecuoi', 'hanhnhan', 'cari', 'cumin', 'dkhau'];
 const SWEET = ['cake', 'cookie', 'pancake', 'pudding', 'che', 'bread', 'pie'];
-const topping = r => r.ing.find((k, i) => i && HERB.includes(k)) || (r.kind === 'uong' || SWEET.includes(r.arch) ? 'duong' : 'hanhla');
+const MAN = ['thitheo', 'thitbo', 'muc', 'tom', 'kimchi', 'khoaitay', 'cachua', 'daulang', 'giambong']; // bánh áp chảo nhân mặn: không rắc đường
+const has = (r, l) => r.ing.some(k => l.includes(k));
+const macdinh = r => r.kind === 'uong' ? 'duong' : r.arch === 'pancake' && has(r, MAN) && !r.ing.includes('tao') ? 'hanhla' : SWEET.includes(r.arch) ? 'duong'
+  : r.ing.length < 2 || has(r, ['chuoi', 'xoai']) || (r.ing.includes('nep') && !r.ing.includes('hanhtay')) ? 'vung' : 'hanhla';
+const topping = r => r.ing.find((k, i) => i && HERB.includes(k)) || macdinh(r);
 const rac = r => ({ ...S.rac(ING[topping(r)].ten), k: topping(r) });
 const nuoc = r => r.arch === 'canh' || r.arch === 'pho' ? 'nước dùng' : 'nước';
 const COOK = {
@@ -107,7 +112,7 @@ for (const [kind, src] of [['an', FOOD], ['uong', DRINK]]) for (const c of COUNT
   const more = c.i >= tune.harderFromCountry ? 1 : 0;           // các nước sau có món nhiều bước hơn
   r.steps = COOK[arch](r, more).slice(-6);
   if (r.steps.length < 3) r.steps = COOK[arch](r, 1);
-  if (r.steps.length < 3) r.steps.push(kind === 'uong' ? S.danh(1) : rac(r));
+  if (r.steps.length < 3) { if (kind === 'uong') r.steps.push(S.danh(1)); else if (r.steps.at(-1)?.a === 'rac') r.steps.unshift(S.nhao()); else r.steps.push(rac(r)); }
   r.easy = !r.steps.some(s => TIMED.has(s.a));
   RECIPES.push(r); BY_ID[r.id] = r;
 }

@@ -32,9 +32,21 @@ window.CONFIG = {
   steamTime: { value: 6, min: 2, max: 14, step: 0.5 },               // kim chạy hết đồng hồ
   bakeTime: { value: 6, min: 2, max: 14, step: 0.5 },
   grillTime: { value: 6, min: 2, max: 15, step: 0.5 },
-  stackSpeed: { value: 0.32, min: 0.1, max: 1, step: 0.02 },         // lượt qua lại mỗi giây
+  stackSpeed: { value: 0.2, min: 0.1, max: 1, step: 0.02 },         // lượt qua lại mỗi giây
   pourTime: { value: 2.2, min: 0.8, max: 6, step: 0.1 },             // giây rót tới vạch
   shapeTime: { value: 1.4, min: 0.5, max: 4, step: 0.1 },            // giây nặn tới vòng
   blendTime: { value: 2.8, min: 1, max: 8, step: 0.1 },
   tolerance: { value: 1, min: 0.4, max: 2.5, step: 0.05 },           // độ rộng lượng của mọi vùng xanh
+  // Âm thanh
+  sfxGain: { value: 0.62, min: 0, max: 1.5, step: 0.02 }, // tiếng bếp, trước bộ nén
+  musicGain: { value: 3.2, min: 0, max: 6, step: 0.1 }, // nhân với musicVolume
+  duckCook: { value: 0.6, min: 0, max: 1, step: 0.05 }, // nhạc nhỏ lại khi đang nấu
+  duckSay: { value: 0.35, min: 0, max: 1, step: 0.05 }, // nhạc nhỏ lại khi đang đọc lời dặn
+  duckSaySfx: { value: 0.7, min: 0, max: 1, step: 0.05 }, // tiếng bếp nhỏ lại khi đang đọc
+  duckPause: { value: 0.45, min: 0, max: 1, step: 0.05 }, // nhạc khi tạm dừng
+  highCut: { value: 7500, min: 2000, max: 16000, step: 500 }, // Hz, trên mức này bị giảm dần cho dễ nghe
+  maxVoices: { value: 24, min: 8, max: 48, step: 1 }, // số tiếng cùng lúc
+  pitchVary: { value: 0.06, min: 0, max: 0.2, step: 0.01 }, // mỗi lần gõ lệch cao độ tối đa bấy nhiêu
+  animalVol: { value: 0.7, min: 0, max: 1, step: 0.05 }, // tiếng kêu của khách
+  ambientVol: { value: 0.22, min: 0, max: 1, step: 0.02 }, // nồi sôi, đồng hồ lò
 };

@@ -89,7 +89,7 @@ Cơm giòn trộn Nam Khao|goi|gao xucxich lac rauthom
 Cá hấp lá chuối Mok Pa|hapla|ca sa thila lachuoi
 Canh hầm Or Lam|canh|catim thitbo nam
 Rong sông chiên Khai Paen|chien|rongbien vung
-Bánh cuốn Lào Khao Poun|cuon|banhtrang thitheo nam
+Bánh cuốn Lào Khao Phan|cuon|banhtrang thitheo nam
 Bánh dừa nướng Khanom Khok|pancake|dua gao hanhla`,
 th: `Pad Thái tôm|mixao|xidau bun tom lac chanh
 Tom Yum tôm|canh|ot tom nam sa
@@ -440,15 +440,15 @@ Bánh Börek rau chân vịt|pie|raubina bot phomai
 Bánh Gözleme|pancake|bot raubina phomai
 Bánh vòng Simit|bread|vung bot
 Trứng Menemen|chien|cachua trung otchuong
-Trứng sữa chua Cilbir|chien|trung suachua ot
+Trứng sữa chua Çılbır|chien|trung suachua ot
 Xúp đậu lăng Mercimek|canh|carot daulang chanh
 Xúp sữa chua Yayla|canh|suachua gao bacha
 Bánh xếp Manti sữa chua|banhbao|suachua bot thitbo
 Lá nho cuộn Sarma|cuon|lanho gao chanh
-Cà tím nhồi Karniyarik|gratin|catim thitbo cachua
+Cà tím nhồi Karnıyarık|gratin|catim thitbo cachua
 Khoai tây nhồi Kumpir|gratin|khoaitay phomai ngo
 Cơm Pilav|com|gao bobeo
-Gỏi chăn cừu Çoban|goi|cachua duachuot hanhtay
+Gỏi người chăn cừu Çoban|goi|cachua duachuot hanhtay
 Bánh Baklava|pie|hatdecuoi bot mat
 Kẹo dẻo Lokum|pudding|hoahong duong hatdecuoi
 Chè gạo nướng Sütlaç|pudding|sua gao que
@@ -503,7 +503,7 @@ Bánh mì dài Zapiekanka|gratin|banhmi nam phomai
 Bánh rán mứt Pączki|vien|mut bot duong
 Bánh phô mai Sernik|cake|phomai trung bot
 Bánh táo Szarlotka|pie|tao bot que
-Bánh hạt anh túc Makowiec|cake|vung bot mat
+Bánh cuộn hạt Makowiec|cake|vung bot mat
 Bánh gừng Toruń|cookie|gung bot mat`,
 hu: `Xúp bò Goulash|canh|ot thitbo khoaitay otchuong
 Gà sốt ớt Paprikash|kho|ot thitga kem
@@ -560,7 +560,7 @@ Bánh Stollen|bread|bot nho hanhnhan
 Bánh ong Bienenstich|cake|hanhnhan mat kem
 Bánh rán Berliner|vien|mut bot duong`,
 it: `Pizza Margherita|pizza|cachua bot phomai hungque
-Pizza hải sản Marinara|pizza|cachua bot tom muc
+Pizza hải sản Frutti di Mare|pizza|cachua bot tom muc
 Pizza bốn loại phô mai|pizza|phomai bot kem
 Pizza nấm giăm bông|pizza|cachua bot nam giambong
 Pizza rau củ|pizza|cachua bot otchuong oliu
@@ -698,9 +698,9 @@ Bánh Cornish Pasty|pie|bot thitbo khoaitay
 Bánh gà nấm|pie|thitga bot nam
 Xúc xích cuộn|pie|xucxich bot
 Trứng Scotland|vien|trung thitheo bot
-Phô mai nướng bánh mì|kep|banhmi phomai
+Bánh mì nướng phô mai|kep|banhmi phomai
 Bánh kẹp dưa leo|kep|banhmi duachuot bobeo
-Khoai nướng vỏ|gratin|khoaitay daudo phomai
+Khoai nướng cả vỏ|gratin|khoaitay daudo phomai
 Xúp tỏi tây khoai|canh|hanhla khoaitay kem
 Xúp đậu Hà Lan bạc hà|canh|dauhalan bacha kem
 Cháo yến mạch|canh|yenmach sua mat

@@ -27,6 +27,7 @@
 <script src="art.js"></script>
 <script src="recipes.js"></script>
 <script src="actions.js"></script>
+<script src="am-thanh.js"></script>
 <script>
 'use strict';
 // ---- Built to be checked ----------------------------------------------------------------
@@ -69,13 +70,13 @@ const raw = { x: W / 2, y: H / 2, down: false, just: false, up: false, id: null 
 const down = new Set(), hit = new Set();
 const pressed = c => hit.has(c);
 function where(e) { const b = canvas.getBoundingClientRect(); raw.x = (e.clientX - b.left) / b.width * W; raw.y = (e.clientY - b.top) / b.height * H; }
-addEventListener('pointerdown', e => { startAudio(); if (raw.id !== null) return; raw.id = e.pointerId; where(e); raw.down = raw.just = true; P.key = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* chuột giả lập */ } });
+addEventListener('pointerdown', e => { startAudio(); /* ngón mới nhất được nhận: lòng bàn tay tì lên màn hình không chặn bé */ raw.id = e.pointerId; where(e); raw.down = raw.just = true; P.key = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* chuột giả lập */ } });
 addEventListener('pointermove', e => { if (raw.id === null || raw.id === e.pointerId) { where(e); if (raw.id !== null) P.key = false; } });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (raw.id !== e.pointerId) return; raw.id = null; raw.down = false; raw.up = true; });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (raw.id !== e.pointerId) return; raw.id = null; raw.down = false; if (n === 'pointerup') raw.up = true; else grab = null; });
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => { startAudio(); if (!e.repeat) { down.add(e.code); hit.add(e.code); } if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); });
 addEventListener('keyup', e => down.delete(e.code));
-addEventListener('blur', () => { down.clear(); raw.down = false; raw.id = null; });
+addEventListener('blur', () => { down.clear(); raw.down = false; raw.id = null; grab = null; });
 let spaceWas = false;
 function readInput() {
   const ax = (down.has('ArrowRight') || hit.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') || hit.has('ArrowLeft') ? 1 : 0), ay = (down.has('ArrowDown') || hit.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') || hit.has('ArrowUp') ? 1 : 0);
@@ -87,44 +88,17 @@ function readInput() {
   if (P.block) { if (!P.down || P.just) P.block = false; else P.down = P.just = false; }
 }
 
-// ---- Âm thanh ---------------------------------------------------------------------------------
-let audio = null, muted = false, noise = null;
-function startAudio() {
-  if (!audio) { const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume; out.connect(ac.destination); audio = { ac, out }; }
-  if (audio.ac.state === 'suspended') audio.ac.resume();
-}
-function setMuted(m) { muted = m; save.mute = m; store(); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (m && window.speechSynthesis) speechSynthesis.cancel(); }
-addEventListener('tune', () => { if (audio) audio.out.gain.value = muted ? 0 : tune.volume; });
-function tone(freq, dur, type = 'sine', vol = 0.3, delay = 0, to = 0) {
-  if (!audio || muted) return; const t = audio.ac.currentTime + delay, o = audio.ac.createOscillator(), a = audio.ac.createGain();
-  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.008); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(a).connect(audio.out); o.start(t); o.stop(t + dur + 0.02);
-}
-function hiss(freq, q, dur, vol, type = 'bandpass') {
-  if (!audio || muted) return; const ac = audio.ac, t = ac.currentTime;
-  if (!noise) { noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); let h = 1; for (let i = 0; i < d.length; i++) { h = (Math.imul(h, 1664525) + 1013904223) | 0; d[i] = h / 2147483648; } }
-  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q; a.gain.setValueAtTime(vol, t); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f).connect(a).connect(audio.out); s.start(t, (steps % 50) / 60); s.stop(t + dur);
-}
-const SFX = {
-  thai: v => { tone(180, 0.07, 'triangle', 0.5 * v, 0, 90); hiss(2600, 1, 0.05, 0.4 * v); }, gia: v => { tone(110, 0.14, 'triangle', 0.6 * v, 0, 55); hiss(700, 1, 0.08, 0.4 * v); }, nuoc: v => hiss(900 + (steps * 37) % 500, 3, 0.16, 0.35 * v), got: v => hiss(3200, 2, 0.1, 0.22 * v),
-  danh: v => { tone(900 + (steps * 53) % 300, 0.05, 'triangle', 0.12 * v); hiss(1800, 2, 0.08, 0.15 * v); }, tron: v => hiss(2200, 1, 0.12, 0.25 * v), bot: v => { tone(130, 0.12, 'sine', 0.45 * v, 0, 80); hiss(400, 1, 0.1, 0.2 * v); }, tung: v => tone(320, 0.16, 'sine', 0.4 * v, 0, 620), cham: v => tone(700, 0.06, 'sine', 0.22 * v), khuay: v => { tone(220 + (steps * 31) % 140, 0.16, 'sine', 0.16 * v); hiss(600, 2, 0.18, 0.14 * v); },
-  xeo: v => hiss(4200, 0.7, 0.32, 0.22 * v, 'highpass'), vut: v => hiss(1200, 1, 0.22, 0.4 * v), hoi: v => hiss(5000, 0.8, 0.5, 0.16 * v, 'highpass'), rac: v => hiss(6000, 1, 0.05, 0.3 * v, 'highpass'), lac: v => { hiss(2400, 1, 0.09, 0.4 * v); tone(420, 0.06, 'triangle', 0.2 * v); }, ep: v => { hiss(700, 2, 0.3, 0.5 * v); tone(260, 0.25, 'sine', 0.3 * v, 0, 120); }, may: v => { tone(150 + (steps % 7) * 4, 0.13, 'sawtooth', 0.1 * v); hiss(1400, 1, 0.13, 0.16 * v); },
-  ding: v => { tone(1046, 0.3, 'sine', 0.3 * v); tone(1568, 0.4, 'sine', 0.22 * v, 0.07); }, gioi: v => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 'triangle', 0.3 * v, i * 0.08)), vui: v => [523, 659, 784, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.28, 'triangle', 0.32 * v, i * 0.11)), nham: v => { hiss(1500, 2, 0.08, 0.4 * v); tone(240, 0.09, 'triangle', 0.3 * v); }, sao: v => { tone(1318, 0.35, 'sine', 0.32 * v); tone(1976, 0.4, 'sine', 0.18 * v, 0.05); },
-};
-const lastSfx = {};
-function sfx(k, gap = 0, v = 1) { if (gap && steps - (lastSfx[k] ?? -999) < gap * 60) return; lastSfx[k] = steps; SFX[k](v); }
-const TUNE = [0, 2, 4, 2, 5, 4, 2, -1, 1, 2, 4, 5, 7, 5, 4, -1, 4, 5, 7, 9, 7, 5, 4, 2, 0, 2, 4, 2, 1, 0, 0, -1], PENTA = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880];
-function music() { const v = tune.musicVolume; if (!v || steps % 18) return; const i = (steps / 18) % 32, n = TUNE[i]; if (n >= 0) tone(PENTA[n], 0.42, 'triangle', v); if (i % 4 === 0) tone([131, 98, 110, 98][(i >> 2) % 4], 0.6, 'sine', v * 1.3); }
-function say(s) { // chỉ đọc khi máy có giọng tiếng Việt
-  if (!save.voice || muted || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return; const v = speechSynthesis.getVoices().find(v => /^vi/i.test(v.lang)); if (!v) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = 0.92; u.pitch = 1.15; speechSynthesis.speak(u);
-}
-
 // ---- Lưu tiến trình, chỉ nằm trong máy này ------------------------------------------------------
 const KEY = 'bep-nhi-v1';
 const blank = () => ({ stars: {}, at: 0, seen: {}, guests: 0, all: false, voice: true, mute: false, done: false });
 let save = blank(), total = 0;
-try { save = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (_) { save = blank(); }
+try { // bản lưu hỏng từng phần: giữ phần đọc được, phần còn lại về mặc định
+  const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, n = (v, hi) => Number.isInteger(v) && v >= 0 && v <= hi ? v : 0, b = blank();
+  for (const k of ['all', 'voice', 'mute', 'done']) if (typeof o[k] === 'boolean') b[k] = o[k];
+  for (const k in o.stars || {}) if (n(o.stars[k], 3)) b.stars[k] = o.stars[k];
+  for (const k in o.seen || {}) if (A[k]) b.seen[k] = 1;
+  b.guests = n(o.guests, 1e9); b.at = n(o.at, COUNTRIES.length - 1); save = b;
+} catch (_) { save = blank(); }
 muted = save.mute;
 function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (_) { /* trình duyệt chặn lưu: vẫn chơi được */ } }
 const recount = () => { total = Object.values(save.stars).reduce((a, b) => a + b, 0); };
@@ -200,7 +174,7 @@ function cookNow() { state.mode = 'nau'; order.q = []; startStep(0); events.push
 function endCook() {
   const m = order.q.reduce((a, b) => a + b, 0) / order.q.length, st = m >= tune.threeStarAt ? 3 : m >= tune.twoStarAt ? 2 : 1, was = unlocked(); order.stars = st; order.first = !save.stars[order.r.id];
   save.stars[order.r.id] = Math.max(st, save.stars[order.r.id] || 0); save.guests++; recount(); order.open = unlocked() > was ? unlocked() - 1 : -1;
-  if (order.r.c === COUNTRIES.length - 1 && !save.done) { save.done = true; order.party = true; } store();
+  if (order.r.c === COUNTRIES.length - 1 && !save.done) order.party = true; store();
   state.mode = 'an'; state.t = 0; state.stars = total; state.cooked = Object.keys(save.stars).length; state.guests = save.guests; events.push('served'); P.block = true;
 }
 const PRAISE = [['Được rồi!', '#e8923a'], ['Giỏi lắm!', '#3f9fd0'], ['Tuyệt vời!', '#3fa83a']];
@@ -213,7 +187,7 @@ function playUI() {
   if (state.mode === 'nau') return [soundBtn(), { id: 'dung', x: 14, y: 16, w: 62, h: 62, icon: 'dung', c: '#ff9a4a', act: () => { scene = 'pause'; grab = null; } }];
   if (state.t < 3.7) return [soundBtn()];
   const nx = order.open; return [soundBtn(),
-    order.party ? { id: 'tiec', x: 470, y: 600, w: 340, h: 88, t: 'Đi dự tiệc!', icon: 'phai', size: 34, main: true, act: () => { order.party = false; state.gained = 'Bé đã đi hết châu Âu!'; go('results'); } }
+    order.party ? { id: 'tiec', x: 470, y: 600, w: 340, h: 88, t: 'Đi dự tiệc!', icon: 'phai', size: 34, main: true, act: () => { save.done = true; store(); order.party = false; state.gained = 'Bé đã đi hết châu Âu!'; go('results'); } }
       : nx > 0 ? { id: 'di', x: 410, y: 600, w: 460, h: 88, t: `Tới ${COUNTRIES[nx].ten}`, icon: 'phai', size: 34, main: true, act: () => { save.at = nx; store(); order = null; newOrder(); } }
       : { id: 'nua', x: 490, y: 600, w: 300, h: 88, t: 'Khách mới', icon: 'phai', size: 34, main: true, act: () => { order = null; newOrder(); } },
     { id: 'lai', x: 60, y: 612, w: 250, h: 70, t: 'Nấu lại', icon: 'lai', c: '#ff9a4a', act: () => { cookNow(); } }, { id: 'so', x: 970, y: 612, w: 250, h: 70, t: 'Sổ món', icon: 'so', c: '#5fa8d8', act: () => { book.c = order.r.c; book.kind = order.r.kind; book.p = Math.floor(LIST[order.r.c][order.r.kind].indexOf(order.r) / 10); go('book'); } }];
@@ -230,7 +204,7 @@ function hudCook() {
   if (state.t < 1e9) label(order.r.ten, 46 + Math.min(200, 200), 108, 24, '#4a2615', 380);
 }
 function drawGuestRoom() { drawKitchen(); shelf(); const c = COUNTRIES[save.at]; R(450, 18, 380, 62, 18, '#fff6e0', 5); icon(LIST[c.i].an[c.i ? 0 : 1], 488, 48, 62); text(state.mode === 'goi' ? c.ten : COUNTRIES[order.r.c].ten, 654, 50, 32, '#4a2615', 'center', 270); starCount(26, 16); }
-function starCount(x, y) { R(x, y, 170, 62, 30, '#fffaf0', 5); star(x + 36, y + 30, 21); text(String(total), x + 104, y + 33, 34); }
+function starCount(x, y) { R(x, y, 170, 62, 30, '#fffaf0', 5); star(x + 36, y + 30, 21); text(String(total), x + 110, y + 33, 34, '#4a2615', 'center', 90); }
 
 const scenes = {
   figures: { ui: () => [], update() { state.t += STEP; }, draw() { drawKitchen(); ANIMALS.forEach(([k, n], i) => { const x = 140 + (i % 5) * 250, y = i < 5 ? 325 : 655; drawAnimal(k, x, y, 0.72, ['cho', 'vui', 'wow'][i % 3], T() + i); label(n, x, y + 28, 24); }); } },
@@ -263,7 +237,7 @@ const scenes = {
         if (t > 0.9) { const u = Math.min(1, (t - 0.9) * 4); at(480, 330, u, 0, () => { C('M40 -190 C10 -190 0 -180 0 -150 L0 -26 L-52 18 L0 26 L0 196 C0 226 10 236 40 236 L700 236 C730 236 740 226 740 196 L740 -150 C740 -180 730 -190 700 -190Z', '#fffaf0', 6); drawDish(r, 200, 30, 1.12); const l = wrap(r.ten, 320, 38); l.slice(0, 3).forEach((s, i) => text(s, 545, -112 + i * 44, 38, '#c24a2a', 'center', 340)); const y = -112 + Math.min(3, l.length) * 44; text(`${COUNTRIES[r.c].ten} · ${r.steps.length} bước`, 545, y, 24, '#7a4a2a'); const ks = r.ing.slice(0, 4); ks.forEach((k, i) => { const u = 545 + (i - (ks.length - 1) / 2) * 84; E(u, y + 78, 38, 38, '#fdeecb', 3); drawIng(k, u, y + 78, 0.62); }); if (save.stars[r.id]) for (let i = 0; i < 3; i++) star(495 + i * 50, 196, 19, i < save.stars[r.id] ? '#ffcb2e' : '#eadbc0', 3.5); }); if (t < 3.4) { at(300, 176 - (who === 'huou' ? 40 : 0), Math.min(1, (t - 0.9) * 5), -0.04, () => { R(-140, -34, 280, 62, 26, '#ffe08a', 5); text(COUNTRIES[r.c].chao, 0, -2, 30, '#4a2615', 'center', 250); }); } else label(name, 300, 588, 24); }
       } else {
         const b = t < 1 ? 0 : t < 1.7 ? 1 : t < 2.4 ? 2 : 3, joy = t > 3, jump = joy ? Math.abs(Math.sin((t - 3) * 6)) * (order.stars * 14) : 0; drawAnimal(who, 400, 580 - jump, 1.12, joy ? 'vui' : b ? 'an' : 'wow', t, { wave: joy }); shadow(730, 540, 170, 26); if (b < 3) { if (r.kind === 'uong') drawDish(r, 730, 430 + (b ? Math.sin(t * 20) * 3 : 0), 1.15, { fill: 0.86 * (1 - b / 3), garnish: b < 2 }); else { emptyAt(r); g.save(); g.beginPath(); g.moveTo(1000, 200); g.lineTo(1000, 700); g.lineTo(560 + b * 105, 700); for (let y = 660; y > 220; y -= 44) g.quadraticCurveTo(596 + b * 105, y - 22, 560 + b * 105, y - 44); g.closePath(); g.clip(); drawDish(r, 730, 440, 1.15); g.restore(); } } else emptyAt(r);
-        if (joy) { for (let i = 0; i < 3; i++) { const u = clamp((t - 3.2 - i * 0.35) * 4), got = i < order.stars; star(700 + i * 130, 170, 52, '#eadbc0', 5); if (got && u > 0) star(700 + i * 130, 170, 58 * (u + Math.sin(u * Math.PI) * 0.4), '#ffcb2e', 6); } label(['Ngon đó!', 'Ngon quá!', 'Ngon tuyệt vời!'][order.stars - 1], 830, 268, 52, '#c24a2a'); if (order.first) { const u = clamp((t - 3.6) * 1.4); at(lerp(730, 1090, u), lerp(440, 420, u), 1, lerp(0, 0.08, u), () => { R(-104, -112, 208, 238, 16, '#fffaf0', 5); icon(r, 0, -22, 170); wrap(r.ten, 190, 22).slice(0, 2).forEach((s, i, z) => text(s, 0, 84 + (i - (z.length - 1) / 2) * 25, 22, '#4a2615', 'center', 190)); R(-40, -126, 80, 24, 4, '#8fd08a', 3); }); } if (order.open > 0) label(`Mở nước mới: ${COUNTRIES[order.open].ten}!`, 760, 560, 34, '#3f8a3a'); else label(`Còn ${tune.starsPerCountry - total % tune.starsPerCountry} sao nữa để đi nước tiếp theo`, 730, 574, 24); }
+        if (joy) { for (let i = 0; i < 3; i++) { const u = clamp((t - 3.2 - i * 0.35) * 4), got = i < order.stars; star(700 + i * 130, 170, 52, '#eadbc0', 5); if (got && u > 0) star(700 + i * 130, 170, 58 * (u + Math.sin(u * Math.PI) * 0.4), '#ffcb2e', 6); } label(['Ngon đó!', 'Ngon quá!', 'Ngon tuyệt vời!'][order.stars - 1], 830, 268, 52, '#c24a2a'); if (order.first) { const u = clamp((t - 3.6) * 1.4); at(lerp(730, 1090, u), lerp(440, 420, u), 1, lerp(0, 0.08, u), () => { R(-104, -112, 208, 238, 16, '#fffaf0', 5); icon(r, 0, -22, 170); wrap(r.ten, 190, 22).slice(0, 3).forEach((s, i, z) => text(s, 0, (z.length > 2 ? 88 : 84) + (i - (z.length - 1) / 2) * 24, 22, '#4a2615', 'center', 190)); R(-40, -126, 80, 24, 4, '#8fd08a', 3); }); } if (order.open > 0) label(`Mở nước mới: ${COUNTRIES[order.open].ten}!`, 760, 560, 34, '#3f8a3a'); else label(`Còn ${tune.starsPerCountry - total % tune.starsPerCountry} sao nữa để đi nước tiếp theo`, 730, 574, 24); }
       }
     },
   },
@@ -290,10 +264,10 @@ const scenes = {
       { id: 'an', x: 780, y: 16, w: 196, h: 62, t: 'Món ăn', icon: 'dia', c: book.kind === 'an' ? '#ff9a4a' : '#cbb79a', act: () => { book.kind = 'an'; book.p = 0; } }, { id: 'uong', x: 988, y: 16, w: 204, h: 62, t: 'Đồ uống', icon: 'ly', c: book.kind === 'uong' ? '#f07fa8' : '#cbb79a', act: () => { book.kind = 'uong'; book.p = 0; } }];
       if (pages > 1) ui.push({ id: 'l', x: 14, y: 350, w: 62, h: 100, icon: 'trai', act: () => { book.p = (book.p + pages - 1) % pages; } }, { id: 'r', x: 1204, y: 350, w: 62, h: 100, icon: 'phai', act: () => { book.p = (book.p + 1) % pages; } });
       l.slice(book.p * 10, book.p * 10 + 10).forEach((r, i) => ui.push({ id: r.id, dot: true, x: 100 + (i % 5) * 218, y: 104 + (i / 5 | 0) * 276, w: 206, h: 262, r, act: () => { save.at = r.c; store(); play(r); } })); return ui; },
-    update() { state.t += STEP; if (pressed('ArrowRight')) book.p = (book.p + 1) % Math.ceil(this.list().length / 10); runUI(this.ui()); },
+    update() { state.t += STEP; runUI(this.ui()); },
     draw() {
       drawKitchen(); g.globalAlpha = 0.35; g.fillStyle = '#c98a4e'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; R(84, 90, 1112, 570, 30, '#fff3d8', 6); starCount(90, 16); R(396, 16, 296, 62, 22, '#fffaf0', 5); text(COUNTRIES[book.c].ten, 544, 48, 32, '#4a2615', 'center', 270);
-      for (const b of this.ui()) if (b.r) { const r = b.r, s = save.stars[r.id], on = P.down && !P.block && inside(b), y = b.y + (on ? 4 : 0); R(b.x, y, b.w, b.h, 20, s ? '#fffdf6' : '#f7e4bd', s ? 5 : 3); icon(r, b.x + b.w / 2, y + 88, r.kind === 'uong' ? 164 : 204); const z = wrap(r.ten, b.w - 18, 22).slice(0, 3); z.forEach((v, i) => text(v, b.x + b.w / 2, y + 196 + (i - (z.length - 1) / 2) * 24, 22, '#4a2615', 'center', b.w - 14)); if (s) for (let i = 0; i < 3; i++) star(b.x + b.w / 2 + (i - 1) * 32, y + 242, 13, i < s ? '#ffcb2e' : '#eadbc0', 3); }
+      for (const b of this.ui()) if (b.r) { const r = b.r, s = save.stars[r.id], on = P.down && !P.block && inside(b), y = b.y + (on ? 4 : 0); R(b.x, y, b.w, b.h, 20, s ? '#fffdf6' : '#f7e4bd', s ? 5 : 3); icon(r, b.x + b.w / 2, y + 88, r.kind === 'uong' ? 164 : 204); const z = wrap(r.ten, b.w - 18, 22).slice(0, 3); z.forEach((v, i) => text(v, b.x + b.w / 2, y + (z.length > 2 ? 186 : 196) + (i - (z.length - 1) / 2) * 24, 22, '#4a2615', 'center', b.w - 14)); if (s) for (let i = 0; i < 3; i++) star(b.x + b.w / 2 + (i - 1) * 32, y + 242, 13, i < s ? '#ffcb2e' : '#eadbc0', 3); }
       const l = this.list(), pg = Math.ceil(l.length / 10); text(`Đã nấu ${cooked(l)} trên ${l.length} · Trang ${book.p + 1}/${pg} · Cả sổ: ${Object.keys(save.stars).length} trên ${RECIPES.length}`, 640, 690, 26, '#4a2615', 'center', 1080);
     },
   },

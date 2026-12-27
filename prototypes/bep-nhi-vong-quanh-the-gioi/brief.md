@@ -5,6 +5,8 @@
 
 > Cho bé tầm dưới 10 tuổi chơi
 
+> After play: Test lại các chữ không lỗi, thêm agent âm thanh sinh động, thêm các agent làm chỉnh chu chạy test
+
 **Pitch:** Bé làm đầu bếp nhí, tự tay thái, xào, hấp, lắc, rót hơn 1.000 món ăn và thức uống để đãi những vị khách thú dễ thương trên hành trình từ châu Á sang châu Âu.
 
 **Genre:** nấu ăn bằng thao tác tay *(guessed)*
@@ -45,6 +47,7 @@ Không thua, không bị giục giờ, khách luôn chờ. Từ khoảng món th
 - [x] Khách thú có biểu cảm *(guessed)*
 - [x] Sổ sưu tập, tìm món theo nước *(guessed)*
 - [x] Hướng dẫn bằng hình, đọc tên món bằng giọng nói nếu máy có giọng tiếng Việt, tự lưu tiến trình *(guessed)*
+- [x] Âm thanh sinh động: mỗi thao tác một tiếng riêng, nhạc nền theo từng vùng, tiếng kêu của 10 bạn thú
 
 ## Keep
 -

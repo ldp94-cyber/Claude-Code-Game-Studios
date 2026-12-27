@@ -103,7 +103,7 @@ Xoài xay|daxay|xoai suadac da
 Chanh xay bạc hà|daxay|chanh bacha da
 Sữa đậu nành Nam Tao Hu|hat|dautuong duong
 Sữa tươi trân châu nướng|sua|sua tranchau duong
-Ca cao Thái đá|nong|cacao suadac da
+Cacao Thái đá|nong|cacao suadac da
 Soda siro đỏ|soda|siro chanh soda
 Soda kiwi|soda|kiwi duong soda
 Nước lựu ép Bangkok|ep|luu da
@@ -121,11 +121,11 @@ Siro hồng Bandung|sua|hoahong sua da
 Nước cendol|daxay|ladua dua duong
 Nước lúa mạch chanh|nau|luamach chanh
 Nước tắc ô mai|soda|tac mo da
-Nước ambarella|ep|coc mo da
+Nước cóc Ambarella|ep|coc mo da
 Nước nhãn Longan|nau|nhan duong
 Trà đậu biếc Nyonya|trada|dauhoabiec chanh da
 Nước sương sáo Cincau|nau|suongsao duong
-Đậu nành sương sáo Michael|hat|dautuong suongsao
+Sữa đậu nành sương sáo|hat|dautuong suongsao
 Nước dứa Penang|ep|thom muoi
 Nước nhục đậu khấu|nau|nhucdaukhau duong
 Nước dưa hấu vải|ep|duahau vai da
@@ -153,7 +153,7 @@ Soda sữa Es Soda Gembira|soda|siro suadac soda
 Nước rong biển Es Rumput Laut|sua|rongbien siro dua
 Nước quả salak|ep|salak duong
 Sinh tố mít Nangka|sinhto|mit sua da
-Sinh tố sirsak|sinhto|mangcau sua da
+Sinh tố mãng cầu Sirsak|sinhto|mangcau sua da
 Nước me nghệ Kunyit Asam|nau|nghe me duong
 Nước Es Doger|daxay|dautay dua da`,
 ph: `Nước tắc Calamansi|soda|tac mat da
@@ -175,7 +175,7 @@ Nước mãng cầu Guyabano|ep|mangcau duong
 Trà lá dứa Pandan|nau|ladua sa duong
 Nước lúa mạch rang|nau|luamach duong
 Đá bào sữa ngô Mais con Yelo|daxay|ngo sua da
-Trà Taho uống|sua|dautuong tranchau duong`,
+Sữa đậu nành Taho|sua|dautuong tranchau duong`,
 cn: `Trà Long Tỉnh|tra|tralong
 Trà Phổ Nhĩ|tra|trado
 Trà Ô Long|tra|tra
@@ -185,7 +185,7 @@ Trà hoa cúc táo đỏ|tra|hoacuc chala
 Trà Bát Bảo|tra|hoacuc kytu chala
 Trà gừng đường nâu|tra|gung duong
 Trà hoa hồng|tra|hoahong mat
-Trà bạch trà|tra|hoacuc tralong
+Bạch trà|tra|hoacuc tralong
 Trà kỷ tử|tra|kytu chala
 Trà bưởi mật ong Phúc Kiến|tra|buoi mat
 Trà nở hoa|tra|tralong hoahong
@@ -230,7 +230,7 @@ Trà hoa mộc lan|tra|moclan
 Trà lá hồng|tra|hong tralong
 Trà bưởi đào Jamong|trada|buoi mat da
 Nước dưa hấu Hwachae|soda|duahau dautay soda
-Nước hoa Hwachae ngũ vị|soda|siro le
+Nước lê Hwachae ngũ vị|soda|siro le
 Sữa chuối Hàn Quốc|sua|chuoi sua
 Sữa dâu Hàn Quốc|sua|dautay sua
 Sữa dưa lưới|sua|dualuoi sua
@@ -269,11 +269,11 @@ Soda xanh biển|soda|dauhoabiec soda kem
 Soda yuzu|soda|yuzu soda da
 Soda gừng Nhật|soda|gung soda da
 Soda anh đào|soda|anhdao soda da
-Nước lên men Calpis|soda|suachua soda da
+Nước sữa chua Calpis|soda|suachua soda da
 Nước tía tô đỏ Shiso|nau|tiato chanh duong
 Nước yuzu mật ong|tra|yuzu mat
 Nước gừng Shogayu|tra|gung mat
-Amazake gạo không cồn|hat|gao duong
+Nước gạo ngọt Nhật Bản|hat|gao duong
 Cà phê đá kiểu Nhật|caphe|caphe da
 Cà phê thạch|caphe|caphe thach kem
 Sữa đậu nành Tonyu|hat|dautuong
@@ -319,7 +319,7 @@ Nước kokum|soda|kokum duong da
 Nước lựu Anar|ep|luu muoi
 Nước mận Jamun|ep|nho muoi
 Nước dưa hấu bạc hà|ep|duahau bacha da
-Sinh tố chikoo|sinhto|hongxiem sua da
+Sinh tố sapôchê Chikoo|sinhto|hongxiem sua da
 Sinh tố mãng cầu Sitaphal|sinhto|mangcau sua da
 Sinh tố xoài Mastani|sinhto|xoai sua kem
 Nước chanh dây Ấn|soda|chanhday soda da
@@ -335,7 +335,7 @@ Nước lựu Samarkand|ep|luu
 Nước nho Fergana|ep|nho
 Nước dưa Mirzachul|ep|dualuoi
 Trà sữa Shirchoy|trasua|trado sua muoi
-Nước hồng hoa Sharbat|soda|hoahong duong da`,
+Sharbat hoa hồng Uzbek|soda|hoahong duong da`,
 ir: `Trà Ba Tư|tra|trado duong
 Trà nghệ tây hoa hồng|tra|nghetay hoahong
 Trà quế Chai Darchin|tra|que trado
@@ -359,7 +359,7 @@ Nước chà là Jallab|soda|chala hatdecuoi da
 Nước me Tamarhindi|soda|me duong da
 Nước cam thảo Sous|nau|camthao duong
 Nước mơ Qamar al-Din|nau|mo duong
-Nước hoa hồng Liban|soda|hoahong chanh da
+Nước chanh hoa hồng Liban|soda|hoahong chanh da
 Nước dâu tằm Toot|soda|mamxoi duong da
 Nước lựu Beirut|ep|luu da
 Cà phê trắng hoa cam|tra|hoanhai duong
@@ -389,7 +389,7 @@ Sherbet me Demirhindi|soda|me que da
 Sherbet anh đào Vişne|soda|anhdao duong da
 Compote mơ khô Hoşaf|nau|mo nho duong
 Sữa hạt phỉ|hat|hanhnhan sua mat
-Boza ngũ cốc trẻ em|hat|luamach que`,
+Nước ngũ cốc Thổ Nhĩ Kỳ|hat|luamach que`,
 gr: `Cà phê đá Frappé|caphe|caphe sua da
 Cà phê lạnh Freddo Cappuccino|caphe|caphe sua da
 Cà phê Hy Lạp|caphe|caphe duong
@@ -407,7 +407,7 @@ ua: `Nước trái cây khô Uzvar|nau|le tao nho
 Compote dâu|nau|dautay duong
 Compote anh đào Kyiv|nau|anhdao duong
 Compote mận|nau|man duong
-Kvass bánh mì trẻ em|nau|banhmi nho duong
+Nước bánh mì Ukraina|nau|banhmi nho duong
 Nước Kysil quả mọng|nau|mamxoi vietquat duong
 Sữa chua Ryazhanka|sua|suachua mat
 Sữa Kefir Ukraina|sua|suachua sua
@@ -435,7 +435,7 @@ Nước cà rốt Kubuś|ep|carot tao chuoi`,
 hu: `Nước hoa cơm cháy Bodza|soda|comchay chanh soda
 Nước anh đào chua Meggy|soda|anhdao duong soda
 Nước mâm xôi Málna|soda|mamxoi duong soda
-Nước nho Tokaj trẻ em|ep|nhoxanh
+Nước nho xanh Hungary|ep|nhoxanh
 Nước mơ Kecskemét|ep|mo mat
 Trà tầm xuân Csipkebogyó|tra|tamxuan mat
 Trà táo quế Hungary|tra|tao que
@@ -452,7 +452,7 @@ Nước hoa cơm cháy Holunder|soda|comchay chanh soda
 Nước thảo mộc Alps|soda|bacha tao soda
 Nước mơ Wachau|ep|mo
 Nước lý chua đỏ|soda|siro soda da
-Punch trẻ em Kinderpunsch|nau|hibiscus cam que
+Nước trái cây ấm kiểu Áo|nau|hibiscus cam que
 Trà trái cây Áo|tra|hibiscus tao
 Sữa vani Vanillemilch|nong|sua vani
 Sữa mật ong|nong|sua mat`,
@@ -461,7 +461,7 @@ Nước anh đào soda|soda|anhdao soda
 Nước đại hoàng soda|soda|siro chanh soda
 Nước cola cam Spezi|soda|cam trado soda
 Nước chanh Đức|soda|chanh soda duong
-Punch trẻ em giáng sinh|nau|nho cam que
+Nước nho cam ấm Giáng sinh|nau|nho cam que
 Trà bạc hà Đức|tra|bacha mat
 Trà hoa cúc Kamille|tra|hoacuc
 Trà trái cây Früchtetee|tra|hibiscus tao cam
@@ -514,7 +514,7 @@ Trà thảo mộc Tisane|tra|hoacuc bacha
 Trà cỏ roi ngựa Verveine|tra|roingua mat
 Trà oải hương Provence|tra|oaihuong mat
 Trà Bá Tước kiểu Paris|tra|trado cam
-Nước nho Bourgogne trẻ em|ep|nho
+Nước nho Pháp|ep|nho
 Nước táo Normandie|ep|tao
 Nước lê Williams|ep|le
 Nước cà chua ép|ep|cachua muoi
@@ -532,7 +532,7 @@ Nước chanh Tây Ban Nha|soda|chanh duong da
 Đá dâu Granizado Fresa|daxay|dautay duong da
 Nước cam Valencia|ep|cam
 Nước nho Mosto|ep|nho
-Nước trái cây kiểu Sangria trẻ em|soda|nho cam tao
+Nước trái cây Tây Ban Nha|soda|nho cam tao
 Nước dứa Canary|ep|thom chuoi
 Sữa dâu Batido|sua|dautay sua
 Sữa chuối Batido|sua|chuoi sua
@@ -548,7 +548,7 @@ Nước cam Algarve|ep|cam
 Nước chanh dây Madeira|soda|chanhday duong da
 Nước chanh Limonada|soda|chanh bacha da
 Nước lê Rocha|ep|le
-Siro lý chua Capilé|soda|siro chanh da`,
+Siro chanh Capilé|soda|siro chanh da`,
 nl: `Trà bạc hà tươi|tra|bacha mat
 Sữa hồi Anijsmelk|nong|sua hoi
 Sữa cacao Chocomel|nong|cacao sua
@@ -568,7 +568,7 @@ Trà Anh chanh|tra|trado chanh
 Trà bạc hà Anh|tra|bacha
 Nước chanh gừng ấm|tra|gung chanh mat
 Nước lúa mạch chanh Anh|nau|luamach chanh duong
-Nước gừng Ginger Beer trẻ em|soda|gung chanh soda
+Nước gừng có ga kiểu Anh|soda|gung chanh soda
 Nước hoa cơm cháy Elderflower|soda|comchay chanh soda
 Nước chanh hồng|soda|mamxoi chanh soda
 Nước bồ công anh Burdock|soda|trado bocongan soda
@@ -579,7 +579,7 @@ Sữa Horlicks mạch nha|nong|luamach sua mat
 Sữa lắc vani|sua|vani sua kem
 Sữa lắc dâu|sua|dautay sua kem
 Sữa lắc socola|sua|socola sua kem
-Nước táo Somerset trẻ em|ep|tao
+Nước táo Somerset|ep|tao
 Sinh tố mâm xôi yến mạch|sinhto|mamxoi yenmach sua`,
 se: `Nước hoa cơm cháy Flädersaft|soda|comchay chanh soda
 Nước dâu rừng Lingon|soda|lingon duong da
@@ -587,7 +587,7 @@ Nước việt quất Blåbärssaft|soda|vietquat duong da
 Xúp việt quất uống Blåbärssoppa|nau|vietquat duong
 Xúp tầm xuân Nyponsoppa|nau|tamxuan hanhnhan duong
 Nước mâm xôi Bắc Âu|soda|mamxoi duong soda
-Glögg trẻ em|nau|nho que hanhnhan
+Nước nho quế Giáng sinh|nau|nho que hanhnhan
 Julmust Giáng sinh|soda|trado duong soda
 Socola nóng Varm Choklad|nong|socola kem
 Cà phê trứng Thụy Điển|caphe|caphe trung
