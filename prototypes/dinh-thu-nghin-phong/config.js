@@ -16,9 +16,10 @@ window.CONFIG = {
   star2_left: { value: 0.2, min: 0, max: 1, step: 0.05 },         // candle left for two stars
   skip_after: { value: 3, min: 1, max: 10, step: 1 },             // losses in one room before it can be passed over
   ritual_beat: { value: 0.72, min: 0.25, max: 1.5, step: 0.01 },  // seconds a stone at room 1; it quickens with difficulty
-  candle_light: { value: 110, min: 10, max: 300, step: 5 },        // brightness of a full candle
+  candle_light: { value: 105, min: 10, max: 300, step: 5 },        // brightness of a full candle
   dim_floor: { value: 0.34, min: 0.05, max: 1, step: 0.01 },      // share of that light left as the candle dies
-  room_light: { value: 1.5, min: 0, max: 4, step: 0.05 },         // the moonlight and the room's own glow
+  room_light: { value: 1.7, min: 0, max: 4, step: 0.05 },         // the moonlight and the room's own glow
+  sky_light: { value: 1.1, min: 0, max: 3, step: 0.05 },         // the night sky picture's share, seen best in metal and varnish
   fog: { value: 0.028, min: 0, max: 0.12, step: 0.002 },          // density per metre
   turn_speed: { value: 0.0065, min: 0.001, max: 0.02, step: 0.0005 }, // radians a pixel dragged
   key_turn: { value: 1.7, min: 0.3, max: 5, step: 0.1 },          // radians a second on the arrow keys

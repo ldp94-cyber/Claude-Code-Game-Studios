@@ -23,3 +23,104 @@
   tool: "esbuild, one plain script for play from a file"
   date: 2026-12-28
   ships: true
+- path: assets/files.js
+  origin: licensed
+  source: {product: "the files below, packed together with three.js's basis transcoder"}
+  licence: {id: CC0-1.0, transcoder: Apache-2.0}
+  tool: "dong-mo-hinh.mjs (gltf-transform, ktx2-encoder), textures 512 px"
+  date: 2026-12-28
+  ships: true
+- path: .src/armchair.glb
+  origin: licensed
+  source: {product: "Poly Haven ArmChair_01", by: "Kirill Sannikov", url: "https://polyhaven.com/a/ArmChair_01", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/table.glb
+  origin: licensed
+  source: {product: "Poly Haven round_wooden_table_02", by: "Ulan Cabanilla", url: "https://polyhaven.com/a/round_wooden_table_02", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/plant.glb
+  origin: licensed
+  source: {product: "Poly Haven potted_plant_01", by: "Rico Cilliers", url: "https://polyhaven.com/a/potted_plant_01", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/frame.glb
+  origin: licensed
+  source: {product: "Poly Haven hanging_picture_frame_01", by: "James Ray Cock", url: "https://polyhaven.com/a/hanging_picture_frame_01", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/books.glb
+  origin: licensed
+  source: {product: "Poly Haven book_encyclopedia_set_01", by: "John Malcolm", url: "https://polyhaven.com/a/book_encyclopedia_set_01", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/wood.glb
+  origin: licensed
+  source: {product: "Poly Haven walnut_veneer", by: "Jenelle van Heerden", url: "https://polyhaven.com/a/walnut_veneer", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/planks.glb
+  origin: licensed
+  source: {product: "Poly Haven dark_wooden_planks", by: "Amal Kumar", url: "https://polyhaven.com/a/dark_wooden_planks", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/parquet.glb
+  origin: licensed
+  source: {product: "Poly Haven herringbone_parquet", by: "Jenelle van Heerden, Sergej Majboroda", url: "https://polyhaven.com/a/herringbone_parquet", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/tiles.glb
+  origin: licensed
+  source: {product: "Poly Haven marble_tiles", by: "Charlotte Baglioni", url: "https://polyhaven.com/a/marble_tiles", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/stone.glb
+  origin: licensed
+  source: {product: "Poly Haven marble_01", by: "Rob Tuytel", url: "https://polyhaven.com/a/marble_01", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/velvet.glb
+  origin: licensed
+  source: {product: "Poly Haven velour_velvet", by: "colormass, Rico Cilliers", url: "https://polyhaven.com/a/velour_velvet", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/plaster.glb
+  origin: licensed
+  source: {product: "Poly Haven clay_plaster", by: "Amal Kumar", url: "https://polyhaven.com/a/clay_plaster", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/leather.glb
+  origin: licensed
+  source: {product: "Poly Haven brown_leather", by: "Rob Tuytel", url: "https://polyhaven.com/a/brown_leather", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/carpet.glb
+  origin: licensed
+  source: {product: "Poly Haven poly_wool_herringbone", by: "colormass, Rico Cilliers", url: "https://polyhaven.com/a/poly_wool_herringbone", through: "npm fitout-assets 1.2.0"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-28
+  ships: true
+- path: .src/night.hdr
+  origin: licensed
+  source: {product: "night environment, 512x256", url: "https://github.com/pmndrs/assets", through: "npm @pmndrs/assets 1.7.0"}
+  licence: {id: CC0-1.0}
+  tool: "converted from EXR to HDR"
+  date: 2026-12-28
+  ships: true
+# Stand-ins still drawn by code in world.js, to be replaced by real models (placeholder: true):
+#   the ten suspects and Kẻ Không Bóng; the evidence objects; shelf, desk, fireplace, piano, coffin,
+#   barrels, mirror, chest, cabinet, clock, side table, door, candle stand, stones and puzzle boards.

@@ -5,53 +5,58 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dinh Thự Nghìn Phòng</title>
 <meta name="claude:search" content="Game giải đố phá án kinh dị 3D bằng three.js, tiếng Việt. Người chơi là thám tử trong dinh thự gothic có 1000 phòng: suy luận hung thủ, tìm vật chứng, mật mã, cơ quan, nghi thức. Ngọn nến là đồng hồ. 3D detective escape-room puzzle game.">
 <style>
   :root { --night: #070c12; --panel: #0e161ef2; --line: #6b5732; --amber: #ffc46b; --text: #f0e4c8; --dim: #b9ad93; --blood: #e0686a; --spirit: #86f5bd; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; color: var(--text); font: 18px/1.5 "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif; font-variant-numeric: tabular-nums; }
+  :root { --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; background: var(--night); overflow: hidden; color: var(--text); font: 18px/1.5 "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif; font-variant-numeric: tabular-nums; }
   canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
   #vignette { position: fixed; inset: 0; pointer-events: none; }
-  button { font: inherit; color: var(--text); background: #16202a; border: 1px solid var(--line); padding: 8px 18px; cursor: pointer; border-radius: 2px; }
+  button { font: inherit; color: var(--text); background: #16202a; border: 1px solid var(--line); padding: 8px 18px; min-height: 48px; min-width: 48px; cursor: pointer; border-radius: 2px; touch-action: manipulation; }
   button:hover, button:focus-visible { background: #2b2a22; border-color: var(--amber); outline: none; }
   button.main { background: #7a4a16; border-color: var(--amber); color: #fff3d6; } button.main:hover { background: #95601f; }
   button:disabled { opacity: .72; cursor: default; }
   .rune { width: 1.25em; height: 1.25em; vertical-align: -.28em; fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   #hud { position: fixed; inset: 0; pointer-events: none; } #hud button { pointer-events: auto; }
-  #where { position: absolute; left: 24px; top: 18px; max-width: min(560px, 60vw); text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+  #where { position: absolute; left: calc(24px + var(--l)); top: calc(18px + var(--t)); max-width: min(560px, 60vw); text-shadow: 0 1px 6px #000, 0 0 2px #000; }
   #where b { color: var(--amber); font-size: 22px; font-weight: 600; } #task { font-size: 18px; }
-  #tools { position: absolute; right: 24px; top: 18px; display: flex; gap: 8px; }
+  #tools { position: absolute; right: calc(24px + var(--r)); top: calc(14px + var(--t)); display: flex; gap: 8px; }
   #tools button { font-size: 16px; padding: 6px 12px; }
-  #time { position: absolute; left: 24px; bottom: 20px; display: flex; align-items: flex-end; gap: 12px; text-shadow: 0 1px 5px #000; }
+  #time { position: absolute; left: calc(24px + var(--l)); bottom: calc(20px + var(--b)); display: flex; align-items: flex-end; gap: 12px; text-shadow: 0 1px 5px #000; }
   #clock { font-size: 30px; line-height: 1; } #time.low #clock { color: var(--blood); } #why { font-size: 16px; color: var(--spirit); }
-  #act { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 10px; }
+  #act { position: absolute; left: 50%; bottom: calc(20px + var(--b)); transform: translateX(-50%); display: flex; gap: 10px; }
   #say { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: max-content; max-width: min(620px, 86vw); background: var(--panel); border-left: 3px solid var(--amber); padding: 12px 20px; font-size: 19px; opacity: 0; transition: opacity .25s; }
   #say.on { opacity: 1; } #say.bad { border-color: var(--blood); } #say.ghost { border-color: var(--spirit); }
   #tip { position: absolute; padding: 2px 10px; background: var(--panel); font-size: 16px; transform: translate(-50%, -170%); white-space: nowrap; display: none; }
-  #note { position: fixed; right: 0; top: 0; bottom: 0; width: 440px; padding: 74px 24px 20px; background: linear-gradient(90deg, #0e161ee6, #0c131af7); border-left: 1px solid var(--line); overflow: auto; pointer-events: auto; transform: translateX(102%); transition: transform .28s ease-out; }
+  #note { position: fixed; right: 0; top: calc(72px + var(--t)); bottom: 0; width: calc(440px + var(--r)); padding: 14px calc(24px + var(--r)) calc(20px + var(--b)) 24px; touch-action: pan-x pan-y; background: linear-gradient(90deg, #0e161ee6, #0c131af7); border-left: 1px solid var(--line); overflow: auto; pointer-events: auto; transform: translateX(102%); transition: transform .28s ease-out; }
   #note.on { transform: none; } #note h2 { margin: 0 0 8px; font-size: 22px; color: var(--amber); font-weight: 600; } #note h3 { margin: 16px 0 6px; font-size: 17px; color: var(--dim); font-weight: 600; }
   #note ol { margin: 0; padding-left: 26px; } #note li { margin: 5px 0; } #note li.off { color: #8d846f; list-style: none; } #note li.got { color: #978d77; text-decoration: line-through; } #note li.mark { background: #1d4030; box-shadow: 0 0 0 4px #1d4030; }
   #note p { margin: 6px 0; font-size: 16px; color: var(--dim); }
   .grid { border-collapse: collapse; margin-top: 6px; font-size: 14px; } .grid th { font-weight: 400; color: var(--dim); text-align: left; padding: 2px 5px 2px 0; }
   .grid thead th { height: 112px; vertical-align: bottom; padding: 0; } .grid thead span { writing-mode: vertical-rl; transform: rotate(180deg); display: block; margin: 0 auto; line-height: 1.1; max-height: 110px; }
-  .grid td { border: 1px solid #4b4330; padding: 0; } .grid td.gap { border: 0; width: 7px; } .grid td button { width: 30px; height: 28px; border: 0; padding: 0; background: #121b23; display: block; } .grid td button:hover { background: #2b2a22; }
+  .grid td { border: 1px solid #4b4330; padding: 0; } .grid td.gap { border: 0; width: 7px; } .sheet { overflow-x: auto; touch-action: pan-x pan-y; } .grid td button { min-width: 0; min-height: 0; width: 30px; height: 28px; border: 0; padding: 0; background: #121b23; display: block; } .grid td button:hover { background: #2b2a22; }
   .grid svg { width: 18px; height: 18px; fill: none; stroke-width: 3; stroke-linecap: round; display: block; margin: auto; }
   .pick { display: flex; flex-wrap: wrap; gap: 6px; } .pick button { font-size: 16px; padding: 4px 11px; } .pick button.sel { background: #7a4a16; border-color: var(--amber); }
   .abc { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; font-size: 16px; text-align: center; } .abc span { background: #16202a; padding: 2px 0; }
-  #over { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; background: radial-gradient(#070c1299, #04070bea); }
-  #over.on { display: flex; } #over.clear { background: linear-gradient(90deg, #04070bf0 0%, #04070bb0 38%, #04070b10 70%); justify-content: flex-start; text-align: left; padding-left: 7vw; }
+  #over { position: fixed; inset: 0; display: none; align-items: safe center; justify-content: center; text-align: center; overflow: auto; touch-action: pan-y; padding: calc(24px + var(--t)) calc(24px + var(--r)) calc(24px + var(--b)) calc(24px + var(--l)); background: radial-gradient(#070c1299, #04070bea); }
+  #over.on { display: flex; } #over.clear { background: linear-gradient(90deg, #04070bf0 0%, #04070bb0 38%, #04070b10 70%); justify-content: flex-start; text-align: left; padding-left: calc(7vw + var(--l)); }
   .card { max-width: 660px; } .card h1 { font-size: clamp(40px, 6vw, 74px); line-height: 1.08; margin: 0 0 14px; font-weight: 600; color: #ffe0a6; text-wrap: balance; } .card h2 { font-size: 36px; margin: 0 0 10px; color: var(--amber); font-weight: 600; }
   .card p { margin: 10px 0; font-size: 20px; } .card .small { font-size: 16px; color: var(--dim); } .row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; } #over:not(.clear) .row { justify-content: center; }
   .stars svg { width: 46px; height: 46px; margin: 0 4px; } .stars svg, .cell .st svg { fill: #2a2f33; stroke: #6b5732; stroke-width: 1; } .stars svg.on, .cell .st svg.on { fill: var(--amber); }
-  #rooms { width: min(1120px, 96vw); max-height: 94vh; overflow: auto; text-align: left; background: var(--panel); border: 1px solid var(--line); padding: 22px 26px; }
+  #rooms { width: min(1120px, 96vw); max-height: 94vh; overflow: auto; touch-action: pan-y; text-align: left; background: var(--panel); border: 1px solid var(--line); padding: 22px 26px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } .tabs button { font-size: 15px; padding: 4px 10px; } .tabs .sel { background: #7a4a16; border-color: var(--amber); }
   .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .cell { padding: 5px 4px; font-size: 17px; line-height: 1.15; text-align: center; min-height: 60px; } .cell .rune { width: 18px; height: 18px; } .cell .st svg { width: 14px; height: 14px; } .cell.last { border-color: var(--blood); }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .top h2 { margin: 0; color: var(--amber); }
   .tag { position: fixed; transform: translate(-50%, 0); font-size: 18px; text-shadow: 0 1px 4px #000; white-space: nowrap; }
-  @media (min-width: 861px) { body:has(#note.on) #say { left: calc((100vw - 440px) / 2); max-width: min(620px, calc(100vw - 480px)); } }
+  @media (min-width: 861px) { body:has(#note.on) #say, body:has(#note.on) #act { left: calc((100vw - min(440px, 47vw)) / 2); max-width: min(620px, calc(53vw - 24px)); } }
   @media (max-width: 860px) { #note { width: 100%; top: auto; height: 52vh; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); } #tools button { font-size: 14px; padding: 5px 8px; } #where { top: 62px; max-width: 92vw; } #where b { font-size: 18px; } #task { font-size: 16px; } #over.clear { padding-left: 24px; background: #04070bb0; } .cells { grid-template-columns: repeat(5, 1fr); } }
+  .bar { height: 10px; background: #16202a; border: 1px solid var(--line); margin: 18px 0; } .bar i { display: block; height: 100%; width: 0; background: var(--amber); }
+  .set { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; text-align: left; margin-top: 14px; } .set .pick button { font-size: 17px; } textarea { width: 100%; height: 84px; background: #0b1219; color: var(--text); border: 1px solid var(--line); font: 16px/1.4 monospace; padding: 8px; user-select: text; -webkit-user-select: text; touch-action: auto; }
+  @media (pointer: coarse) { .grid td button { width: 48px; height: 48px; } .grid svg { width: 26px; height: 26px; } .grid tbody th { position: sticky; left: 0; background: #0c131a; z-index: 1; min-width: 74px; } .pick button { min-width: 48px; } .kbd { display: none; } .cells { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } }
+  @media (max-height: 520px) { #tools button { font-size: 15px; } #where { max-width: 44vw; } #where b { font-size: 18px; line-height: 1.2; } #task { font-size: 15px; line-height: 1.35; } #note { width: calc(min(400px, 47vw) + var(--r)); font-size: 16px; } #wick { height: 56px; width: 23px; } #clock { font-size: 24px; } #say { bottom: 78px; font-size: 16px; padding: 8px 14px; } .card h1 { font-size: 34px; margin-bottom: 6px; } .card h2 { font-size: 26px; margin-bottom: 4px; } .card p { font-size: 16px; margin: 6px 0; } .card .small { font-size: 14px; } .row { margin-top: 12px; gap: 8px; } .stars svg { width: 34px; height: 34px; } }
 </style>
 </head>
 <body>
@@ -62,12 +67,16 @@
   <div id="time"><svg id="wick" width="34" height="84" viewBox="0 0 34 84"><path id="fl" d="M17 0C21 8 25 12 22 19C20 23 14 23 12 19C9 12 14 8 17 0Z" fill="#ffc46b"/><g id="body"><path d="M7 26H27V80H7Z" fill="#efe2c0"/><path d="M7 26H12V40Q9 44 7 38Z" fill="#fff6dd"/></g><path d="M1 78H33L28 84H6Z" fill="#8b6a34"/></svg><div><div id="clock"></div><div id="why"></div></div></div>
   <div id="say" role="status"></div><div id="act"></div><div id="tip"></div>
   <aside id="note"></aside>
-  <div id="tools"><button id="bHint">Gợi ý (H)</button><button id="bNote">Sổ tay (N)</button><button id="bPause">Dừng (Esc)</button></div>
+  <div id="tools"><button id="bHint">Gợi ý<span class="kbd"> (H)</span></button><button id="bNote">Sổ tay<span class="kbd"> (N)</span></button><button id="bPause">Dừng<span class="kbd"> (Esc)</span></button></div>
 </div>
 <div id="over"></div>
 <script src="vendor/three.js"></script>
 <script src="vendor/cannon.js"></script>
 <script src="config.js"></script>
+<script src="save.js"></script>
+<script src="assets/files.js"></script>
+<script src="realistic.js"></script>
+<script src="art.js"></script>
 <script src="levels.js"></script>
 <script src="story.js"></script>
 <script src="physics.js"></script>
@@ -91,16 +100,26 @@ const stars = n => [1, 2, 3].map(i => STAR(i <= n)).join('');
 const TYPE_RUNE = { deduce: 0, search: 3, cipher: 7, gears: 1, ritual: 2 };
 
 // ---- Progress, kept between visits -------------------------------------------------------
-const KEY = 'dinh-thu-nghin-phong';
-let save = { next: 1, stars: {}, lost: {}, all: false, muted: false };
-try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* a fresh house */ }
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* private window: progress lasts the visit */ } };
+const TESTING = ['manual', 'seed', 'scene'].some(k => params.has(k)); // a check neither reads nor writes the player's progress
+const FRESH = () => ({ next: 1, stars: {}, lost: {}, all: false, muted: false, level: 'vua', fps: 60, meter: false });
+let save = FRESH(), saveBad = false;
+const keep = () => { if (!TESTING) Save.set(save).then(() => { if (!Save.ok && !saveBad) { saveBad = true; say('Không lưu được tiến trình trên máy này. Hãy vào Cài đặt để xuất mã tiến trình.', 'bad', 9); } }); };
+async function loadSave() {
+  if (TESTING) return; await Save.ready; let d = Save.data;
+  if (!d) try { d = JSON.parse(localStorage.getItem('dinh-thu-nghin-phong') || 'null'); } catch (e) { d = null; } // progress from before the settings screen
+  adopt(d); if (d && !Save.data) keep();
+}
+function adopt(d) { // takes only what has the right shape
+  const f = FRESH(), o = d && typeof d === 'object' ? d : {}; for (const k in f) if (typeof o[k] === typeof f[k] && o[k] !== null) f[k] = o[k];
+  f.next = Math.max(1, Math.min(LEVELS.TOTAL, Math.floor(f.next) || 1)); if (!['thap', 'vua', 'cao'].includes(f.level)) f.level = 'vua'; if (f.fps !== 30) f.fps = 60; save = f; muted = f.muted; if (audio) audio.out.gain.value = muted ? 0 : tune.volume;
+}
 const isOpen = n => save.all || n <= save.next;
 
 // ---- Input ---------------------------------------------------------------------------------
 const down = new Set(), hit = new Set();
 const pressed = code => hit.has(code);
 addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
   startAudio();
   if (e.target.tagName === 'BUTTON' && (e.code === 'Enter' || e.code === 'Space')) return; // the focused button takes it
   if (!e.repeat) { down.add(e.code); hit.add(e.code); }
@@ -127,9 +146,12 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 const zoom = k => { WORLD.cam.dist = Math.max(4.5, Math.min(17, WORLD.cam.dist * k)); };
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (scene === 'play') zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
 addEventListener('resize', () => WORLD.resize());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { keep(); if (audio) audio.ac.suspend(); if (scene === 'play' && state.phase === 'play' && !CHEAP) go('pause'); } else if (audio) audio.ac.resume();
+});
 
 // ---- Sound: all made here ------------------------------------------------------------------
-let audio = null, muted = save.muted;
+let audio = null, muted = false;
 function startAudio() {
   if (!audio) {
     const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)();
@@ -203,20 +225,20 @@ function drawHud() {
 }
 function act() { // the buttons under the room
   const a = $('act'); a.innerHTML = '';
-  const b = (label, fn, main) => { const e = document.createElement('button'); e.textContent = label; if (main) e.className = 'main'; e.onclick = () => { e.blur(); fn(); }; a.append(e); };
+  const b = (label, fn, main) => { const e = document.createElement('button'); e.textContent = label; if (main) e.className = 'main'; e.onclick = () => { e.blur(); fn(); }; if (label.includes(' (')) e.innerHTML = label.replace(/( \(.*\))/, '<span class="kbd">$1</span>'); a.append(e); };
   if (!state || state.phase !== 'play') return;
   if (L.type === 'cipher') b('Kéo chốt (Enter)', pull, true);
   if (L.type === 'ritual') b('Xem lại', () => { if (!state.show) { state.pos = 0; showRitual(1); } });
 }
 const SVG_X = '<svg viewBox="0 0 24 24" stroke="#d98a7a"><path d="M5 5L19 19M19 5L5 19"/></svg>', SVG_V = '<svg viewBox="0 0 24 24" stroke="#86f5bd"><path d="M4 13L10 19L20 5"/></svg>';
 function drawNote() {
-  const n = $('note'), top = n.scrollTop; let h = '';
+  const n = $('note'), top = n.scrollTop, side = n.querySelector('.sheet')?.scrollLeft || 0; let h = '';
   const line = (c, i) => state.found.includes(i) ? `<li class="${state.hinted.includes(i) ? 'mark' : ''}" value="${i + 1}">${rich(c.text)}</li>` : `<li class="off">Manh mối ${i + 1}: chưa tìm thấy</li>`;
   if (L.type === 'deduce') {
     h = `<h2>Sổ tay</h2><ol>${L.clues.map(line).join('')}</ol><p>Mỗi người ở một nơi khác nhau và giữ một vật khác nhau. Hung thủ ra tay tại nơi mình ở, bằng vật mình giữ.</p>`;
     if (L.n > 1) {
       const col = [...L.places.map((p, i) => ['p' + i, p]), null, ...L.weapons.map((w, i) => ['w' + i, w.name])];
-      h += `<h3>Bảng suy luận (bấm ô để đánh dấu)</h3><table class="grid"><thead><tr><th></th>${col.map(c => c ? `<th><span>${c[1]}</span></th>` : '<td class="gap"></td>').join('')}</tr></thead>${L.people.map((p, i) => `<tr><th>${p.name}</th>${col.map(c => c ? `<td><button data-mark="${i}${c[0]}" aria-label="${p.name}, ${c[1]}">${['', SVG_X, SVG_V][state.marks[i + c[0]] || 0]}</button></td>` : '<td class="gap"></td>').join('')}</tr>`).join('')}</table>`;
+      h += `<h3>Bảng suy luận (bấm ô để đánh dấu)</h3><div class="sheet"><table class="grid"><thead><tr><th></th>${col.map(c => c ? `<th><span>${c[1]}</span></th>` : '<td class="gap"></td>').join('')}</tr></thead>${L.people.map((p, i) => `<tr><th>${p.name}</th>${col.map(c => c ? `<td><button data-mark="${i}${c[0]}" aria-label="${p.name}, ${c[1]}">${['', SVG_X, SVG_V][state.marks[i + c[0]] || 0]}</button></td>` : '<td class="gap"></td>').join('')}</tr>`).join('')}</table></div>`;
     }
     if (L.clues.some(c => c.trait)) h += `<h3>Đặc điểm</h3><p>${L.people.map(p => `${p.name}: ${p.trait}`).join('. ')}.</p>`;
     const opt = (k, list) => `<div class="pick">${list.map((x, i) => `<button data-guess="${k}${i}" class="${state.guess[k] === i ? 'sel' : ''}">${x}</button>`).join('')}</div>`;
@@ -229,7 +251,7 @@ function drawNote() {
     if (L.kind === 'lock') h += '<p>Mật mã gồm các chữ số khác nhau, từ 0 đến 9.</p>';
     if (L.kind === 'shift') h += `<h3>Bảng chữ cái</h3><div class="abc">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => `<span>${c}</span>`).join('')}</div><p>Lùi quá A thì vòng lại Z.</p>`;
   }
-  n.innerHTML = h; n.scrollTop = top;
+  n.innerHTML = h; n.scrollTop = top; if (side) n.querySelector('.sheet').scrollLeft = side;
   if (!state.score) n.querySelectorAll('.pick button, .grid button, #accuse').forEach(b => { b.disabled = b.disabled || state.phase !== 'play'; });
 }
 $('note').addEventListener('click', e => {
@@ -336,23 +358,35 @@ function loseRoom() {
 function introCard(on) { const o = $('over'); if (on) { o.className = 'on'; o.style.pointerEvents = 'none'; o.innerHTML = `<div class="card"><p class="small">${STORY.WINGS[L.wing].name}, phòng ${L.n} trên ${LEVELS.TOTAL}</p><h2>${tale.room}</h2><p>${tale.intro}</p></div>`; } else if (scene === 'play') { o.className = ''; o.style.pointerEvents = ''; } }
 
 // ---- Screens -------------------------------------------------------------------------------
+const K = k => `<span class="kbd"> (${k})</span>`;
+let loaded = 0, broken = '', back = 'title', code = '', typed = '', sure = false, told = '';
+const LEVEL_NAMES = { thap: 'Thấp', vua: 'Vừa', cao: 'Cao' };
 const screens = {
+  loading() { return ['', broken ? `<div class="card"><h2>Thiếu một phần căn nhà</h2><p>Không nạp được file: <b>${esc(broken)}</b></p><p class="small">Tải lại trang để thử lần nữa, hoặc chơi với hình đơn giản.</p><div class="row"><button class="main" data-go="reload">Tải lại</button><button data-go="plain">Chơi với hình đơn giản</button></div></div>` : `<div class="card"><h2>Đang mở cửa dinh thự</h2><div class="bar"><i id="bar" style="width:${loaded * 100}%"></i></div><p class="small">Mọi thứ nằm sẵn trong game, không tải từ mạng.</p></div>`]; },
+  fresh() { return ['', `<div class="card"><h2>Chơi mới từ phòng 1?</h2><p>Tiến trình hiện tại (phòng ${save.next}, ${Object.keys(save.stars).length} phòng đã giải) sẽ bị ghi đè.</p><p class="small">Muốn giữ lại, hãy vào Cài đặt và xuất mã tiến trình trước.</p><div class="row"><button data-go="wipe">Ghi đè, chơi mới</button><button class="main" data-go="title">Giữ tiến trình</button></div></div>`]; },
+  settings() {
+    const opt = (k, list) => `<div class="pick">${list.map(([v, t]) => `<button data-set="${k}:${v}" class="${String(save[k]) === String(v) ? 'sel' : ''}">${t}</button>`).join('')}</div>`;
+    return ['', `<div class="card"><h2>Cài đặt</h2><div class="set"><span>Đồ họa</span>${opt('level', Object.entries(LEVEL_NAMES))}<span>Hình mỗi giây</span>${opt('fps', [[30, '30'], [60, '60']])}<span>Bảng đo</span>${opt('meter', [[true, 'Hiện'], [false, 'Ẩn']])}<span>Âm thanh</span>${opt('muted', [[false, 'Bật'], [true, 'Tắt']])}</div>
+    <div class="row"><button data-go="export">Xuất tiến trình</button><button data-go="import">Nhập tiến trình</button><button class="main" data-go="back">Xong${K('Esc')}</button></div></div>`];
+  },
+  export() { return ['', `<div class="card"><h2>Xuất tiến trình</h2><p class="small">Chép mã này, rồi dán vào mục Nhập tiến trình trên máy khác.</p><textarea id="code" readonly>${code}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="copy">Chép mã</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
+  import() { return ['', `<div class="card"><h2>Nhập tiến trình</h2><p class="small">Dán mã đã xuất. Tiến trình đang có trên máy này sẽ bị ghi đè.</p><textarea id="code" ${sure ? 'readonly' : ''}>${esc(typed)}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="take">${sure ? 'Đúng, ghi đè' : 'Nhập'}</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
   title() {
     const has = save.next > 1, done = Object.keys(save.stars).length;
     return ['clear', `<div class="card"><h1>Dinh Thự Nghìn Phòng</h1><p>Bạn là thám tử được mời tới một căn nhà không có lối ra. Mỗi phòng là một câu đố. Mỗi ngọn nến là quãng đời còn lại của bạn.</p>
-    <div class="row"><button class="main" data-go="next">${has ? `Vào phòng ${save.next}` : 'Bước vào'} (Enter)</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button></div>
-    <p class="small">Kéo nền hoặc phím mũi tên: xoay phòng. Cuộn: phóng to. Bấm: xem xét.<br>Kéo một đồ vật: cầm lên, dời đi, ném. H: gợi ý. N: sổ tay. Esc: tạm dừng.</p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
+    <div class="row"><button class="main" data-go="next">${has ? `Chơi tiếp: phòng ${save.next}` : 'Bước vào'}${K('Enter')}</button>${has ? '<button data-go="fresh">Chơi mới</button>' : ''}<button data-go="rooms">Chọn phòng</button><button data-go="settings">Cài đặt</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng${K('M')}</button></div>
+    <p class="small">Kéo nền<span class="kbd"> hoặc phím mũi tên</span>: xoay phòng. Chụm hai ngón<span class="kbd"> hoặc cuộn</span>: phóng to. Bấm: xem xét. Kéo một đồ vật: cầm lên, dời đi, ném.<span class="kbd"> H: gợi ý. N: sổ tay. Esc: tạm dừng.</span></p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
   },
-  pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục (Esc)</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button><button data-go="title">Về cửa chính</button></div></div>`]; },
-  over() { const skip = save.lost[L.n] >= tune.skip_after && L.n < LEVELS.TOTAL; return ['', `<div class="card"><h2>Nến đã tắt</h2><p>Trong bóng tối, có ai đó gọi đúng tên bạn.</p><p class="small">Câu đố của phòng ${L.n} vẫn như cũ. Những gì bạn đã suy luận ra vẫn còn đúng.</p><div class="row"><button class="main" data-go="retry">Thắp lại nến (Enter)</button>${skip ? '<button data-go="skip">Bỏ qua phòng này</button>' : ''}<button data-go="rooms">Chọn phòng</button></div></div>`]; },
+  pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục${K('Esc')}</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="settings">Cài đặt</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng${K('M')}</button><button data-go="title">Về cửa chính</button></div></div>`]; },
+  over() { const skip = save.lost[L.n] >= tune.skip_after && L.n < LEVELS.TOTAL; return ['', `<div class="card"><h2>Nến đã tắt</h2><p>Trong bóng tối, có ai đó gọi đúng tên bạn.</p><p class="small">Câu đố của phòng ${L.n} vẫn như cũ. Những gì bạn đã suy luận ra vẫn còn đúng.</p><div class="row"><button class="main" data-go="retry">Thắp lại nến${K('Enter')}</button>${skip ? '<button data-go="skip">Bỏ qua phòng này</button>' : ''}<button data-go="rooms">Chọn phòng</button></div></div>`]; },
   results() {
     const t = Math.ceil(state.left), end = L.n === 10 ? '<p>Chương mở đầu khép lại. Phía trước còn 990 cánh cửa.</p>' : '';
-    return ['', `<div class="card"><p class="small">Phòng ${L.n}: ${tale.room}</p><div class="stars">${stars(state.score)}</div><p>${tale.bit}</p>${end}<p class="small">Nến còn ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}. ${state.hints ? `Gợi ý đã dùng: ${state.hints}. ` : ''}${state.wrong ? `Sai: ${state.wrong} lần.` : 'Không sai lần nào.'}</p><div class="row"><button class="main" data-go="next">${L.n < LEVELS.TOTAL ? 'Mở cánh cửa kế tiếp' : 'Trở lại phòng 1'} (Enter)</button><button data-go="retry">Chơi lại</button><button data-go="rooms">Chọn phòng</button></div></div>`];
+    return ['', `<div class="card"><p class="small">Phòng ${L.n}: ${tale.room}</p><div class="stars">${stars(state.score)}</div><p>${tale.bit}</p>${end}<p class="small">Nến còn ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}. ${state.hints ? `Gợi ý đã dùng: ${state.hints}. ` : ''}${state.wrong ? `Sai: ${state.wrong} lần.` : 'Không sai lần nào.'}</p><div class="row"><button class="main" data-go="next">${L.n < LEVELS.TOTAL ? 'Mở cánh cửa kế tiếp' : 'Trở lại phòng 1'}${K('Enter')}</button><button data-go="retry">Chơi lại</button><button data-go="rooms">Chọn phòng</button></div></div>`];
   },
   rooms() {
     const from = roomTab * 100; let c = '';
     for (let n = from + 1; n <= from + 100; n++) { const o = isOpen(n), ty = LEVELS.typeOf(n); c += `<button class="cell ${n % 10 ? '' : 'last'}" ${o ? `data-room="${n}"` : 'disabled'} title="${LEVELS.TYPE_NAMES[ty]}">${n} ${runeSvg(TYPE_RUNE[ty])}<div class="st">${stars(save.stars[n] || 0)}</div></button>`; }
-    return ['', `<div id="rooms"><div class="top"><h2>Nghìn cánh cửa</h2><div><button data-go="all">${save.all ? 'Khóa lại theo tiến độ' : 'Mở khóa mọi phòng'}</button> <button data-go="title">Quay ra (Esc)</button></div></div>
+    return ['', `<div id="rooms"><div class="top"><h2>Nghìn cánh cửa</h2><div><button data-go="all">${save.all ? 'Khóa lại theo tiến độ' : 'Mở khóa mọi phòng'}</button> <button data-go="title">Quay ra${K('Esc')}</button></div></div>
     <div class="tabs">${STORY.WINGS.map((w, i) => `<button data-tab="${i}" class="${i === roomTab ? 'sel' : ''}">${w.name}</button>`).join('')}</div><div class="cells">${c}</div>
     <p class="small">${Object.entries(LEVELS.TYPE_NAMES).map(([k, v]) => `${runeSvg(TYPE_RUNE[k])} ${v}`).join(' &nbsp; ')} &nbsp; Viền đỏ: phòng khép lại một vụ án.</p></div>`];
   },
@@ -361,25 +395,43 @@ let current = 1, tags = [];
 function go(to) {
   scene = to; const o = $('over'); o.style.pointerEvents = ''; $('hud').hidden = !(to === 'play' || to === 'pause'); $('tip').style.display = 'none';
   if (screens[to]) { const [cls, html] = screens[to](); o.className = 'on ' + cls; o.innerHTML = html; } else o.className = '';
-  if (to === 'title' || to === 'rooms') backdrop();
+  if (to === 'title' || to === 'rooms') backdrop(); $('over').scrollTop = 0;
 }
 function backdrop() { // the house behind the title
   if (L && L.type === 'none') return; L = { n: 21, type: 'none', wing: 0, seed: 77 }; state = { ...(state || {}), n: 0, phase: 'idle', t: 0, left: 1, total: 1, stranger: false, score: 0 };
   WORLD.build(L, STORY.WINGS[0]); WORLD.figure.visible = true; WORLD.figure.position.set(-1.1, 0, -1.3); WORLD.figure.scale.setScalar(1.35); Object.assign(view, { burn: 0.8, lightOn: 1, flare: 0, door: 0.35, shift: 0 }); Object.assign(WORLD.cam, { yaw: 0.35, pitch: 0.36, dist: 9, look: 1.5 }); fly.length = 0;
 }
 function enter(n) { current = n; reset(n); go('play'); introCard(true); }
+function setting(k, v) {
+  save[k] = v === 'true' ? true : v === 'false' ? false : k === 'fps' ? +v : v; if (k === 'muted') setMuted(save.muted); else keep();
+  WORLD.q.set(save.level, save.fps); WORLD.q.meter(save.meter); go('settings');
+}
+async function take() { // the second press overwrites; a bad code changes nothing
+  if (!sure) { typed = $('code').value; if (!typed.trim()) { told = 'Chưa có mã nào trong ô.'; go('import'); return; } sure = true; told = 'Bạn chắc chứ? Bấm lần nữa để ghi đè tiến trình trên máy này.'; go('import'); return; }
+  const had = JSON.parse(JSON.stringify(save)), ok = await Save.import(typed); sure = false;
+  if (!ok) { told = 'Mã không đúng hoặc không lưu được. Tiến trình cũ vẫn còn nguyên.'; go('import'); return; }
+  adopt({ ...Save.data, level: had.level, fps: had.fps, meter: had.meter, muted: had.muted }); keep(); typed = ''; back = 'title'; told = ''; L = null; go('title');
+}
 function choose(what) {
   startAudio();
+  if (what === 'settings') { if (scene === 'title' || scene === 'pause') back = scene; sure = false; told = ''; go('settings'); return; }
+  if (what === 'back') { go(back); return; } if (what === 'reload') { location.reload(); return; } if (what === 'plain') { open(); return; }
+  if (what === 'wipe') { const s = save; save = { ...FRESH(), level: s.level, fps: s.fps, meter: s.meter, muted: s.muted }; keep(); enter(1); return; }
+  if (what === 'export') { Save.set(save); code = Save.export(); told = ''; go('export'); return; }
+  if (what === 'import') { typed = ''; sure = false; told = ''; go('import'); return; } if (what === 'take') { take(); return; }
+  if (what === 'copy') { const t = $('code'); t.focus(); t.select(); const say2 = m => { told = m; go('export'); }; try { navigator.clipboard.writeText(code).then(() => say2('Đã chép mã.'), () => say2('Máy không cho chép tự động: nhấn giữ vào ô để chép.')); } catch (e) { say2('Máy không cho chép tự động: nhấn giữ vào ô để chép.'); } return; }
   if (what === 'next') enter(scene === 'title' ? save.next : L.n < LEVELS.TOTAL ? L.n + 1 : 1);
   else if (what === 'retry') enter(current); else if (what === 'resume') { go('play'); act(); }
   else if (what === 'skip') { save.next = Math.max(save.next, L.n + 1); keep(); enter(L.n + 1); }
   else if (what === 'mute') { setMuted(!muted); if (screens[scene]) go(scene); } else if (what === 'all') { save.all = !save.all; keep(); go('rooms'); }
   else if (what === 'rooms') { roomTab = Math.floor(((state && state.n) || save.next) - 1 >= 0 ? (((state && state.n) || save.next) - 1) / 100 : 0); go('rooms'); } else go(what);
 }
-$('over').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sfx.click(); if (b.dataset.go) choose(b.dataset.go); else if (b.dataset.room) enter(+b.dataset.room); else if (b.dataset.tab) { roomTab = +b.dataset.tab; go('rooms'); } });
-$('bHint').onclick = e => { e.target.blur(); hint(); }; $('bNote').onclick = e => { e.target.blur(); toggleNote(); }; $('bPause').onclick = e => { e.target.blur(); if (state.phase === 'play') go('pause'); };
+$('over').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sfx.click(); if (b.dataset.go) choose(b.dataset.go); else if (b.dataset.set) setting(...b.dataset.set.split(':')); else if (b.dataset.room) enter(+b.dataset.room); else if (b.dataset.tab) { roomTab = +b.dataset.tab; go('rooms'); } });
+for (const [id, key] of [['bHint', 'KeyH'], ['bNote', 'KeyN'], ['bPause', 'Escape']]) $(id).onclick = e => { e.currentTarget.blur(); startAudio(); hit.add(key); }; // the same path as the keys
 
+const leaveTo = to => ({ update(dt) { view.t += dt; if (pressed('Escape')) go(typeof to === 'function' ? to() : to); } });
 const scenes = {
+  loading: { update() {} }, settings: leaveTo(() => back), export: leaveTo('settings'), import: leaveTo('settings'), fresh: leaveTo('title'),
   title: { update(dt) { view.t += dt; WORLD.cam.yaw = 0.35 + Math.sin(view.t * 0.12) * 0.25; if (pressed('Enter') || pressed('Space')) choose('next'); } },
   rooms: { update(dt) { view.t += dt; if (pressed('Escape')) go('title'); } },
   figures: { update() {} },
@@ -395,7 +447,7 @@ function play(dt) {
   if (sayFor > 0 && (sayFor -= dt) <= 0) say(''); if (whyFor > 0 && (whyFor -= dt) <= 0) $('why').textContent = '';
   if (wispFor > 0) { wispFor -= dt; WORLD.wisp.position.y += Math.sin(view.t * 3) * 0.002; if (wispFor <= 0) WORLD.wisp.visible = false; }
   WORLD.stones.forEach(q => { q.on = Math.max(0, q.on - dt * 2.2); });
-  const want = $('note').classList.contains('on') && wide() ? 205 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
+  const want = $('note').classList.contains('on') && wide() ? $('note').offsetWidth * 0.47 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
   knocks = 0; PHYS.step(dt, tune);
   if (s.stranger && s.phase === 'play' && (twitch -= dt) <= 0 && PHYS.bodies.length) { twitch = 1.6 + Math.abs(Math.sin(s.t * 3)) * 2; PHYS.push(PHYS.bodies[Math.floor(Math.abs(Math.sin(s.t * 7.7)) * 0.999 * PHYS.bodies.length)], Math.sin(s.t * 5), 1.3, Math.cos(s.t * 5), 3); }
   if (s.phase === 'intro') { // the door slams, then one flame
@@ -417,7 +469,8 @@ function play(dt) {
   }
 }
 function drawFrame() {
-  if (scene === 'figures') { for (const t of tags) { const [x, y] = WORLD.toScreen(t.at); t.e.style.left = x + 'px'; t.e.style.top = y + 'px'; } WORLD.renderer.render(WORLD.scene, WORLD.camera); return; }
+  if (scene === 'figures') { for (const t of tags) { const [x, y] = WORLD.toScreen(t.at); t.e.style.left = x + 'px'; t.e.style.top = y + 'px'; } WORLD.draw(); return; }
+  if (scene === 'loading') return;
   if (scene === 'play' && state.phase === 'play' && mouse && !touches.size && !CHEAP) { // what the pointer is over
     const over = document.elementFromPoint(mouse[0], mouse[1]) === canvas, p = over ? WORLD.pick(mouse[0], mouse[1]) : null, tip = $('tip'); canvas.style.cursor = p ? 'pointer' : 'grab';
     WORLD.halo.visible = !!p && p.type !== 'stranger'; if (p) { p.group.getWorldPosition(WORLD.halo.position); WORLD.halo.position.y += p.type === 'box' ? 0.9 : 0.3; }
@@ -434,7 +487,7 @@ function drawFrame() {
 // ---- Loop: fixed step, frame time clamped ---------------------------------------------------
 function step() { if (pressed('KeyM')) { hit.delete('KeyM'); choose('mute'); } scenes[scene].update(STEP); hit.clear(); }
 let last, acc = 0;
-function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } drawFrame(); }
+function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } if (WORLD.q.due(performance.now())) drawFrame(); }
 function frame() { tick(); requestAnimationFrame(frame); }
 function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
 window.game = {
@@ -443,13 +496,25 @@ window.game = {
   step(n = 1, draw = true) { for (let i = 0; i < n; i++) step(); if (draw) drawFrame(); },
 };
 
-WORLD.tune = tune; WORLD.init(canvas, CHEAP);
-if (params.get('scene') === 'figures') {
-  scene = 'figures'; state = {}; tags = WORLD.gallery().map(f => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = f.name; document.body.append(e); return { e, at: f.at }; });
-} else if (params.get('scene') === 'play') enter(Math.max(1, Math.min(LEVELS.TOTAL, Number(params.get('room')) || 1)));
-else { go('title'); if (params.get('scene') === 'rooms') choose('rooms'); }
+// ---- Start: progress first, then the models, then the door -----------------------------------
+function open() {
+  L = null; // the backdrop is built anew with what has loaded
+  if (params.get('scene') === 'figures') { scene = 'figures'; $('over').className = ''; state = {}; tags = WORLD.gallery().map(f => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = f.name; document.body.append(e); return { e, at: f.at }; }); }
+  else if (params.get('scene') === 'play') enter(Math.max(1, Math.min(LEVELS.TOTAL, Number(params.get('room')) || 1)));
+  else { go('title'); if (params.get('scene') === 'rooms') choose('rooms'); }
+  if (params.get('manual') === '1') drawFrame();
+}
+WORLD.tune = tune; WORLD.init(canvas, CHEAP, params.get('level') || save.level, save.fps); go('loading');
+(async () => {
+  await loadSave(); if (!TESTING) WORLD.q.set(save.level, save.fps); WORLD.q.meter(save.meter && !CHEAP);
+  if (!CHEAP) try { // a cheap check draws plain shapes; --full shows what a player sees
+    if (!window.FILES) throw new Error('assets/files.js');
+    await WORLD.sky().catch(() => { throw new Error('night.hdr'); }); await ART.load(WORLD.q, k => { loaded = k; if ($('bar')) $('bar').style.width = k * 100 + '%'; });
+  } catch (e) { broken = e.message; go('loading'); return; }
+  open();
+})();
 last = clock.now();
-if (params.get('manual') === '1') drawFrame(); else { requestAnimationFrame(frame); setInterval(timer, 50); }
+if (params.get('manual') !== '1') { requestAnimationFrame(frame); setInterval(timer, 50); }
 </script>
 </body>
 </html>

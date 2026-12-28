@@ -11,6 +11,10 @@ After play: "Nhúng sẵn Three.js, dùng WebGL để dựng hình, JavaScript �
 
 After play: "Thêm vật lý cho đồ vật"
 
+After play: "Nhúng sẵn Three.js, dùng WebGL để dựng hình, JavaScript để mô phỏng, Web Audio để tạo hiệu ứng âm thanh bằng thuật toán và localStorage để lưu tiến trình"
+
+After play: "/lam-game-3d" · "Nâng cấp Dinh Thự"
+
 **Pitch:** Bạn là thám tử bị nhốt trong dinh thự có 1000 căn phòng; mỗi phòng giấu một mảnh của chuỗi án mạng, và phải giải xong trước khi ngọn nến cuối cùng tắt. *(provisional)*
 
 **Genre:** Phá án + giải đố logic + thoát khỏi phòng kín
@@ -55,6 +59,10 @@ Màn 1–4 dạy từng loại câu đố. Từ khoảng màn 5 thời gian bắ
 - [x] Gợi ý chỉ nơi cần nhìn, không nói đáp án
 - [x] Màn hình chọn 1000 phòng, chấm sao, tự lưu tiến độ
 - [x] Vật lý cho đồ vật: có trọng lượng, rơi, va chạm, lăn; kéo dời và ném được; phòng tìm vật chứng có đống đồ phải bới; bóng người hất tung đồ đạc
+- [x] Lưu tiến trình, xuất và nhập bằng mã; chơi tiếp hoặc chơi mới
+- [x] Điều khiển cảm ứng: nút từ 48 px, một ngón xoay hoặc kéo đồ, hai ngón phóng to
+- [x] Cài đặt đồ họa Thấp / Vừa / Cao, 30 hoặc 60 hình/giây, bảng đo
+- [ ] Hình chân thực: phòng, sàn, tường, ghế, bàn, cây, sách, khung tranh đã dùng mẫu quét thật; nhân vật, vật chứng và đồ gỗ còn lại vẫn là hình dựng tạm
 - [ ] Chương mở đầu viết tay và âm thanh căng dần
 
 ## Your systems
@@ -62,6 +70,9 @@ Màn 1–4 dạy từng loại câu đố. Từ khoảng màn 5 thời gian bắ
 - nhiều thể loại câu đố · in the slice
 - phá án · in the slice
 - vật lý đồ vật · in the slice
+- lưu tiến trình · in the slice
+- điều khiển cảm ứng · in the slice
+- hình chân thực · in the slice
 - cốt truyện · thin stand-in *(guessed)*
 
 ## Keep
