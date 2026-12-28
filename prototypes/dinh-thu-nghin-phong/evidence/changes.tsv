@@ -1,3 +1,4 @@
 iteration 1	thêm vật lý cho đồ vật (cannon-es): rơi, va chạm, lăn, kéo dời, ném; đống đồ trong phòng tìm vật chứng; Kẻ Không Bóng xô đồ	errors: none	evidence/iteration-1-play.png evidence/iteration-1-ghost.png evidence/iteration-1-small.png
 iteration 1	người chơi nhận bản vật lý (mã ở commit aa5f730)	errors: none	-
 iteration 2	nâng cấp Dinh Thự: mẫu quét thật cho sàn, tường, ghế, bàn, cây, sách, khung tranh; ánh sáng HDRI; gộp lệnh vẽ; cảm ứng; lưu, xuất và nhập tiến trình; cài đặt đồ họa và bảng đo	errors: none	evidence/iteration-2-play.png evidence/iteration-2-room.png evidence/iteration-2-small.png
+iteration 2	người chơi nhận bản nâng cấp (mã ở commit 4344952)	errors: none	-
