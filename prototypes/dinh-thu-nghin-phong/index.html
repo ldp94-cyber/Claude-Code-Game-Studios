@@ -32,10 +32,10 @@
   #say { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: max-content; max-width: min(620px, 86vw); background: var(--panel); border-left: 3px solid var(--amber); padding: 12px 20px; font-size: 19px; opacity: 0; transition: opacity .25s; }
   #say.on { opacity: 1; } #say.bad { border-color: var(--blood); } #say.ghost { border-color: var(--spirit); }
   #tip { position: absolute; padding: 2px 10px; background: var(--panel); font-size: 16px; transform: translate(-50%, -170%); white-space: nowrap; display: none; }
-  #note { position: fixed; right: 0; top: calc(72px + var(--t)); bottom: 0; width: calc(440px + var(--r)); padding: 14px calc(24px + var(--r)) calc(20px + var(--b)) 24px; touch-action: pan-x pan-y; background: linear-gradient(90deg, #0e161ee6, #0c131af7); border-left: 1px solid var(--line); overflow: auto; pointer-events: auto; transform: translateX(102%); transition: transform .28s ease-out; }
-  #note.on { transform: none; } #note h2 { margin: 0 0 8px; font-size: 22px; color: var(--amber); font-weight: 600; } #note h3 { margin: 16px 0 6px; font-size: 17px; color: var(--dim); font-weight: 600; }
-  #note ol { margin: 0; padding-left: 26px; } #note li { margin: 5px 0; } #note li.off { color: #8d846f; list-style: none; } #note li.got { color: #978d77; text-decoration: line-through; } #note li.mark { background: #1d4030; box-shadow: 0 0 0 4px #1d4030; }
-  #note p { margin: 6px 0; font-size: 16px; color: var(--dim); }
+  .pane { position: fixed; right: 0; top: calc(72px + var(--t)); bottom: 0; width: calc(440px + var(--r)); padding: 14px calc(24px + var(--r)) calc(20px + var(--b)) 24px; touch-action: pan-x pan-y; background: linear-gradient(90deg, #0e161ee6, #0c131af7); border-left: 1px solid var(--line); overflow: auto; pointer-events: auto; transform: translateX(102%); transition: transform .28s ease-out; }
+  .pane.on { transform: none; } .pane h2 { margin: 0 0 8px; font-size: 22px; color: var(--amber); font-weight: 600; } .pane h3 { margin: 16px 0 6px; font-size: 17px; color: var(--dim); font-weight: 600; }
+  .pane ol { margin: 0; padding-left: 26px; } .pane li { margin: 5px 0; } .pane li.off { color: #8d846f; list-style: none; } .pane li.got { color: #978d77; text-decoration: line-through; } .pane li.mark { background: #1d4030; box-shadow: 0 0 0 4px #1d4030; }
+  .pane p { margin: 6px 0; font-size: 16px; color: var(--dim); }
   .grid { border-collapse: collapse; margin-top: 6px; font-size: 14px; } .grid th { font-weight: 400; color: var(--dim); text-align: left; padding: 2px 5px 2px 0; }
   .grid thead th { height: 112px; vertical-align: bottom; padding: 0; } .grid thead span { writing-mode: vertical-rl; transform: rotate(180deg); display: block; margin: 0 auto; line-height: 1.1; max-height: 110px; }
   .grid td { border: 1px solid #4b4330; padding: 0; } .grid td.gap { border: 0; width: 7px; } .sheet { overflow-x: auto; touch-action: pan-x pan-y; } .grid td button { min-width: 0; min-height: 0; width: 30px; height: 28px; border: 0; padding: 0; background: #121b23; display: block; } .grid td button:hover { background: #2b2a22; }
@@ -52,16 +52,16 @@
   .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .cell { padding: 5px 4px; font-size: 17px; line-height: 1.15; text-align: center; min-height: 60px; } .cell .rune { width: 18px; height: 18px; } .cell .st svg { width: 14px; height: 14px; } .cell.last { border-color: var(--blood); }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .top h2 { margin: 0; color: var(--amber); }
   .tag { position: fixed; transform: translate(-50%, 0); font-size: 18px; text-shadow: 0 1px 4px #000; white-space: nowrap; }
-  @media (min-width: 861px) { body:has(#note.on) #say, body:has(#note.on) #act { left: calc((100vw - min(440px, 47vw)) / 2); max-width: min(620px, calc(53vw - 24px)); } }
-  @media (max-width: 860px) { #note { width: 100%; top: auto; height: 52vh; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); } #tools button { font-size: 14px; padding: 5px 8px; } #where { top: 62px; max-width: 92vw; } #where b { font-size: 18px; } #task { font-size: 16px; } #over.clear { padding-left: 24px; background: #04070bb0; } .cells { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 861px) { body:has(.pane.on) #say, body:has(.pane.on) #act { left: calc((100vw - min(440px, 47vw)) / 2); max-width: min(620px, calc(53vw - 24px)); } }
+  @media (max-width: 860px) { .pane { width: 100%; top: auto; height: 52vh; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); } #tools button { font-size: 14px; padding: 5px 8px; } #where { top: 62px; max-width: 92vw; } #where b { font-size: 18px; } #task { font-size: 16px; } #over.clear { padding-left: 24px; background: #04070bb0; } .cells { grid-template-columns: repeat(5, 1fr); } }
   .bar { height: 10px; background: #16202a; border: 1px solid var(--line); margin: 18px 0; } .bar i { display: block; height: 100%; width: 0; background: var(--amber); }
   .set { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; text-align: left; margin-top: 14px; } .set .pick button { font-size: 17px; } textarea { width: 100%; height: 84px; background: #0b1219; color: var(--text); border: 1px solid var(--line); font: 16px/1.4 monospace; padding: 8px; user-select: text; -webkit-user-select: text; touch-action: auto; }
   @media (pointer: coarse) { .grid td button { width: 48px; height: 48px; } .grid svg { width: 26px; height: 26px; } .grid tbody th { position: sticky; left: 0; background: #0c131a; z-index: 1; min-width: 74px; } .pick button { min-width: 48px; } .kbd { display: none; } .cells { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } }
-  @media (max-height: 520px) { #tools button { font-size: 15px; } #where { max-width: 44vw; } #where b { font-size: 18px; line-height: 1.2; } #task { font-size: 15px; line-height: 1.35; } #note { width: calc(min(400px, 47vw) + var(--r)); font-size: 16px; } #wick { height: 56px; width: 23px; } #clock { font-size: 24px; } #say { bottom: 78px; font-size: 16px; padding: 8px 14px; } .card h1 { font-size: 34px; margin-bottom: 6px; } .card h2 { font-size: 26px; margin-bottom: 4px; } .card p { font-size: 16px; margin: 6px 0; } .card .small { font-size: 14px; } .row { margin-top: 12px; gap: 8px; } .stars svg { width: 34px; height: 34px; } }
+  @media (max-height: 520px) { #tools button { font-size: 15px; } #where { max-width: 44vw; } #where b { font-size: 18px; line-height: 1.2; } #task { font-size: 15px; line-height: 1.35; } .pane { width: calc(min(400px, 47vw) + var(--r)); font-size: 16px; } #wick { height: 56px; width: 23px; } #clock { font-size: 24px; } #say { bottom: 78px; font-size: 16px; padding: 8px 14px; } .card h1 { font-size: 34px; margin-bottom: 6px; } .card h2 { font-size: 26px; margin-bottom: 4px; } .card p { font-size: 16px; margin: 6px 0; } .card .small { font-size: 14px; } .row { margin-top: 12px; gap: 8px; } .stars svg { width: 34px; height: 34px; } }
 
   /* ---- The house's own look: iron, candle, blood ---- */
   html, body { font-family: 'Dinh Van', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif; font-size: 20px; line-height: 1.4; }
-  h1, h2, .way b, #where b, #note h2, .cell, #clock { font-family: 'Dinh Chu', 'Dinh Van', serif; font-weight: 600; }
+  h1, h2, .way b, #where b, .pane h2, .cell, #clock { font-family: 'Dinh Chu', 'Dinh Van', serif; font-weight: 600; }
   button { background: linear-gradient(#1a1518, #0d0b10); border-color: #7a5f35; box-shadow: inset 0 0 0 3px #0b090d, inset 0 0 0 4px #7a5f3555; transition: box-shadow .2s, background .2s, color .2s; }
   button:hover:enabled, button:focus-visible { background: linear-gradient(#2c1a14, #160d0c); color: #ffe7b8; box-shadow: inset 0 0 0 3px #0b090d, inset 0 0 0 4px #ffc46b88, 0 0 22px #ff9c3a55; }
   button.main, .pick button.sel, .tabs .sel { background: linear-gradient(#7d2419, #3f0f0e); border-color: #e0a24d; color: #ffeccb; } button.main:hover:enabled, button.main:focus-visible { background: linear-gradient(#9c3120, #55150f); }
@@ -102,6 +102,12 @@
   @media (max-height: 520px) { .gate h1 { font-size: 68px; } .gate h1 span { display: inline-block; padding-right: .22em !important; } .gate h1 .ink + .ink, .gate h1 .glow span + span { margin-top: 0; } .gate { max-width: none; } .lure { font-size: 18px; margin: 0 0 8px; } .way { min-height: 48px; } .way b { font-size: 26px; } .card h2 { font-size: 34px; } .card h2::after { margin: 5px auto 7px; } .oath { font-size: 15px; max-width: 40vw; } #rooms { padding: 14px 18px; } .cell { min-height: 92px; padding-top: 12px; } .set { grid-template-columns: auto 1fr auto 1fr; } .set .wide { grid-column: 2 / -1; } }
   @media (max-aspect-ratio: 4/5) { #over.clear { align-items: flex-end; background: linear-gradient(#05030700 20%, #050307d9 55%, #050307f7); padding-bottom: calc(76px + var(--b)); } .oath { left: calc(24px + var(--l)); } }
   @media (prefers-reduced-motion: reduce) { .way i, .fog, #iris path, #over.rise * { animation: none !important; } #iris { display: none !important; } }
+  @media (max-width: 860px) and (min-aspect-ratio: 5/4) { .pane { top: calc(72px + var(--t)); height: auto; width: calc(47vw + var(--r)); border-top: 0; border-left: 1px solid var(--line); transform: translateX(105%); } body:has(.pane.on) #say, body:has(.pane.on) #act { left: 26.5vw; max-width: calc(53vw - 24px); } }
+  /* the hint board */
+  #clue .way2 { border: 1px solid #7a5f3577; background: #0a080cb0; padding: 10px 14px 12px; margin: 10px 0; } #clue .way2 h3 { margin: 0; display: flex; justify-content: space-between; gap: 12px; color: #ffcf82; font-size: 20px; } #clue .way2 h3 span { font-weight: 400; font-size: 16px; color: var(--dim); white-space: nowrap; } #clue .way2 .free { color: var(--spirit); }
+  #clue .deals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } #clue .deals .way2 { display: flex; flex-direction: column; padding: 8px 10px 10px; margin: 6px 0; } #clue .deals p { flex: 1; } #clue .deals h3 { font-size: 18px; flex-wrap: wrap; gap: 0 8px; } #clue .deals button { padding-left: 4px; padding-right: 4px; }
+  #clue .way2 button { width: 100%; margin-top: 8px; } #clue li { color: #e6d6b2; } #clue .left { color: var(--spirit); } #clue .told li { color: var(--spirit); }
+  #bHint.call { border-color: var(--spirit); color: #d5ffe9; animation: beckon 1.8s infinite ease-in-out; } @keyframes beckon { 50% { box-shadow: inset 0 0 0 3px #0b090d, 0 0 24px #86f5bd99; } } @media (prefers-reduced-motion: reduce) { #bHint.call { animation: none; } }
 </style>
 </head>
 <body>
@@ -111,7 +117,7 @@
   <div id="where"><b id="name"></b><div id="task"></div></div>
   <div id="time"><svg id="wick" width="34" height="84" viewBox="0 0 34 84"><path id="fl" d="M17 0C21 8 25 12 22 19C20 23 14 23 12 19C9 12 14 8 17 0Z" fill="#ffc46b"/><g id="body"><path d="M7 26H27V80H7Z" fill="#efe2c0"/><path d="M7 26H12V40Q9 44 7 38Z" fill="#fff6dd"/></g><path d="M1 78H33L28 84H6Z" fill="#8b6a34"/></svg><div><div id="clock"></div><div id="why"></div></div></div>
   <div id="say" role="status"></div><div id="act"></div><div id="tip"></div>
-  <aside id="note"></aside>
+  <aside id="note" class="pane"></aside><aside id="clue" class="pane" aria-label="Bảng gợi ý"></aside>
   <div id="tools"><button id="bHint">Gợi ý<span class="kbd"> (H)</span></button><button id="bNote">Sổ tay<span class="kbd"> (N)</span></button><button id="bPause">Dừng<span class="kbd"> (Esc)</span></button></div>
 </div>
 <div id="over"></div>
@@ -209,9 +215,9 @@ function startAudio() {
     const hall = ac.createConvolver(), ir = ac.createBuffer(2, ac.sampleRate * 2.4, ac.sampleRate), hr = LEVELS.makeRng(31), send = ac.createGain(); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < d.length; i++) { const k = i / d.length; lp += ((hr() * 2 - 1) - lp) * (0.6 - 0.5 * k); d[i] = lp * Math.pow(1 - k, 3.2); } } hall.buffer = ir; send.connect(hall); hall.connect(squeeze); out.connect(send);
     audio = { ac, out, push, send, master }; loud();
     const len = ac.sampleRate * 2, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), r = LEVELS.makeRng(9); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; audio.noise = b;
-    const f = audio.low = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180; const g = audio.drone = ac.createGain(); g.gain.value = 0.075; f.connect(g); g.connect(out);
+    const f = audio.low = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180; const g = audio.drone = ac.createGain(); g.gain.value = 0.07; f.connect(g); g.connect(out);
     for (const [hz, v] of [[41.2, 0.5], [41.9, 0.5], [61.7, 0.28], [87.3, 0.12]]) { const o = ac.createOscillator(), q = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz; q.gain.value = v; o.connect(q); q.connect(f); o.start(); }
-    const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = b; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 420; wf.Q.value = 1.6; wg.gain.value = 0.05; w.connect(wf); wf.connect(wg); wg.connect(out); w.start(); audio.wind = wf;
+    const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = b; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 420; wf.Q.value = 1.6; wg.gain.value = 0.05; w.connect(wf); wf.connect(wg); wg.connect(out); w.start(); audio.wind = wf; audio.gale = wg;
     const grit = node('WaveShaper', { curve: curve.map((_, i) => Math.tanh((i / 1024 - 1) * 9)) }), mid = node('BiquadFilter', { type: 'bandpass', frequency: 330, Q: 0.7 }), mg = ac.createGain(); mg.gain.value = 0.03; g.connect(grit); grit.connect(mid); mid.connect(mg); mg.connect(out); // a phone speaker has no bass: this carries the drone higher up
   }
   if (audio.ac.state === 'suspended') audio.ac.resume();
@@ -219,14 +225,26 @@ function startAudio() {
 function loud() { if (audio) { audio.master.gain.value = muted ? 0 : tune.volume * (save.vol / 100) ** 1.6; audio.push.gain.value = tune.loudness; audio.send.gain.value = tune.echo; } }
 function setMuted(m) { muted = save.muted = m; keep(); loud(); }
 addEventListener('tune', () => setMuted(muted));
+let bus = null; // where the next sounds stand: left, right, or down the hall
+const ear = LEVELS.makeRng(4711); // the sound's own dice: they touch nothing in the game
+function place(pan, vol, echo, fn) {
+  if (!audio || muted) return; const was = bus, p = audio.ac.createStereoPanner ? audio.ac.createStereoPanner() : audio.ac.createGain(), g = audio.ac.createGain(); if (p.pan) p.pan.value = Math.max(-0.9, Math.min(0.9, pan)); g.gain.value = vol; g.connect(p); p.connect(audio.out);
+  if (echo) { const e = audio.ac.createGain(); e.gain.value = echo; p.connect(e); e.connect(audio.send); } bus = g; try { fn(); } finally { bus = was; }
+}
+const far = fn => place(ear() * 1.7 - 0.85, 0.6, 2.2, fn);
 function tone(freq, dur, type = 'sine', vol = 0.3, at = 0, to = 0) {
   if (!audio || muted) return; const t = audio.ac.currentTime + at, o = audio.ac.createOscillator(), g = audio.ac.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(audio.out); o.start(t); o.stop(t + dur + 0.05);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(bus || audio.out); o.start(t); o.stop(t + dur + 0.05);
 }
 function hiss(dur, hz, vol, at = 0, q = 0.8, to = 0) {
   if (!audio || muted) return; const t = audio.ac.currentTime + at, s = audio.ac.createBufferSource(), f = audio.ac.createBiquadFilter(), g = audio.ac.createGain();
-  s.buffer = audio.noise; f.type = 'bandpass'; f.frequency.setValueAtTime(hz, t); if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur); f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(audio.out); s.start(t); s.stop(t + dur);
+  s.buffer = audio.noise; f.type = 'bandpass'; f.frequency.setValueAtTime(hz, t); if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur); f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(bus || audio.out); s.start(t); s.stop(t + dur);
+}
+function voice(freqs, dur, vol, at = 0, mouth = [700, 1150]) { // a breath of choir: buzzing cords, two resonances for the mouth
+  if (!audio || muted) return; const ac = audio.ac, t = ac.currentTime + at, g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.4); g.gain.linearRampToValueAtTime(0.0001, t + dur); g.connect(bus || audio.out);
+  const ms = mouth.map(hz => { const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = 7; f.connect(g); return f; }), vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 4.6; vg.gain.value = 9; vib.connect(vg); vib.start(t); vib.stop(t + dur);
+  for (const hz of freqs) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz; vg.connect(o.detune); ms.forEach(m => o.connect(m)); o.start(t); o.stop(t + dur); }
 }
 const SCALE = [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3];
 const sfx = {
@@ -236,10 +254,22 @@ const sfx = {
   click() { hiss(0.05, 1900, 0.35, 0, 2); tone(170, 0.07, 'triangle', 0.2); }, stone(i) { tone(SCALE[i], 1.1, 'triangle', 0.3); tone(SCALE[i] * 2.01, 0.7, 'sine', 0.08); },
   open() { hiss(0.7, 320, 0.3, 0, 5, 620); }, hint() { tone(1175, 1.2, 'sine', 0.08, 0, 880); tone(1480, 1.4, 'sine', 0.06, 0.15, 1100); },
   sting() { for (const f of [932, 988, 1047, 1109]) tone(f, 1.5, 'sawtooth', 0.045, 0, f * 0.94); tone(46, 1.4, 'sine', 0.6, 0, 34); }, face() { tone(620, 0.9, 'sine', 0.16, 0, 150); hiss(0.8, 1500, 0.2, 0, 1, 250); },
-  win() { [220, 277, 330, 440, 554].forEach((f, i) => tone(f, 1.9, 'triangle', 0.15, i * 0.1)); hiss(1.2, 700, 0.15, 0, 0.7, 2800); }, stab() { hiss(0.25, 420, 0.8); tone(60, 0.9, 'sine', 0.7, 0, 32); },
+  win() { voice([146.8, 220, 293.7, 370], 3.2, 0.3, 0.2); sfx.toll(293.7); hiss(1, 300, 0.2, 0.5, 12, 470); [293.7, 370, 440, 587.3, 740].forEach((f, i) => tone(f, 1.9, 'triangle', 0.13, i * 0.1)); hiss(1.2, 700, 0.15, 0, 0.7, 2800); }, stab() { hiss(0.25, 420, 0.8); tone(60, 0.9, 'sine', 0.7, 0, 32); },
+  at(o, fn) { if (!audio || muted) return; let pan = 0; if (o) { const v = new THREE.Vector3(); o.getWorldPosition(v); pan = (WORLD.toScreen(v)[0] / innerWidth * 2 - 1) * 0.85; } place(pan, 1, 0, fn); },
+  page() { hiss(0.22, 2600, 0.22, 0, 0.7, 5200); hiss(0.16, 4200, 0.16, 0.13, 0.9, 1900); }, scratch() { for (let i = 0; i < 3; i++) hiss(0.06, 3400 + 500 * i, 0.6, i * 0.06, 2); },
+  wheel() { for (let i = 0; i < 4; i++) { hiss(0.022, 2700 - i * 250, 0.4, i * 0.032, 3); tone(330 - i * 22, 0.035, 'square', 0.05, i * 0.032); } tone(190, 0.1, 'triangle', 0.24, 0.13); },
+  gear() { hiss(0.18, 520, 0.4, 0, 4, 300); hiss(0.05, 1500, 0.35, 0.15, 2); tone(130, 0.12, 'triangle', 0.3, 0.15); }, light2() { hiss(0.12, 3000, 0.3, 0, 1, 5200); hiss(0.4, 700, 0.2, 0.06, 0.8, 1700); },
+  spark(k, up) { const f = 330 * 2 ** (k * 2); tone(up ? f : f * 1.1, 0.35, 'triangle', 0.13, 0.05, up ? f * 1.5 : f * 0.7); if (up) tone(f * 3, 0.2, 'sine', 0.04, 0.1); },
+  take(kind) { if (kind === 'glass') [1650, 2480, 3300].forEach((f, i) => tone(f, 0.5, 'sine', 0.07, i * 0.04)); else if (kind === 'metal') [880, 1390, 2110, 2790].forEach((f, i) => tone(f, 0.35, 'triangle', 0.055, i * 0.035)); else if (kind === 'wood') { tone(310, 0.09, 'triangle', 0.3); tone(230, 0.1, 'triangle', 0.25, 0.08); hiss(0.05, 900, 0.3); } else { hiss(0.14, 3300, 0.22, 0, 1, 5000); hiss(0.1, 2400, 0.16, 0.12, 1); } },
+  whisper(v = 0.5) { let t = 0; for (let i = 0; i < 7; i++) { const d = 0.07 + ear() * 0.13; hiss(d, 900 + ear() * 2200, 1.5 * v, t, 3 + ear() * 4, 900 + ear() * 2600); if (ear() < 0.4) hiss(0.06, 6200, 0.5 * v, t + d * 0.8, 1.5); t += d * 1.1 + (ear() < 0.25 ? 0.13 : 0.02); } },
+  pop() { const v = 0.35 + ear() * 1.1; hiss(0.02 + ear() * 0.03, 1500 + ear() * 3500, v, 0, 2.5); if (ear() < 0.3) hiss(0.02, 2400, v * 0.7, 0.03 + ear() * 0.05, 2); }, step(v) { tone(88, 0.1, 'sine', 0.5 * v, 0, 48); hiss(0.08, 520, 1.6 * v, 0, 1); hiss(0.24, 640, 0.9 * v, 0.1, 14, 820); },
+  drip() { const f = 900 + ear() * 900; tone(f, 0.09, 'sine', 0.2, 0, f * 1.9); tone(f * 0.7, 0.12, 'sine', 0.1, 0.09, f * 1.2); }, toll(f = 147) { [1, 2.0, 2.4, 3.01, 4.5].forEach((m, i) => tone(f * m, 4.5 / (1 + i * 0.6), 'sine', 0.2 / (1 + i * 0.7))); },
+  caw() { for (let i = 0; i < 2 + ear() * 2; i++) { const t = i * 0.34; tone(620, 0.24, 'sawtooth', 0.16, t, 430); hiss(0.24, 1300, 0.8, t, 4, 950); } }, cricket() { for (let i = 0; i < 9; i++) tone(4100, 0.045, 'sine', 0.2, i * 0.055 + (i > 4 ? 0.22 : 0)); }, clockwork() { for (let i = 0; i < 6; i++) { hiss(0.03, i % 2 ? 2100 : 2900, 1.2, i * 0.5, 3); tone(i % 2 ? 720 : 960, 0.05, 'triangle', 0.3, i * 0.5); } },
+  keys() { let t = 0; for (let i = 0; i < 4; i++) { const f = [220, 261.6, 329.6, 311.1, 415.3, 440][Math.floor(ear() * 6)]; tone(f, 1.6, 'triangle', 0.12, t); tone(f * 2.003, 0.8, 'sine', 0.05, t); hiss(0.02, 1200, 0.08, t); t += 0.3 + ear() * 0.5; } }, shard() { for (let i = 0; i < 6; i++) tone(1900 + ear() * 3200, 0.6, 'sine', 0.09, i * 0.07 + ear() * 0.05); },
+  metal() { tone(196, 1.6, 'triangle', 0.1, 0, 190); tone(533, 1.1, 'sine', 0.06); hiss(0.7, 480, 0.14, 0, 12, 620); }, suck() { voice([110, 116.5], 2.6, 0.3); tone(60, 2.4, 'sine', 0.25, 0, 190); }, laugh() { for (let i = 0; i < 5; i++) voice([300 - i * 18], 0.16, 0.35, i * 0.19, [900, 1500]); },
   knock(kind, v) { const k = Math.min(1, v / 5) ** 1.4 + 0.001; if (kind === 'glass') { tone(1900, 0.22, 'sine', 0.13 * k); tone(2870, 0.14, 'sine', 0.07 * k); } else if (kind === 'metal') { tone(720, 0.28, 'triangle', 0.14 * k); tone(1130, 0.2, 'sine', 0.09 * k); hiss(0.04, 3000, 0.2 * k); } else if (kind === 'wood') { tone(240, 0.09, 'triangle', 0.3 * k); hiss(0.05, 700, 0.4 * k); } else hiss(0.09, 260, 0.6 * k); },
   thunder() { hiss(2.8, 110, 1.1, 0.35, 0.6, 50); hiss(0.5, 900, 0.22, 0.3, 0.5, 200); hiss(1.6, 260, 0.4, 0.5, 0.7, 80); }, breath() { hiss(0.45, 1300, 0.05, 0, 3, 700); }, box(f) { tone(f, 2.2, 'sine', 0.075); tone(f * 2.98, 0.7, 'sine', 0.022); tone(f * 5.1, 0.12, 'sine', 0.02); },
-  heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); tone(150, 0.09, 'triangle', v * 0.45, 0, 70); tone(135, 0.1, 'triangle', v * 0.34, 0.17, 62); }, creak() { hiss(0.9, 260, 0.1, 0, 14, 420); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
+  heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); tone(150, 0.09, 'triangle', v * 0.45, 0, 70); tone(135, 0.1, 'triangle', v * 0.34, 0.17, 62); }, creak() { hiss(0.5, 430, 1.3, 0, 16, 620); hiss(0.6, 560, 1.1, 0.42, 18, 390); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
 };
 
 // ---- The game ------------------------------------------------------------------------------
@@ -249,21 +279,21 @@ function reset(n) {
   L = LEVELS.make(n, BASE); tale = STORY.room(L);
   const d5 = Math.log10(5) / 3, k = Math.max(0, (L.d - d5) / (1 - d5)), slack = n <= 4 ? tune.candle_teach : tune.candle_early + (tune.candle_late - tune.candle_early) * k;
   const total = Math.round(L.work * slack);
-  state = { n, type: L.type, phase: 'intro', t: 0, total, left: total, found: [], hints: 0, wrong: 0, hinted: [], marks: {}, guess: { who: -1, place: -1, weapon: -1 }, wheels: [], pos: 0, show: null, stage: 0, stranger: false, score: 0, gained: '', yaw: 0 };
+  state = { n, type: L.type, phase: 'intro', t: 0, total, left: total, found: [], hints: 0, wrong: 0, hinted: [], tips: [], told: 0, marks: {}, guess: { who: -1, place: -1, weapon: -1 }, wheels: [], pos: 0, show: null, stage: 0, stranger: false, score: 0, gained: '', yaw: 0 };
   WORLD.build(L, STORY.WINGS[L.wing]); WORLD.cam.yaw = 0.62; WORLD.cam.pitch = 0.74; WORLD.cam.dist = 13.2; WORLD.cam.look = 1.05;
   Object.assign(view, { burn: 1, lightOn: 0, flare: 0, door: 0.55, shift: 0 }); fly.length = 0; wispFor = 0;
   if (L.type === 'cipher') { state.wheels = L.wheels.map((w, i) => { const s = w.findIndex(x => x !== L.goal[i]); return L.kind === 'shift' ? s : 0; }); state.wheels.forEach((_, i) => drawWheel(i)); }
   if (L.type === 'gears') { state.masks = L.masks && L.masks.slice(); state.on = L.on && L.on.slice(); state.need = L.presses ? L.presses.slice() : []; relight(true); }
-  say(''); act(); $('note').classList.toggle('on', false); drawNote(); drawHud();
+  say(''); act(); $('note').classList.remove('on'); $('clue').classList.remove('on'); drawNote(); drawHud();
 }
 const fly = []; // small animations, all on the step: {t, dur, run(k), done}
 const animate = (dur, run, done) => fly.push({ t: 0, dur, run, done });
-let knocks = 0, twitch = 2; PHYS.onHit = (o, v) => { if (knocks++ < 2) sfx.knock(o.sound, v); };
-let sayFor = 0, wispFor = 0, beat = 0, creakIn = 9;
-function say(html, kind = '', secs = 6) { const s = $('say'); if (html) { s.innerHTML = html; s.className = 'on ' + kind; sayFor = secs; } else { s.className = ''; sayFor = 0; } }
+let knocks = 0, twitch = 2; PHYS.onHit = (o, v) => { if (knocks++ < 2) sfx.at(o.group, () => sfx.knock(o.sound, v)); };
+let said = '', idle = 0, airIn = 2, padIn = 1, popIn = 1, stepIn = 0, sayFor = 0, wispFor = 0, beat = 0, creakIn = 9;
+function say(html, kind = '', secs = 6) { const s = $('say'); if (html) { s.innerHTML = html; s.className = 'on ' + kind; sayFor = secs; said = html; } else { s.className = ''; sayFor = 0; } }
 const drawWheel = i => WORLD.wheel(i, L.wheels[i][state.wheels[i]], L.runes ? L.runes[i] : null);
 const total = () => L.type === 'search' ? L.items.filter(i => i.target).length : (L.clues || []).length + (L.kind === 'shift' ? 1 : 0);
-const wide = () => innerWidth > 860;
+const wide = () => innerWidth > 860 || innerWidth / innerHeight >= 1.25;
 
 function task() {
   const all = total(), got = state.found.length;
@@ -311,11 +341,13 @@ function drawNote() {
 }
 $('note').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || state.phase !== 'play') return; b.blur();
-  if (b.dataset.mark) { const k = b.dataset.mark; state.marks[k] = ((state.marks[k] || 0) + 1) % 3; sfx.tick(); drawNote(); }
+  if (b.dataset.mark) { const k = b.dataset.mark; state.marks[k] = ((state.marks[k] || 0) + 1) % 3; sfx.scratch(); drawNote(); }
   else if (b.dataset.guess) { const [, k, i] = b.dataset.guess.match(/([a-z]+)(\d)/); state.guess[k] = +i; sfx.click(); drawNote(); }
   else if (b.id === 'accuse') accuse();
 });
-const toggleNote = on => { const n = $('note'); if ($('bNote').hidden) return; n.classList.toggle('on', on); };
+const turnPage = (n, on) => { const was = n.classList.contains('on'); n.classList.toggle('on', on); if (n.classList.contains('on') !== was) sfx.page(); };
+const toggleNote = on => { const n = $('note'); if ($('bNote').hidden) return; turnPage(n, on); if (n.classList.contains('on')) $('clue').classList.remove('on'); };
+const toggleClue = on => { const n = $('clue'); if (on !== false) drawClue(); turnPage(n, on); if (n.classList.contains('on')) { $('note').classList.remove('on'); n.scrollTop = 0; idle = 0; } };
 
 function burn(share, why) { state.left = Math.max(0.01, state.left - state.total * share); if (why) { $('why').textContent = why; whyFor = 2.5; } }
 let whyFor = 0;
@@ -328,24 +360,27 @@ function accuse() {
 function pull() {
   if (state.wheels.every((w, i) => L.wheels[i][w] === L.goal[i])) solve(); else mistake('Chốt không nhúc nhích. Một thứ bên trong cười khẽ.');
 }
+let wasLit = 0;
 function relight(first) {
   const on = L.kind === 'net' ? LEVELS.lit(L.size, state.masks, L.src) : state.on; on.forEach((o, i) => WORLD.litTile(i, o)); state.lit = on.filter(Boolean).length;
+  if (!first && state.lit !== wasLit) sfx.spark(state.lit / on.length, state.lit > wasLit); wasLit = state.lit;
   if (!first && on.every(Boolean)) solve();
 }
 function showRitual(slow) { state.show = { i: -1, wait: 0.5, slow }; drawHud(); }
 function collect(o, text) {
-  PHYS.remove(o); o.taken = true; if (o.glint) o.glint.visible = false; sfx.find(); view.flare = Math.max(view.flare, 0.25);
+  PHYS.remove(o); o.taken = true; if (o.glint) o.glint.visible = false; sfx.at(o.group, () => { sfx.find(); sfx.take(o.sound || 'paper'); }); view.flare = Math.max(view.flare, 0.25);
   const g = o.group, a = g.position.clone(), sc = g.scale.x; g.traverse(m => { m.castShadow = false; });
   animate(0.75, k => { const q = k * k * (3 - 2 * k), c = WORLD.camera.position; g.position.set(a.x + (c.x * 0.75 - a.x) * q, a.y + (c.y * 0.72 - a.y) * q + Math.sin(k * 3.14) * 0.4, a.z + (c.z * 0.75 - a.z) * q); g.rotation.y += 0.12; g.scale.setScalar(sc * (1 + 0.5 * Math.sin(k * 3.14)) * (k > 0.8 ? (1 - k) * 5 : 1) + 0.001); }, () => { g.visible = false; });
   if (text) say(text, '', 7); drawNote(); drawHud(); events.push('found');
   if (wispFor && !L.items) wispFor = 0.01;
 }
 function clickWorld(x, y, by) {
+  idle = 0;
   if (state.phase === 'intro') { introCard(false); return; } if (state.phase !== 'play') return;
   const p = WORLD.pick(x, y); if (!p) return;
   if (p.type === 'stranger') { leave(true); return; }
-  if (p.type === 'box') { const b = WORLD.boxes[p.i]; if (!b.isOpen) { b.isOpen = true; sfx.open(); PHYS.open(b.shut); WORLD.items.forEach(o => { if (o.box === b) { o.group.visible = true; PHYS.add(o, o.id); } }); animate(0.55, k => { b.k = 1 - (1 - k) * (1 - k); b.open(b.k); }); } return; }
-  if (p.type === 'loose') { PHYS.push(WORLD.loose[p.i], Math.sin(view.t * 9) * 0.5, 1.8, Math.cos(view.t * 9) * 0.5, 4); sfx.tick(); return; }
+  if (p.type === 'box') { const b = WORLD.boxes[p.i]; if (!b.isOpen) openBox(b); return; }
+  if (p.type === 'loose') { PHYS.push(WORLD.loose[p.i], Math.sin(view.t * 9) * 0.5, 1.8, Math.cos(view.t * 9) * 0.5, 4); sfx.at(WORLD.loose[p.i].group, () => sfx.take(WORLD.loose[p.i].sound)); return; }
   if (p.type === 'item') {
     const o = WORLD.items.find(q => q.i === p.i); if (o.taken) return;
     if (L.items) { const it = L.items[p.i]; if (it.target) { state.found.push(p.i); collect(o, `Đúng rồi: ${LEVELS.THINGS[it.kind].name.toLowerCase()} ${LEVELS.TINTS[it.tint].name}.`); if (state.found.length === total()) solve(); } else mistake(`Không phải ${LEVELS.THINGS[it.kind].name.toLowerCase()} này.`); return; }
@@ -353,21 +388,60 @@ function clickWorld(x, y, by) {
   }
   if (p.type === 'clock') { const i = L.clues.length; say(L.clockClue); if (!state.found.includes(i)) { state.found.push(i); sfx.find(); drawNote(); drawHud(); if (state.found.length === total() && wide()) toggleNote(true); } return; }
   if (p.type === 'person') { const q = L.people[p.i]; say(`${q.name}, ${q.trait}.`); sfx.tick(); return; }
-  if (p.type === 'wheel') { const n = L.wheels[p.i].length; state.wheels[p.i] = (state.wheels[p.i] + p.by * by + n) % n; drawWheel(p.i); sfx.click(); const m = WORLD.wheels[p.i].mesh; animate(0.12, k => { m.scale.y = 0.8 + 0.2 * k; }); return; }
+  if (p.type === 'wheel') { const n = L.wheels[p.i].length; state.wheels[p.i] = (state.wheels[p.i] + p.by * by + n) % n; drawWheel(p.i); sfx.wheel(); const m = WORLD.wheels[p.i].mesh; animate(0.12, k => { m.scale.y = 0.8 + 0.2 * k; }); return; }
   if (p.type === 'tile') {
-    sfx.click(); const t = WORLD.tiles[p.i];
-    if (L.kind === 'net') { state.masks[p.i] = LEVELS.turn(state.masks[p.i], by > 0 ? 1 : 3); const from = t.spin.rotation.y; t.angle -= by * Math.PI / 2; const to = t.angle; animate(0.16, k => { t.spin.rotation.y = from + (to - from) * k; }); }
-    else { for (const j of LEVELS.near(p.i, L.size)) state.on[j] = !state.on[j]; state.need = state.need.includes(p.i) ? state.need.filter(q => q !== p.i) : [...state.need, p.i]; animate(0.15, k => { t.g.scale.y = 0.85 + 0.15 * k; }); }
+    if (L.kind === 'net') sfx.gear(); else sfx.light2();
+    if (L.kind === 'net') spinTile(p.i, by > 0 ? 1 : 3); else pressCandle(p.i);
     relight(); return;
   }
   if (p.type === 'stone' && !state.show) {
-    WORLD.stones[p.i].on = 1; sfx.stone(L.runes[p.i]);
+    WORLD.stones[p.i].on = 1; sfx.at(WORLD.stones[p.i].g, () => { sfx.stone(L.runes[p.i]); sfx.knock('wood', 2); });
     if (L.expect[state.pos] === p.i) { state.pos++; if (state.pos === L.expect.length) solve(); else drawHud(); } else { state.pos = 0; mistake('Sai nhịp. Những phiến đá bắt đầu lại từ đầu.'); showRitual(1); }
   }
 }
+// ---- The hint board: how to solve it is free, a pointer costs a little wax, a piece of the answer costs more ----
+const METHOD = {
+  deduce: ['Tìm những vật lấp lánh trong phòng, mỗi vật là một manh mối.', 'Mỗi người ở đúng một nơi và giữ đúng một vật. Biết chắc một ô thì gạch hết các ô cùng hàng và cùng cột.', 'Ghép hai manh mối nói về cùng một người, một nơi hoặc một vật.', 'Người duy nhất khớp cả nơi chết lẫn hung khí chính là hung thủ.'],
+  search: ['Đọc kỹ từng dòng trong Sổ tay: hình dáng và màu đều phải đúng.', 'Mở rương và tủ, kéo những thứ nằm trên đống đồ ra.', 'Xoay phòng: có vật khuất sau đồ đạc.', 'Chưa chắc thì kéo ra chỗ sáng mà xem. Nhặt nhầm mới mất nến.'],
+  lock: ['Dòng "không số nào đúng" loại được nhiều số nhất, xét nó trước.', 'Một số có mặt ở hai dòng: so xem dòng nào nói đúng chỗ, dòng nào nói sai chỗ.', 'Đúng nhưng sai chỗ nghĩa là số đó nằm ở bánh khác.', 'Thử một dãy trong đầu với mọi dòng rồi mới kéo chốt.'],
+  runes: ['Bắt đầu từ phép nhân, tổng rất lớn hoặc tổng rất nhỏ: ít cách tách nhất.', 'Mỗi dấu ấn là một chữ số khác nhau, từ 1 đến 9.', 'Dùng "lớn hơn", "chẵn", "lẻ" để loại các cặp còn lại.', 'Bánh số nào mang dấu ấn nào đều khắc ngay trên ổ khóa.'],
+  shift: ['Tìm chiếc đồng hồ chết để biết số giờ.', 'Lùi mỗi chữ khắc đúng bằng số giờ đó trên bảng chữ cái, quá A thì vòng lại Z.', 'Có nhắc soi gương thì lùi xong mới đổi: A thành Z, B thành Y.', 'Mỗi bánh chỉ có tám chữ. Chữ bạn giải ra không có trên bánh là đã lùi sai.'],
+  net: ['Bắt đầu từ các phiến ở góc và mép: ống không được chĩa ra ngoài.', 'Phiến một đầu ống phải chĩa vào phiến bên cạnh nó.', 'Đi từ viên đá hổ phách ra: phiến nào đã sáng thì nối tiếp từ đó.', 'Không có đường vòng: mỗi phiến chỉ được nối theo một ngả.'],
+  candles: ['Bấm một nến hai lần là như chưa bấm.', 'Thứ tự bấm không quan trọng, chỉ cần biết bấm những nến nào.', 'Giải từ hàng trên xuống: nến còn tắt ở hàng trên thì bấm nến ngay dưới nó.', 'Còn sót ở hàng cuối thì đổi vài nến hàng đầu rồi làm lại.'],
+  ritual: ['Đọc tên các dấu ấn thành tiếng khi chúng sáng.', 'Chia chuỗi thành nhóm hai, ba phiến cho dễ nhớ.', 'Nghe nữa: mỗi phiến có một nốt riêng.', 'Bấm Xem lại bao nhiêu lần cũng được, chỉ tốn thời gian.'],
+};
+const FACTS = ['weapon', 'place', 'who'];
+const canReveal = () => (L.type === 'deduce' ? state.told < 3 : L.type === 'cipher' ? state.wheels.some((w, i) => L.wheels[i][w] !== L.goal[i]) : L.type === 'ritual' ? !state.show : true);
+const canPoint = () => WORLD.items.some(o => !o.taken && (!L.items || L.items[o.i].target)) || !(L.type === 'deduce' || (L.type === 'cipher' && L.kind !== 'shift')) || state.hinted.length < L.clues.length;
+function drawClue() {
+  const pct = v => Math.round(v * 100) + '% nến', left = state.left / state.total, how = METHOD[L.type === 'gears' || L.type === 'cipher' ? L.kind : L.type]; let more = '';
+  if (L.type === 'deduce' && state.found.length) { const k = new Set(LEVELS.worlds(L.N).filter(w => state.found.every(i => LEVELS.TEST[L.clues[i].k](L.clues[i], w))).map(w => [w.m, w.p[w.m], w.w[w.m]].join())).size; more = `<p class="left">${k === 1 ? 'Những manh mối bạn đang có đã đủ để chỉ ra một lời giải.' : `Những manh mối bạn đang có còn để ngỏ ${k} lời giải.`}</p>`; }
+  if (L.type === 'gears') more = `<p class="left">Đang sáng ${state.lit} trên ${L.size * L.size}.</p>`;
+  const deal = (id, name, cost, text, ok, key) => `<div class="way2"><h3>${name}<span>${pct(cost)}</span></h3><p>${text}</p><button data-ask="${id}" ${ok && left > cost + 0.01 ? '' : 'disabled'}>${!ok ? 'Không còn gì để chỉ' : left > cost + 0.01 ? `Đổi lấy gợi ý<span class="kbd"> (${key})</span>` : 'Nến không còn đủ'}</button></div>`;
+  $('clue').innerHTML = `<h2>Bảng gợi ý</h2><div class="deals">
+    ${deal('point', 'Đốm lửa ma', tune.hint_cost, { deduce: 'Chỉ chỗ manh mối chưa tìm thấy, hoặc manh mối nên đọc trước.', search: 'Dừng lại gần một vật cần tìm.', cipher: 'Chỉ chỗ manh mối chưa tìm thấy, hoặc manh mối nên đọc trước.', gears: 'Dừng trên một chỗ còn sai.', ritual: 'Những phiến đá đọc lại chậm hơn.' }[L.type], canPoint(), 1)}
+    ${deal('reveal', 'Lời thì thầm', tune.reveal_cost, { deduce: 'Nói thẳng một phần: hung khí, rồi nơi chết, rồi hung thủ.', search: 'Trao tận tay bạn một vật cần tìm.', cipher: 'Xoay đúng một bánh trên ổ khóa.', gears: L.kind === 'net' ? 'Xoay đúng một phiến.' : 'Bấm giúp bạn một ngọn nến đúng.', ritual: 'Nói tên phiến đá kế tiếp.' }[L.type], canReveal(), 2)}
+    </div>${state.tips.length ? `<h3>Đã nghe được</h3><ol class="told">${state.tips.map(t => `<li>${t}</li>`).join('')}</ol>` : ''}<div class="way2"><h3>Cách giải<span class="free">miễn phí</span></h3><ol>${how.map(t => `<li>${t}</li>`).join('')}</ol>${more}</div><p>Đổi nến lấy gợi ý thì phòng này không còn được ba sao.</p>`;
+}
+$('clue').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.ask) { b.blur(); ask(b.dataset.ask); } });
+function ask(kind) {
+  if (state.phase !== 'play') return; const cost = kind === 'point' ? tune.hint_cost : tune.reveal_cost; if (state.left / state.total <= cost + 0.01 || !(kind === 'point' ? canPoint() : canReveal())) return;
+  toggleClue(false); said = ''; state.hints++; burn(cost, 'Gợi ý đổi bằng sáp nến'); events.push('hint'); if (kind === 'point') { sfx.hint(); hint(); } else { sfx.whisper(0.6); reveal(); }
+  if (said) state.tips.push(said);
+}
+function reveal() {
+  const a = L.answer;
+  if (L.type === 'deduce') { const f = FACTS[state.told++]; state.guess[f] = a[f]; say({ weapon: () => `"Hung khí là ${L.weapons[a.weapon].name}."`, place: () => `"Chuyện xảy ra ở ${L.places[a.place]}."`, who: () => `"${L.people[a.who].name}. Chính là kẻ đó."` }[f](), 'ghost', 8); drawNote(); return; }
+  if (L.type === 'search') { const o = WORLD.items.find(q => !q.taken && L.items[q.i].target); if (o.box && !o.box.isOpen) openBox(o.box); const it = L.items[o.i], name = `${LEVELS.THINGS[it.kind].name.toLowerCase()} ${LEVELS.TINTS[it.tint].name}`; o.group.visible = true; state.found.push(o.i); collect(o); say(`"Cầm lấy ${name}."`, 'ghost', 6); if (state.found.length === total()) solve(); return; }
+  if (L.type === 'cipher') { const i = state.wheels.findIndex((w, k) => L.wheels[k][w] !== L.goal[k]); state.wheels[i] = L.wheels[i].indexOf(L.goal[i]); drawWheel(i); sfx.wheel(); say(`"Bánh thứ ${i + 1} là ${L.goal[i]}."`, 'ghost', 8); return; }
+  if (L.type === 'gears' && L.kind === 'net') { const i = state.masks.findIndex((m, k) => m !== L.solved[k]); let k = 0; while (LEVELS.turn(state.masks[i], k) !== L.solved[i]) k++; spinTile(i, k); say(`"Phiến ở hàng ${Math.floor(i / L.size) + 1}, cột ${i % L.size + 1} phải nằm như thế này."`, 'ghost', 7); relight(); return; }
+  if (L.type === 'gears') { const i = state.need[0]; pressCandle(i); say(`"Ngọn ở hàng ${Math.floor(i / L.size) + 1}, cột ${i % L.size + 1}."`, 'ghost', 7); relight(); return; }
+  const i = L.expect[state.pos]; WORLD.stones[i].on = 1.6; sfx.stone(L.runes[i]); say(`"Phiến thứ ${state.pos + 1} là ${LEVELS.RUNES[L.runes[i]]}."`, 'ghost', 7);
+}
+function openBox(b) { b.isOpen = true; sfx.at(b.group, () => sfx.open()); PHYS.open(b.shut); WORLD.items.forEach(o => { if (o.box === b) { o.group.visible = true; PHYS.add(o, o.id); } }); animate(0.55, k => { b.k = 1 - (1 - k) * (1 - k); b.open(b.k); }); }
+function spinTile(i, k) { state.masks[i] = LEVELS.turn(state.masks[i], k); const t = WORLD.tiles[i], from = t.spin.rotation.y; t.angle -= (k === 3 ? -1 : k) * Math.PI / 2; const to = t.angle; animate(0.16, q => { t.spin.rotation.y = from + (to - from) * q; }); }
+function pressCandle(i) { for (const j of LEVELS.near(i, L.size)) state.on[j] = !state.on[j]; state.need = state.need.includes(i) ? state.need.filter(q => q !== i) : [...state.need, i]; const t = WORLD.tiles[i]; animate(0.15, k => { t.g.scale.y = 0.85 + 0.15 * k; }); }
 function hint() {
-  if (state.phase !== 'play') return;
-  state.hints++; burn(tune.hint_cost, 'Gợi ý đổi bằng sáp nến'); sfx.hint(); events.push('hint');
   const lost = WORLD.items.find(o => !o.taken && (!L.items || L.items[o.i].target));
   const go = v => { WORLD.wisp.position.copy(v); WORLD.wisp.visible = true; wispFor = 7; };
   if (lost) { go(lost.group.position.clone().add(new THREE.Vector3(Math.sin(lost.i * 2.3) * 0.45, 0.75, Math.cos(lost.i * 2.3) * 0.45))); if (lost.box && !lost.box.isOpen) WORLD.wisp.position.copy(lost.home).y = 2.9; say(lost.box && !lost.box.isOpen ? 'Đốm lửa ma lơ lửng trên một thứ đang đóng kín.' : lost.heap ? 'Đốm lửa ma lượn trên đống đồ. Kéo những thứ nằm trên ra.' : 'Đốm lửa ma dừng lại gần thứ bạn cần.', 'ghost'); return; }
@@ -384,7 +458,7 @@ function hint() {
 }
 function appear() {
   const s = state.stage++, r = LEVELS.makeRng(L.seed + s * 31), a = Math.PI / 4 + r.int(4) * Math.PI / 2, d = [4.5, 3.9, 3.2][s];
-  WORLD.figure.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); WORLD.figure.scale.setScalar(1.1); WORLD.figure.visible = true; state.stranger = true; twitch = 2.2; PHYS.blast(WORLD.figure.position, 5.5, tune.ghost_push); sfx.sting(); events.push('stranger');
+  WORLD.figure.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); WORLD.figure.scale.setScalar(1.1); WORLD.figure.visible = true; state.stranger = true; twitch = 2.2; PHYS.blast(WORLD.figure.position, 5.5, tune.ghost_push); sfx.at(WORLD.figure, () => { sfx.sting(); sfx.whisper(0.9); }); events.push('stranger');
   say(L.n === 3 || (s === 0 && L.n < 8) ? 'Kẻ Không Bóng đã vào phòng. Khi hắn đứng đó, nến cháy nhanh hơn. Tìm và bấm vào hắn để xua đi.' : ['Có ai đó vừa đứng vào phòng.', 'Hắn lại gần thêm.', 'Hắn đứng ngay sau ánh nến.'][s], 'ghost', 6);
 }
 function leave(faced) {
@@ -426,7 +500,7 @@ const screens = {
   },
   export() { return ['', `<div class="card"><h2>Xuất tiến trình</h2><p class="small">Chép mã này, rồi dán vào mục Nhập tiến trình trên máy khác.</p><textarea id="code" readonly>${code}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="copy">Chép mã</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
   import() { return ['', `<div class="card"><h2>Nhập tiến trình</h2><p class="small">Dán mã đã xuất. Tiến trình đang có trên máy này sẽ bị ghi đè.</p><textarea id="code" ${sure ? 'readonly' : ''}>${esc(typed)}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="take">${sure ? 'Đúng, ghi đè' : 'Nhập'}</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
-  help() { return ['', `<div class="card"><h2>Cách chơi</h2><dl class="how"><dt>Kéo nền</dt><dd>xoay căn phòng<span class="kbd"> (hoặc phím mũi tên)</span></dd><dt>Chụm hai ngón</dt><dd>lại gần, ra xa<span class="kbd"> (hoặc cuộn chuột)</span></dd><dt>Bấm</dt><dd>xem xét, mở rương và tủ, thu manh mối</dd><dt>Kéo đồ vật</dt><dd>cầm lên, dời đi, ném</dd><dt>Ngọn nến</dt><dd>là thời gian. Đoán sai và xin gợi ý đều làm nến ngắn đi.</dd><dt>Kẻ Không Bóng</dt><dd>bấm vào hắn để xua đi, nếu không nến cháy nhanh hơn</dd></dl><div class="row"><button class="main" data-go="back">Đã hiểu${K('Esc')}</button></div></div>`]; },
+  help() { return ['', `<div class="card"><h2>Cách chơi</h2><dl class="how"><dt>Kéo nền</dt><dd>xoay căn phòng<span class="kbd"> (hoặc phím mũi tên)</span></dd><dt>Chụm hai ngón</dt><dd>lại gần, ra xa<span class="kbd"> (hoặc cuộn chuột)</span></dd><dt>Bấm</dt><dd>xem xét, mở rương và tủ, thu manh mối</dd><dt>Kéo đồ vật</dt><dd>cầm lên, dời đi, ném</dd><dt>Ngọn nến</dt><dd>là thời gian. Đoán sai và xin gợi ý đều làm nến ngắn đi.</dd><dt>Kẻ Không Bóng</dt><dd>bấm vào hắn để xua đi, nếu không nến cháy nhanh hơn</dd><dt>Gợi ý</dt><dd>mở Bảng gợi ý: cách giải thì miễn phí, chỉ đường thì đổi bằng nến</dd></dl><div class="row"><button class="main" data-go="back">Đã hiểu${K('Esc')}</button></div></div>`]; },
   title() {
     const has = save.next > 1, done = Object.keys(save.stars).length, name = ['<u>D</u>inh Thự', 'Nghìn Phòng'] /* the gothic D reads as a V */, next = STORY.room(LEVELS.make(save.next, BASE)).room;
     const way = (go, t, sub = '', cls = '') => `<button class="way ${cls}" data-go="${go}"><i></i><b>${t}</b>${sub ? `<em>${sub}</em>` : ''}</button>`;
@@ -455,6 +529,18 @@ function porch(dt) { // the title: storm outside, and he is nearer after each fl
   if ((lullIn -= dt) <= 0) { const n = LULL[lullAt % 32]; lullIn = 0.52 + (lullAt % 32 > 27 ? 0.35 : 0) + 0.05 * Math.sin(lullAt * 1.7); lullAt++; if (n || lullAt % 8 === 1) sfx.box(220 * 2 ** (n / 12)); }
   const every = tune.storm_every, p = storm % every; storm += dt; const q = storm % every, F = WORLD.figure; view.bolt = calm || q > 1 ? 0 : Math.max(0, 1 - Math.abs(q - 0.07) / 0.07, 0.8 * Math.exp(-(q - 0.24) * 6) * (q > 0.24));
   if (q < p) sfx.thunder(); if (p < 0.16 && q >= 0.16 && !calm) { const [x, z, k] = [[-1.1, -1.3, 1.35], [0.2, 0.7, 1.35], [0, 0, 0], [-2.6, -2.9, 1.35]][Math.floor(storm / every) % 4]; F.visible = k > 0; F.position.set(x, 0, z); }
+}
+// What each wing sounds like when nobody moves. One thing at a time, somewhere down the hall.
+const AIR = [
+  () => (ear() < 0.6 ? sfx.clockwork() : sfx.toll(196)), () => (ear() < 0.6 ? sfx.page() : sfx.whisper(0.35)), () => (ear() < 0.5 ? sfx.drip() : sfx.cricket()), () => { sfx.drip(); if (ear() < 0.4) sfx.knock('glass', 3); }, () => sfx.keys(),
+  () => voice([146.8, 174.6, 220].map(f => f * (ear() < 0.5 ? 1 : 1.122)), 4.5, 0.32), () => (ear() < 0.5 ? sfx.toll(110) : sfx.caw()), () => (ear() < 0.6 ? sfx.shard() : sfx.whisper(0.4)), () => (ear() < 0.5 ? sfx.metal() : sfx.drip()), () => (ear() < 0.4 ? sfx.suck() : ear() < 0.5 ? sfx.laugh() : sfx.whisper(0.5)),
+];
+const PADS = [[73.4, 110, 146.8, 174.6], [58.3, 116.5, 146.8, 174.6], [49, 98, 146.8, 233.1], [55, 110, 138.6, 164.8]]; let padAt = 0;
+function ambience(dt, f) { // f: how much candle is left
+  if ((popIn -= dt) <= 0) { popIn = 0.12 + ear() * (0.5 + f * 1.1); sfx.at(WORLD.candle, () => sfx.pop()); }
+  if ((airIn -= dt) <= 0) { airIn = 3.5 + ear() * 6; far(AIR[L.wing]); }
+  if ((padIn -= dt) <= 0) { padIn = 7.5; const c = PADS[padAt++ % 4]; voice(c.map(x => x * 2), 8.6, 0.07 + 0.08 * (1 - f), 0, [420, 900]); if (f < 0.35) voice([c[3] * 4, c[3] * 4.24], 6, 0.05, 1.5, [1300, 2100]); }
+  if (state.stranger && (stepIn -= dt) <= 0) { stepIn = 0.95 + ear() * 0.5; sfx.at(WORLD.figure, () => { sfx.step(0.6 + ear() * 0.4); if (ear() < 0.22) sfx.whisper(0.6); }); }
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current = 1, tags = [];
@@ -517,24 +603,25 @@ function play(dt) {
   if (sayFor > 0 && (sayFor -= dt) <= 0) say(''); if (whyFor > 0 && (whyFor -= dt) <= 0) $('why').textContent = '';
   if (wispFor > 0) { wispFor -= dt; WORLD.wisp.position.y += Math.sin(view.t * 3) * 0.002; if (wispFor <= 0) WORLD.wisp.visible = false; }
   WORLD.stones.forEach(q => { q.on = Math.max(0, q.on - dt * 2.2); });
-  const want = $('note').classList.contains('on') && wide() ? $('note').offsetWidth * 0.47 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
+  const page = document.querySelector('.pane.on'), want = page && wide() ? page.offsetWidth * 0.47 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
   knocks = 0; PHYS.step(dt, tune);
   if (s.stranger && s.phase === 'play' && (twitch -= dt) <= 0 && PHYS.bodies.length) { twitch = 1.6 + Math.abs(Math.sin(s.t * 3)) * 2; PHYS.push(PHYS.bodies[Math.floor(Math.abs(Math.sin(s.t * 7.7)) * 0.999 * PHYS.bodies.length)], Math.sin(s.t * 5), 1.3, Math.cos(s.t * 5), 3); }
   if (s.phase === 'intro') { // the door slams, then one flame
-    const p = s.t - dt; if (p < 0.45 && s.t >= 0.45) { sfx.slam(); if (L.type === 'search') PHYS.jolt(0.8); } if (p < 1.1 && s.t >= 1.1) sfx.light();
+    const p = s.t - dt; if (p < 0.05 && s.t >= 0.05) { airIn = 1.5; padIn = 0.5; idle = 0; sfx.creak(); } if (p < 0.75 && s.t >= 0.75) { sfx.wheel(); } if (p < 0.45 && s.t >= 0.45) { sfx.slam(); if (L.type === 'search') PHYS.jolt(0.8); } if (p < 1.1 && s.t >= 1.1) sfx.light();
     view.door = Math.max(0, 0.55 - Math.pow(Math.max(0, s.t - 0.2) / 0.27, 2) * 0.55); view.lightOn = Math.max(0, Math.min(1, (s.t - 1.1) / 0.7)); view.flare = Math.max(0, 0.7 - Math.abs(s.t - 1.7));
     if (s.t >= 4.2 || pressed('Enter') || pressed('Space')) { s.phase = 'play'; view.door = 0; view.lightOn = 1; view.flare = 0; introCard(false); act(); drawNote(); if (L.type === 'search' && wide()) toggleNote(true); if (L.type === 'ritual') showRitual(1); events.push('start'); }
     return;
   }
   if (s.phase === 'play') {
-    if (pressed('Escape') || pressed('KeyP')) { go('pause'); return; } if (pressed('KeyH')) hint(); if (pressed('KeyN')) toggleNote(); if (pressed('Enter') && L.type === 'cipher') pull();
+    if (pressed('Escape') || pressed('KeyP')) { go('pause'); return; } if (pressed('KeyH')) toggleClue(); if ($('clue').classList.contains('on')) { if (pressed('Digit1')) ask('point'); else if (pressed('Digit2')) ask('reveal'); } if (pressed('KeyN')) toggleNote(); if (pressed('Enter') && L.type === 'cipher') pull();
     if (s.phase !== 'play') return;
     view.flare *= Math.exp(-dt * 3.5); s.left -= dt * (s.stranger ? tune.stranger_burn : 1); const f = Math.max(0, s.left / s.total); view.burn = f;
     if (L.n >= 3 && s.stage < 3 && f < [0.7, 0.45, 0.22][s.stage]) appear();
-    if (s.show) { const q = s.show; if ((q.wait -= dt) <= 0) { q.i++; if (q.i >= L.seq.length) { s.show = null; drawHud(); } else { const i = L.seq[q.i]; WORLD.stones[i].on = 1; sfx.stone(L.runes[i]); q.wait = tune.ritual_beat * (1 - 0.35 * L.d) * q.slow; } } }
+    if (s.show) { const q = s.show; if ((q.wait -= dt) <= 0) { q.i++; if (q.i >= L.seq.length) { s.show = null; drawHud(); } else { const i = L.seq[q.i]; WORLD.stones[i].on = 1; sfx.at(WORLD.stones[i].g, () => sfx.stone(L.runes[i])); q.wait = tune.ritual_beat * (1 - 0.35 * L.d) * q.slow; } } }
     if ((beat -= dt) <= 0) { beat = 0.5 + f * 1.3; if (f < 0.6) sfx.heart(0.12 + 0.5 * (0.6 - f)); if (f < 0.2) sfx.tick(); }
-    if ((creakIn -= dt) <= 0) { creakIn = 8 + (Math.sin(s.t * 12.9) + 1) * 7; sfx.creak(); }
-    if (audio) { audio.low.frequency.value = 170 + (1 - f) * 520; audio.drone.gain.value = 0.06 + (1 - f) * 0.08; audio.wind.frequency.value = 380 + 160 * Math.sin(view.t * 0.4); }
+    if ((creakIn -= dt) <= 0) { creakIn = 8 + (Math.sin(s.t * 12.9) + 1) * 7; far(() => sfx.creak()); }
+    ambience(dt, f); $('bHint').classList.toggle('call', (idle += dt) > tune.nudge_after && !$('clue').classList.contains('on'));
+    if (audio) { audio.low.frequency.value = 170 + (1 - f) * 520; audio.drone.gain.value = 0.06 + (1 - f) * 0.08; const gust = 0.5 + 0.5 * Math.sin(view.t * 0.23) * Math.sin(view.t * 0.61 + 1); audio.wind.frequency.value = 340 + 420 * gust; audio.gale.gain.value = 0.02 + 0.07 * gust * gust; }
     if (s.left <= 0) loseRoom();
   }
 }

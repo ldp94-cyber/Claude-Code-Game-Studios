@@ -9,6 +9,8 @@ window.CONFIG = {
   candle_early: { value: 1.55, min: 0.8, max: 3, step: 0.05 },    // room 5
   candle_late: { value: 1.15, min: 0.6, max: 3, step: 0.05 },     // room 1000
   wrong_cost: { value: 0.1, min: 0, max: 0.5, step: 0.01 },       // share of the whole candle a wrong answer burns
+  reveal_cost: { value: 0.15, min: 0, max: 0.6, step: 0.01 },     // share of the candle a piece of the answer burns
+  nudge_after: { value: 45, min: 10, max: 300, step: 5 },         // seconds without a touch before the hint button glows
   hint_cost: { value: 0.07, min: 0, max: 0.5, step: 0.01 },       // share of the candle a hint burns
   stranger_burn: { value: 1.45, min: 1, max: 4, step: 0.05 },     // how much faster the candle burns while he stands there
   stranger_gift: { value: 0.04, min: 0, max: 0.3, step: 0.01 },   // share of the candle given back for facing him

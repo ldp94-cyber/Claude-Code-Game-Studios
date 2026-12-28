@@ -17,6 +17,8 @@ After play: "/lam-game-3d" · "Nâng cấp Dinh Thự"
 
 After play: "Tiếng nhỏ, tối ưu lại menu cho ma mị, bắt mắt"
 
+After play: "Thêm bản gợi ý, âm thanh sinh đọng"
+
 **Pitch:** Bạn là thám tử bị nhốt trong dinh thự có 1000 căn phòng; mỗi phòng giấu một mảnh của chuỗi án mạng, và phải giải xong trước khi ngọn nến cuối cùng tắt. *(provisional)*
 
 **Genre:** Phá án + giải đố logic + thoát khỏi phòng kín
@@ -58,7 +60,7 @@ Màn 1–4 dạy từng loại câu đố. Từ khoảng màn 5 thời gian bắ
 - [x] 5 loại câu đố: suy luận ai/ở đâu/hung khí, tìm vật chứng trong phòng 3D, mật mã, xoay cơ quan, ghi nhớ nghi thức
 - [x] Phòng 3D bằng three.js với nến, sương, bóng đổ và bóng người di chuyển
 - [x] Sổ tay manh mối và xác nhận theo nhóm
-- [x] Gợi ý chỉ nơi cần nhìn, không nói đáp án
+- [x] Bảng gợi ý có ba mức: cách giải (miễn phí), Đốm lửa ma chỉ nơi cần nhìn, Lời thì thầm nói thẳng một phần đáp án và tốn nhiều nến hơn
 - [x] Màn hình chọn 1000 phòng, chấm sao, tự lưu tiến độ
 - [x] Vật lý cho đồ vật: có trọng lượng, rơi, va chạm, lăn; kéo dời và ném được; phòng tìm vật chứng có đống đồ phải bới; bóng người hất tung đồ đạc
 - [x] Lưu tiến trình, xuất và nhập bằng mã; chơi tiếp hoặc chơi mới
