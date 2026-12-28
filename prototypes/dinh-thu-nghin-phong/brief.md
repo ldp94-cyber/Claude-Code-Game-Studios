@@ -19,6 +19,8 @@ After play: "Tiếng nhỏ, tối ưu lại menu cho ma mị, bắt mắt"
 
 After play: "Thêm bản gợi ý, âm thanh sinh đọng"
 
+After play: "Thêm chi tiết các đồ vật"
+
 **Pitch:** Bạn là thám tử bị nhốt trong dinh thự có 1000 căn phòng; mỗi phòng giấu một mảnh của chuỗi án mạng, và phải giải xong trước khi ngọn nến cuối cùng tắt. *(provisional)*
 
 **Genre:** Phá án + giải đố logic + thoát khỏi phòng kín

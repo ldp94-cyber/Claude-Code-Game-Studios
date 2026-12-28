@@ -49,11 +49,17 @@ function classMat(c, lit) {
   };
   m.customProgramCacheKey = () => 'rme'; m.userData.on = A.on; A.shared.add(m); return (baked[k] = m);
 }
+// Trim lies last in the shape: it is drawn, but casts no shadow and the pointer looks past it.
+function solidOnly(m, n) {
+  const g = m.geometry, all = g.attributes.position.count; if (n === all) return;
+  m.raycast = (ray, hits) => { if (!n) return; g.setDrawRange(0, n); T.Mesh.prototype.raycast.call(m, ray, hits); g.setDrawRange(0, Infinity); };
+  if (!n) m.castShadow = false; m.onBeforeShadow = () => g.setDrawRange(0, n); m.onAfterShadow = () => g.setDrawRange(0, Infinity);
+}
 A.lit = c => classMat('plain', c);
 // Joins the plain shapes under each root into one mesh a surface, put in `into`. Groups marked live, and things that can
 // be picked, keep to themselves: a live group is joined within itself.
 A.bake = function (roots, into, { plain = false, cast = true } = {}) {
-  into.updateWorldMatrix(true, true); const inv = into.matrixWorld.clone().invert(), M = new T.Matrix4(), N = new T.Matrix3(), v = new T.Vector3(), n = new T.Vector3(), sc = new T.Vector3(), sz = new T.Vector3(), out = {}, gone = []; let seed = 0;
+  into.updateWorldMatrix(true, true); const inv = into.matrixWorld.clone().invert(), M = new T.Matrix4(), N = new T.Matrix3(), v = new T.Vector3(), n = new T.Vector3(), sc = new T.Vector3(), sz = new T.Vector3(), out = {}, gone = [], late = []; let seed = 0;
   const take = m => {
     const c = plain ? 'plain' : m.material.userData.surf, o = out[c] || (out[c] = { p: [], n: [], u: [], c: [], r: [] }), g = m.geometry, d = CLASS[c], P = g.attributes.position, Q = g.attributes.normal, I = g.index, count = I ? I.count : P.count;
     M.multiplyMatrices(inv, m.matrixWorld); N.getNormalMatrix(M); m.getWorldScale(sc); if (!g.boundingBox) g.computeBoundingBox(); g.boundingBox.getSize(sz).multiply(sc);
@@ -62,14 +68,13 @@ A.bake = function (roots, into, { plain = false, cast = true } = {}) {
       const k = I ? I.getX(i) : i; v.fromBufferAttribute(P, k); n.fromBufferAttribute(Q, k); const x = Math.abs(n.x), y = Math.abs(n.y), z = Math.abs(n.z), ax = x > y && x > z ? 0 : y > z ? 1 : 2, e = [0, 1, 2].filter(j => j !== ax), w = [v.x * sc.x, v.y * sc.y, v.z * sc.z], s = [sz.x, sz.y, sz.z], long = s[e[0]] > s[e[1]] ? 0 : 1;
       o.u.push(w[e[1 - long]] * S + shift, w[e[long]] * S + shift * 1.7); v.applyMatrix4(M); o.p.push(v.x, v.y, v.z); n.applyMatrix3(N).normalize(); o.n.push(n.x, n.y, n.z); o.c.push(...tint); o.r.push(rough, metal, glow);
     }
-    gone.push(m);
   };
   const walk = (o, top) => {
     if (!top && o.userData.pick) return; if (!top && o.userData.live) { A.bake([o], o, { plain, cast }); return; }
-    if (o.isMesh) { if (o.material.userData.surf && !o.userData.baked) take(o); return; } o.children.slice().forEach(c => walk(c, false));
+    if (o.isMesh) { if (o.material.userData.surf && !o.userData.baked) (o.userData.trim ? late : gone).push(o); return; } o.children.slice().forEach(c => walk(c, false));
   };
-  roots.forEach(r => walk(r, true)); gone.forEach(m => m.removeFromParent());
-  return Object.entries(out).map(([c, o]) => { const g = new T.BufferGeometry(); for (const [k, a, z] of [['position', o.p, 3], ['normal', o.n, 3], ['uv', o.u, 2], ['color', o.c, 3], ['rme', o.r, 3]]) g.setAttribute(k, new T.Float32BufferAttribute(a, z)); const m = new T.Mesh(g, classMat(c)); m.castShadow = cast; m.receiveShadow = true; m.userData.baked = true; into.add(m); return m; });
+  roots.forEach(r => walk(r, true)); gone.forEach(take); for (const k in out) out[k].solid = out[k].p.length / 3; late.forEach(take); [...gone, ...late].forEach(m => m.removeFromParent());
+  return Object.entries(out).map(([c, o]) => { const g = new T.BufferGeometry(); for (const [k, a, z] of [['position', o.p, 3], ['normal', o.n, 3], ['uv', o.u, 2], ['color', o.c, 3], ['rme', o.r, 3]]) g.setAttribute(k, new T.Float32BufferAttribute(a, z)); const m = new T.Mesh(g, classMat(c)); m.castShadow = cast; m.receiveShadow = true; m.userData.baked = true; if (late.length) solidOnly(m, o.solid || 0); into.add(m); return m; });
 };
 root.ART = A;
 })(window);

@@ -57,40 +57,19 @@ const glint = tex(64, 64, g => { g.translate(32, 32); g.fillStyle = '#fff'; g.be
 const sprite = (map, color, opacity, add) => new T.Sprite(new T.SpriteMaterial({ map, color, opacity, transparent: true, depthWrite: false, blending: add ? T.AdditiveBlending : T.NormalBlending }));
 
 // ---- Objects small enough to carry -------------------------------------------------------
-const THING = {
-  knife(g, m) { const b = new T.Group(); b.rotation.z = Math.PI / 2; b.position.set(0, 0.06, 0); g.add(b); put(b, cone(0.075, 0.5, 4), m, 0, 0.28, 0, 0, 0.8); put(b, box(0.26, 0.05, 0.08), m, 0, 0.02); put(b, cyl(0.035, 0.045, 0.24), darkWood, 0, -0.12); put(b, ball(0.055), m, 0, -0.26); },
-  rope(g, m) { for (let i = 0; i < 4; i++) put(g, ring(0.2 - i * 0.012, 0.045), m, (i % 2) * 0.02, 0.05 + i * 0.075, 0, Math.PI / 2); put(g, cyl(0.04, 0.04, 0.4), m, 0.26, 0.04, 0.1, 0, 0.5, Math.PI / 2); },
-  bottle(g, m) { put(g, lathe([[0, 0], [0.16, 0], [0.18, 0.06], [0.17, 0.26], [0.06, 0.36], [0.055, 0.5], [0.08, 0.52], [0, 0.52]]), m); put(g, cyl(0.045, 0.045, 0.09), wood, 0, 0.56); put(g, box(0.18, 0.13, 0.02), paper, 0, 0.17, 0.17); },
-  gun(g, m) { const b = new T.Group(); b.rotation.x = -Math.PI / 2; b.position.y = 0.06; g.add(b); put(b, cyl(0.035, 0.035, 0.42), m, 0.12, 0.12, 0, 0, 0, Math.PI / 2); put(b, cyl(0.075, 0.075, 0.14, 8), m, -0.04, 0.1, 0, 0, 0, Math.PI / 2); put(b, box(0.1, 0.26, 0.07), darkWood, -0.17, -0.04, 0, 0, 0, -0.35); put(b, ring(0.05, 0.012), m, -0.04, 0); },
-  stick(g, m) { put(g, lathe([[0, 0], [0.19, 0], [0.17, 0.05], [0.05, 0.09], [0.035, 0.3], [0.07, 0.34], [0.035, 0.38], [0.04, 0.5], [0.14, 0.54], [0.12, 0.57], [0, 0.57]]), m); put(g, cyl(0.045, 0.05, 0.14), bone, 0, 0.63); },
-  scissors(g, m) { for (const s of [-1, 1]) { put(g, box(0.36, 0.025, 0.05), m, 0.14, 0.035 + s * 0.012, s * 0.05, 0, s * 0.28); put(g, ring(0.085, 0.022), m, -0.15, 0.04, s * 0.13, Math.PI / 2); } put(g, cyl(0.03, 0.03, 0.05), iron, 0, 0.05); },
-  key(g, m) { const b = new T.Group(); b.position.y = 0.04; g.add(b); put(b, ring(0.1, 0.028), m, -0.22, 0, 0, Math.PI / 2); put(b, cyl(0.026, 0.026, 0.4), m, 0.08, 0, 0, 0, 0, Math.PI / 2); put(b, box(0.05, 0.04, 0.13), m, 0.24, 0, 0.07); put(b, box(0.05, 0.04, 0.1), m, 0.15, 0, 0.06); },
-  book(g, m) { put(g, box(0.42, 0.03, 0.32), m, 0, 0.015); put(g, box(0.39, 0.09, 0.29), paper, 0.01, 0.07); put(g, box(0.42, 0.03, 0.32), m, 0, 0.13); put(g, box(0.03, 0.14, 0.32), m, -0.21, 0.07); put(g, box(0.16, 0.01, 0.12), brass, 0.02, 0.148); },
-  skull(g, m) { put(g, ball(0.19), m, 0, 0.27); put(g, box(0.2, 0.12, 0.18), m, 0, 0.1, 0.06); for (const s of [-1, 1]) put(g, ball(0.055, 10), ink, s * 0.075, 0.26, 0.155); put(g, cone(0.025, 0.06, 3), ink, 0, 0.18, 0.18); for (let i = -2; i < 3; i++) put(g, box(0.012, 0.06, 0.01), ink, i * 0.035, 0.09, 0.155); },
-  bell(g, m) { put(g, lathe([[0.22, 0], [0.2, 0.05], [0.14, 0.14], [0.12, 0.28], [0.05, 0.34], [0, 0.35]]), m); put(g, cyl(0.03, 0.04, 0.2), darkWood, 0, 0.43); put(g, ball(0.05), m, 0, 0.55); },
-  cup(g, m) { put(g, lathe([[0, 0], [0.13, 0], [0.12, 0.03], [0.03, 0.06], [0.03, 0.22], [0.12, 0.3], [0.16, 0.48], [0.14, 0.48], [0.1, 0.32], [0, 0.27]]), m); },
-  mirror(g, m) { const b = new T.Group(); b.rotation.x = -1.1; b.position.set(0, 0.14, 0); g.add(b); put(b, ring(0.17, 0.035), m, 0, 0.18); put(b, cyl(0.16, 0.16, 0.02, 20), mat('#a9c4cf', 0.08, 0.8), 0, 0.18, 0, Math.PI / 2); put(b, cyl(0.03, 0.045, 0.28), m, 0, -0.14); },
-  doll(g, m) { put(g, cone(0.17, 0.32), m, 0, 0.16); put(g, ball(0.105), bone, 0, 0.4); put(g, ball(0.115, 10), ink, 0, 0.435, -0.03); for (const s of [-1, 1]) { put(g, cyl(0.025, 0.025, 0.2), bone, s * 0.13, 0.25, 0.02, 0, 0, s * 0.9); put(g, ball(0.017, 6), ink, s * 0.04, 0.4, 0.098); } put(g, box(0.2, 0.05, 0.05), m, 0, 0.55, 0, 0, 0, 0.15); },
-  hourglass(g, m) { put(g, cyl(0.16, 0.16, 0.04, 6), m, 0, 0.02); put(g, cyl(0.16, 0.16, 0.04, 6), m, 0, 0.5); put(g, cone(0.12, 0.23), mat('#d9c792', 0.4), 0, 0.15); put(g, cone(0.12, 0.23), mat('#a9bcc2', 0.15, 0.3), 0, 0.37, 0, Math.PI); for (let i = 0; i < 3; i++) put(g, cyl(0.014, 0.014, 0.46), m, Math.cos(i * 2.09) * 0.14, 0.26, Math.sin(i * 2.09) * 0.14); },
-  mask(g, m) { const b = new T.Group(); b.rotation.x = -0.5; b.position.y = 0.2; g.add(b); const f = put(b, ball(0.2), m); f.scale.set(0.85, 1.1, 0.45); for (const s of [-1, 1]) { const e = put(b, ball(0.05, 8), ink, s * 0.07, 0.05, 0.07); e.scale.set(1.2, 0.6, 0.6); } put(b, cone(0.035, 0.14, 4), m, 0, -0.02, 0.1, 0.4); put(b, box(0.1, 0.018, 0.02), ink, 0, -0.12, 0.07); },
-  crown(g, m) { put(g, cyl(0.19, 0.17, 0.1, 18), m, 0, 0.05); for (let i = 0; i < 7; i++) { const a = i * 0.8976; put(g, cone(0.05, 0.2, 4), m, Math.cos(a) * 0.17, 0.19, Math.sin(a) * 0.17); put(g, ball(0.025, 6), bone, Math.cos(a) * 0.17, 0.3, Math.sin(a) * 0.17); } },
-  letter(g) { put(g, box(0.42, 0.02, 0.28), paper, 0, 0.02); put(g, box(0.3, 0.012, 0.02), ink, 0.02, 0.032, -0.05); put(g, box(0.24, 0.012, 0.02), ink, 0, 0.032, 0); put(g, cyl(0.045, 0.045, 0.02), mat('#8c1f22', 0.5), 0.13, 0.035, 0.08); },
-  diary(g) { THING.book(g, mat('#5b2430', 0.7)); put(g, box(0.05, 0.16, 0.34), brass, 0.12, 0.075); },
-  watch(g) { put(g, cyl(0.15, 0.15, 0.05, 20), brass, 0, 0.04); put(g, cyl(0.12, 0.12, 0.052, 20), bone, 0, 0.044); put(g, box(0.09, 0.012, 0.015), ink, 0.035, 0.075); put(g, box(0.015, 0.012, 0.07), ink, 0, 0.075, -0.03); put(g, ring(0.05, 0.014), brass, 0.19, 0.04, 0, Math.PI / 2); },
-  photo(g) { const b = new T.Group(); b.rotation.x = -0.3; b.position.y = 0.2; g.add(b); put(b, box(0.36, 0.42, 0.03), brass); put(b, box(0.29, 0.35, 0.034), mat('#8c7a5c', 0.9)); put(b, ball(0.06, 10), ink, 0, 0.05, 0.01); put(b, cone(0.1, 0.17), ink, 0, -0.07, 0.01); },
-  ticket(g) { for (let i = 0; i < 3; i++) put(g, box(0.32, 0.012, 0.15), i % 2 ? mat('#c9a86a', 0.9) : paper, i * 0.03, 0.012 + i * 0.013, 0, 0, i * 0.35); put(g, ring(0.05, 0.01), ink, 0, 0.05, 0, Math.PI / 2); },
-};
+const { THING, DRESS, ROOM, FACE, HAND } = root.THINGS3D({ put, geo, box, cyl, ball, cone, lathe, mat, M: { wood, darkWood, iron, brass, stone, cloth, bone, paper, ink } });
 const litTex = tex(128, 128, g => { g.globalAlpha = 0.5; const a = g.createRadialGradient(64, 64, 2, 64, 64, 64); a.addColorStop(0, '#ffae4a'); a.addColorStop(0.35, 'rgba(255,174,74,.35)'); a.addColorStop(1, 'rgba(255,174,74,0)'); g.fillStyle = a; g.fillRect(0, 0, 128, 128); g.globalAlpha = 1; g.drawImage(flameTex.image, 50, 26, 28, 57); });
+const made = {}; // each object is built once and drawn again wherever it is needed
 function thing(id, tint) {
-  const g = new T.Group(), c = TINT[tint] || ['#9a7b4c', 0.4, 0.45];
-  THING[id](g, mat(c[0], c[1], c[2])); root.ART.bake([g], g, { plain: true }); g.scale.setScalar(1.12); return g;
+  const g = new T.Group(), k = [id, tint, root.ART.on].join(); if (!made[k]) { const b = new T.Group(), c = TINT[tint] || ['#9a7b4c', 0.4, 0.45]; THING[id](b, mat(c[0], c[1], c[2])); made[k] = root.ART.bake([b], b, { plain: true }); }
+  for (const m of made[k]) { const c = m.clone(); c.userData = { baked: true, kept: true }; g.add(c); } g.scale.setScalar(1.12); return g;
 }
 
 // ---- The household: a silhouette each ----------------------------------------------------
 function person(id) {
   const g = new T.Group(), skin = mat('#c9a684', 0.8), at = (...a) => put(g, ...a);
-  const eyes = (y, z, w = 0.045) => { for (const s of [-1, 1]) at(ball(0.014, 6), ink, s * w, y, z); };
-  const arm = (x, y, l, rz, m, rx = 0) => at(cyl(0.035, 0.045, l), m, x, y, 0, rx, 0, rz);
+  const eyes = (y, z, w = 0.045) => { for (const s of [-1, 1]) at(ball(0.014, 6), ink, s * w, y, z); FACE(g, skin, y, z, w); };
+  const arm = (x, y, l, rz, m, rx = 0) => { at(cyl(0.035, 0.045, l), m, x, y, 0, rx, 0, rz); HAND(g, m, x, y, l, rz, rx); };
   if (id === 'ba') { const c = mat('#23262f'); for (const s of [-1, 1]) at(cyl(0.05, 0.05, 0.5), c, s * 0.07, 0.25); at(cyl(0.12, 0.13, 0.5), c, 0, 0.72); at(box(0.2, 0.42, 0.04), c, 0, 0.42, -0.11, 0.15); at(box(0.09, 0.34, 0.02), bone, 0, 0.76, 0.115); at(ball(0.1), skin, 0, 1.09); at(ball(0.103), ink, 0, 1.12, -0.02); eyes(1.09, 0.095); at(ring(0.033, 0.007), brass, 0.045, 1.09, 0.1); arm(-0.17, 0.72, 0.42, -0.2, c); arm(0.23, 0.78, 0.28, 1.2, c); at(cyl(0.2, 0.2, 0.02, 18), brass, 0.42, 0.87); THING.cup(g, brass); g.children.slice(-1)[0].position.set(0.42, 0.88, 0); g.children.slice(-1)[0].scale.setScalar(0.45); }
   if (id === 'man') { const c = mat('#3b4d6b'); at(cone(0.27, 0.62), c, 0, 0.31); at(cyl(0.09, 0.12, 0.3), c, 0, 0.7); at(box(0.2, 0.42, 0.03), bone, 0, 0.42, 0.14, -0.3); at(ball(0.095), skin, 0, 0.95); at(ball(0.1), ink, 0, 0.98, -0.025); at(ball(0.055), ink, 0, 1.1, -0.05); eyes(0.95, 0.09); arm(-0.17, 0.66, 0.34, -0.7, c); arm(0.16, 0.66, 0.34, 0.6, c); at(cyl(0.014, 0.014, 1.1), wood, -0.31, 0.62, 0.05); at(cone(0.1, 0.24, 8), mat('#a98d50'), -0.31, 0.12, 0.05); }
   if (id === 'lam') { const c = mat('#b9b5a6'); at(cyl(0.13, 0.24, 0.78), c, 0, 0.42); at(box(0.34, 0.12, 0.17), c, 0, 0.8); at(ball(0.1), skin, 0, 0.99); at(ball(0.1), mat('#77706a'), 0, 1.02, -0.025); eyes(0.99, 0.095); at(ring(0.1, 0.012), ink, 0, 1.04, 0, Math.PI / 2); at(cyl(0.05, 0.05, 0.02), mat('#cfd8dd', 0.1, 0.9), 0, 1.06, 0.1, Math.PI / 2); arm(-0.21, 0.62, 0.4, -0.15, c); arm(0.21, 0.62, 0.4, 0.15, c); for (const s of [-1, 1]) at(ball(0.05), mat('#fff'), s * 0.24, 0.41); at(box(0.3, 0.2, 0.13), mat('#3b2015'), 0.27, 0.26); at(ring(0.06, 0.014, 3.14), iron, 0.27, 0.36); }
@@ -206,7 +185,7 @@ function ground(L, wing) {
 const spot = (x, y, z, sx, sy, sz, ry = 0) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, ry, 0)), new T.Vector3(sx, sy, sz));
 const SIZE = { armchair: [0.84, 1.07, 0.76], table: [0.8, 0.75, 0.8], plant: [0.58, 1.34, 0.64], frame: [0.6, 0.84, 0.02], books: [0.56, 0.24, 0.16] };
 function dispose(o) {
-  const known = new Set(Object.values(mats)); o.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.userData.baked) m.geometry.dispose(); if (m.isMesh && m.material !== ghost && !known.has(m.material) && !root.ART.shared.has(m.material)) { for (const k of ['map', 'emissiveMap']) if (m.material[k]) m.material[k].dispose(); m.material.dispose(); } });
+  const known = new Set(Object.values(mats)); o.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.userData.baked && !m.userData.kept) m.geometry.dispose(); if (m.isMesh && m.material !== ghost && !known.has(m.material) && !root.ART.shared.has(m.material)) { for (const k of ['map', 'emissiveMap']) if (m.material[k]) m.material[k].dispose(); m.material.dispose(); } });
 }
 
 W.build = function (L, wing) {
@@ -227,13 +206,15 @@ W.build = function (L, wing) {
     const p = put(w, plane(R * 2, H), paperMat, 0, H / 2, -R); p.castShadow = false;
     put(w, box(R * 2, 0.95, 0.06), trim, 0, 0.48, -R + 0.03); put(w, box(R * 2, 0.08, 0.12), trim, 0, 0.98, -R + 0.05); put(w, box(R * 2, 0.16, 0.2), trim, 0, H - 0.08, -R + 0.08);
     for (let x = -4; x <= 4; x++) put(w, box(0.07, 0.8, 0.09), trim, x * 1.15, 0.48, -R + 0.05);
+    ROOM.wall(w, i, R, H, trim);
     if (i === 0) { // the way on
       put(w, box(1.9, 3.1, 0.12), darkWood, 0, 1.55, -R + 0.07);
       const back = W.beyond = put(w, box(1.5, 2.75, 0.02), new T.MeshBasicMaterial({ color: '#0b1512' }), 0, 1.38, -R + 0.14); back.castShadow = false;
       const d = W.door = new T.Group(); d.userData.live = true; d.position.set(-0.74, 0, -R + 0.18); w.add(d);
-      put(d, box(1.48, 2.72, 0.09), wood, 0.74, 1.36); for (const y of [0.75, 1.95]) for (const x of [0.4, 1.08]) put(d, box(0.5, 0.9, 0.05), darkWood, x, y, 0.045); put(d, ring(0.09, 0.022), brass, 1.32, 1.3, 0.09); put(d, box(0.14, 0.24, 0.03), brass, 1.32, 1.36, 0.06);
+      put(d, box(1.48, 2.72, 0.09), wood, 0.74, 1.36); for (const y of [0.75, 1.95]) for (const x of [0.4, 1.08]) put(d, box(0.5, 0.9, 0.05), darkWood, x, y, 0.045); put(d, ring(0.09, 0.022), brass, 1.32, 1.3, 0.09); put(d, box(0.14, 0.24, 0.03), brass, 1.32, 1.36, 0.06); ROOM.door(w, d, R, trim);
       put(w, cone(1.15, 0.6, 3), trim, 0, 3.35, -R + 0.06, 0, Math.PI, 0).scale.z = 0.12;
     } else if (i === 2) { // the window and its moon
+      ROOM.window(w, R, trim);
       put(w, box(1.9, 2.4, 0.12), trim, 0, 2.3, -R + 0.05); put(w, box(1.6, 2.1, 0.02), new T.MeshBasicMaterial({ color: wing.moon, fog: false }), 0, 2.3, -R + 0.12).castShadow = false;
       for (const x of [-0.4, 0, 0.4]) put(w, box(0.05, 2.1, 0.05), trim, x, 2.3, -R + 0.15); for (const y of [1.8, 2.5, 3]) put(w, box(1.6, 0.05, 0.05), trim, 0, y, -R + 0.15);
       for (const s of [-1, 1]) for (let k = 0; k < 4; k++) put(w, cyl(0.09, 0.12, 2.9, 8), cloth, s * (0.88 + k * 0.13), 2.1, -R + 0.2 + (k % 2) * 0.07);
@@ -250,7 +231,7 @@ W.build = function (L, wing) {
   while (kinds.length < many) kinds.push(r() < 0.6 ? r.pick(FAVOUR[L.wing]) : r.pick(Object.keys(FURN).filter(k => k !== 'clock')));
   const slots = [], inside = [];
   r.shuffle(spots).slice(0, many).forEach(([i, x], k) => {
-    const g = new T.Group(), kind = kinds[k], f = FURN[kind](g, r, L.hour);
+    const g = new T.Group(), kind = kinds[k], f = FURN[kind](g, r, L.hour); DRESS[kind](g);
     const hold = new T.Group(); hold.rotation.y = i * Math.PI / 2; g.position.set(x, 0, -R + 0.06); hold.add(g); room.add(hold); hold.updateMatrixWorld(true);
     const world = p => g.localToWorld(new T.Vector3(...p));
     f.slots.forEach(p => slots.push({ pos: world(p) }));
@@ -280,7 +261,7 @@ W.build = function (L, wing) {
 
   // the middle of the room: whatever this puzzle is worked on
   const mid = W.mid = new T.Group(); room.add(mid);
-  const altar = (w, h = 0.86) => { put(mid, box(w, 0.14, w), stone, 0, h - 0.07); put(mid, box(w * 0.78, h - 0.24, w * 0.78), mat('#54575c', 0.95), 0, (h - 0.14) / 2 + 0.02); put(mid, box(w * 0.92, 0.12, w * 0.92), stone, 0, 0.06); return h; };
+  const altar = (w, h = 0.86) => { put(mid, box(w, 0.14, w), stone, 0, h - 0.07); put(mid, box(w * 0.78, h - 0.24, w * 0.78), mat('#54575c', 0.95), 0, (h - 0.14) / 2 + 0.02); put(mid, box(w * 0.92, 0.12, w * 0.92), stone, 0, 0.06); ROOM.altar(mid, w, h); return h; };
   if (L.type === 'deduce') {
     put(mid, cyl(1.55, 1.5, 0.12, 28), stand(wood), 0, 0.86); put(mid, cyl(0.22, 0.32, 0.8, 12), stand(darkWood), 0, 0.4); put(mid, cyl(0.8, 0.95, 0.1, 20), stand(darkWood), 0, 0.05); place.table.push(spot(0, 0, 0, 3.1 / 0.8, 0.92 / 0.75, 3.1 / 0.8));
     L.people.forEach((p, i) => { const g = new T.Group(), a = i / L.N * Math.PI * 2 + 0.5; put(g, cyl(0.3, 0.34, 0.07, 20), darkWood, 0, 0.035); const f = person(p.id); f.scale.setScalar(0.86); f.position.y = 0.07; g.add(f); g.position.set(Math.cos(a) * 1.05, 0.92, Math.sin(a) * 1.05); g.rotation.y = Math.PI / 2 - a; g.userData.pick = { type: 'person', i }; root.ART.bake([g], g, { plain: true }); mid.add(g); W.people.push(g); });
@@ -288,7 +269,7 @@ W.build = function (L, wing) {
     const n = L.goal.length, h = altar(2.5), b = W.board = new T.Group(); b.position.y = h; mid.add(b);
     const s = Math.min(1, 5.2 / (n * 0.62)), face = new T.Group(); face.position.set(0, 0.62, 0); face.rotation.x = -0.72; face.scale.setScalar(s * 1.12); b.add(face);
     put(face, box(n * 0.62 + 0.34, 1.62, 0.16), darkWood, 0, 0, -0.1); put(face, box(n * 0.62 + 0.42, 0.07, 0.2), brass, 0, 0.8, -0.1); put(face, box(n * 0.62 + 0.42, 0.07, 0.2), brass, 0, -0.8, -0.1);
-    put(b, box(1.2, 0.42, 0.36), darkWood, 0, 0.2, -0.42);
+    put(b, box(1.2, 0.42, 0.36), darkWood, 0, 0.2, -0.42); ROOM.lock(face, b, n);
     for (let i = 0; i < n; i++) {
       const x = (i - (n - 1) / 2) * 0.62, c = document.createElement('canvas'); c.width = 96; c.height = 128; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
       const p = put(face, plane(0.5, 0.66), new T.MeshStandardMaterial({ map: t, roughness: 0.6, emissive: '#fff', emissiveMap: t, emissiveIntensity: 0.3 }), x, 0, 0.0); p.castShadow = false;
@@ -301,24 +282,24 @@ W.build = function (L, wing) {
     for (let i = 0; i < L.size * L.size; i++) {
       const g = new T.Group(); g.position.set((i % L.size - (L.size - 1) / 2) * u, h, (Math.floor(i / L.size) - (L.size - 1) / 2) * u); mid.add(g);
       if (L.kind === 'net') {
-        put(g, box(u * 0.94, 0.1, u * 0.94), mat('#33373d', 0.8), 0, 0.05); const pipes = [], spin = new T.Group(); spin.position.y = 0.11; g.add(spin);
-        [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, z], k) => { if (L.masks[i] & (1 << k)) pipes.push(put(spin, box(x ? u * 0.5 : u * 0.17, 0.07, z ? u * 0.5 : u * 0.17), brass, x * u * 0.23, 0, z * u * 0.23)); });
+        put(g, box(u * 0.94, 0.1, u * 0.94), mat('#33373d', 0.8), 0, 0.05); ROOM.tile(g, u); const pipes = [], spin = new T.Group(); spin.position.y = 0.11; g.add(spin);
+        [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([x, z], k) => { if (L.masks[i] & (1 << k)) ROOM.pipe(spin, x, z, u), pipes.push(put(spin, box(x ? u * 0.5 : u * 0.17, 0.07, z ? u * 0.5 : u * 0.17), brass, x * u * 0.23, 0, z * u * 0.23)); });
         const ends = [1, 2, 4, 8].filter(b => L.masks[i] & b).length === 1; const core = i === L.src ? put(spin, geo('oct', () => new T.OctahedronGeometry(0.17)), amber, 0, 0.12) : put(spin, ends ? geo('oct2', () => new T.OctahedronGeometry(0.12)) : cyl(u * 0.13, u * 0.13, 0.08, 10), brass, 0, ends ? 0.07 : 0);
         if (i === L.src) spin.remove(core); const [body] = root.ART.bake([spin], spin, { plain: true, cast: false }); if (i === L.src) spin.add(core);
         W.tiles.push({ g, spin, body, dull: body.material, angle: 0 });
       } else {
-        put(g, box(u * 0.9, 0.1, u * 0.9), mat('#3a3d42', 0.85), 0, 0.05); put(g, cyl(0.11, 0.13, 0.3, 12), bone, 0, 0.25);
+        put(g, box(u * 0.9, 0.1, u * 0.9), mat('#3a3d42', 0.85), 0, 0.05); ROOM.tile(g, u * 0.96); ROOM.taper(g); put(g, cyl(0.11, 0.13, 0.3, 12), bone, 0, 0.25);
         const f = sprite(litTex, '#fff', 1, true); f.scale.setScalar(0.9); f.position.y = 0.56; g.add(f); put(g, cyl(0.012, 0.012, 0.06), ink, 0, 0.42);
         W.tiles.push({ g, flame: f });
       }
       g.userData.pick = { type: 'tile', i };
     }
   } else if (L.type === 'ritual') {
-    put(mid, cyl(0.75, 0.9, 0.5, 8), stone, 0, 0.25); put(mid, cyl(0.42, 0.3, 0.2, 14), iron, 0, 0.6);
+    put(mid, cyl(0.75, 0.9, 0.5, 8), stone, 0, 0.25); put(mid, cyl(0.42, 0.3, 0.2, 14), iron, 0, 0.6); ROOM.brazier(mid);
     W.ember = sprite(softTex, '#6dffb4', 0.5, true); W.ember.position.y = 1; W.ember.scale.setScalar(1.6); mid.add(W.ember);
     for (let i = 0; i < L.stones; i++) {
       const a = i / L.stones * Math.PI * 2, g = new T.Group(); g.position.set(Math.cos(a) * 2.05, 0, Math.sin(a) * 2.05); g.rotation.y = Math.PI / 2 - a; mid.add(g);
-      const slab = new T.Group(); slab.position.set(0, 0.6, 0); slab.rotation.x = -0.32; g.add(slab); put(slab, box(0.86, 1.15, 0.34), stone); put(g, box(1, 0.2, 0.62), mat('#54575c', 0.95), 0, 0.1);
+      const slab = new T.Group(); slab.position.set(0, 0.6, 0); slab.rotation.x = -0.32; g.add(slab); put(slab, box(0.86, 1.15, 0.34), stone); put(g, box(1, 0.2, 0.62), mat('#54575c', 0.95), 0, 0.1); ROOM.slab(slab, g, i);
       const t = tex(128, 128, c => { c.fillStyle = '#000'; c.fillRect(0, 0, 128, 128); rune(c, L.runes[i], 64, 64, 96, '#fff', 2.6); });
       const m = new T.MeshBasicMaterial({ map: t, color: '#b98a4a', transparent: true, blending: T.AdditiveBlending, depthWrite: false });
       for (const s of [0, 1]) { const q = put(slab, plane(0.74, 0.74), m, 0, 0.08, s ? -0.18 : 0.18, 0, s * Math.PI); q.castShadow = false; }
@@ -329,7 +310,7 @@ W.build = function (L, wing) {
 
   // the candle that is the clock
   const c = W.candle = new T.Group(); const ca = r.pick([0.8, 2.36, 3.9, 5.5]); const cd = L.type === 'ritual' ? 3.05 : L.size > 5 ? 3 : 2.55; c.position.set(Math.cos(ca) * cd, 0, Math.sin(ca) * cd); room.add(c);
-  put(c, cyl(0.03, 0.045, 1.5), iron, 0, 0.8); for (let i = 0; i < 3; i++) put(c, cyl(0.025, 0.03, 0.42), iron, Math.cos(i * 2.09) * 0.15, 0.12, Math.sin(i * 2.09) * 0.15, Math.sin(i * 2.09) * 0.9, 0, -Math.cos(i * 2.09) * 0.9); put(c, cyl(0.2, 0.1, 0.07), iron, 0, 1.56);
+  put(c, cyl(0.03, 0.045, 1.5), iron, 0, 0.8); for (let i = 0; i < 3; i++) put(c, cyl(0.025, 0.03, 0.42), iron, Math.cos(i * 2.09) * 0.15, 0.12, Math.sin(i * 2.09) * 0.15, Math.sin(i * 2.09) * 0.9, 0, -Math.cos(i * 2.09) * 0.9); put(c, cyl(0.2, 0.1, 0.07), iron, 0, 1.56); ROOM.candle(c);
   c.traverse(o => { o.castShadow = false; });
   W.wax = put(c, cyl(0.09, 0.105, 1), new T.MeshStandardMaterial({ color: '#efe2c0', roughness: 0.6, emissive: '#c9782c', emissiveIntensity: 0.35 }), 0, 2.1); W.wax.castShadow = false;
   W.flame = sprite(flameTex, '#fff', 1, true); W.flame.scale.set(0.34, 0.68, 1); c.add(W.flame); W.glow = sprite(softTex, '#ff9c3a', 0.5, true); c.add(W.glow);
@@ -353,14 +334,16 @@ function join(L, place) {
   W.walls.forEach(w => B([w], w, { cast: false })); for (const f of W.furn) if (f.g.userData.pick) B([f.g], f.g); else still.push(f.g);
   W.stones.forEach(q => B([q.g], q.g)); if (W.board) B([W.board], W.board); B([W.candle], W.candle, { plain: true, cast: false });
   const tops = W.tiles.length ? W.tiles.map(t => { delete t.g.userData.pick; return t.g; }) : [], keep = W.tiles.map(t => t.spin); keep.forEach(s => s && (s.userData.pick = { type: 'none' }));
-  B([...still, ...W.mid.children.filter(m => m.isMesh), ...tops], room); W.tiles.forEach((t, i) => { t.g.userData.pick = { type: 'tile', i }; if (t.spin) delete t.spin.userData.pick; const u = L.size > 5 ? 0.56 : 0.68; const h = new T.Mesh(box(u * 0.96, W.tiles[0].flame ? 0.5 : 0.24, u * 0.96), ghost); h.position.y = W.tiles[0].flame ? 0.25 : 0.12; t.g.add(h); });
+  B([...still, ...W.mid.children.filter(m => m.isMesh || m.userData.trims), ...tops], room); W.tiles.forEach((t, i) => { t.g.userData.pick = { type: 'tile', i }; if (t.spin) delete t.spin.userData.pick; const u = L.size > 5 ? 0.56 : 0.68; const h = new T.Mesh(box(u * 0.96, W.tiles[0].flame ? 0.5 : 0.24, u * 0.96), ghost); h.position.y = W.tiles[0].flame ? 0.25 : 0.12; t.g.add(h); });
   if (root.ART.on) { root.ART.place('armchair', place.armchair, room, { color: '#c98a86' }); root.ART.place('plant', place.plant, room); root.ART.place('books', place.books, room); root.ART.place('table', place.table, room); }
 }
+// A found thing is held up to the light: its own copy of the shape, glowing a little, and out of the pointer's way.
+W.present = function (g) { delete g.userData.pick; g.children.slice().forEach(m => { if (m.material === mats.hit) { m.removeFromParent(); return; } if (!m.userData.baked) return; m.castShadow = false; m.geometry = m.geometry.clone(); m.userData.kept = false; const a = m.geometry.attributes.rme; for (let i = 0; i < a.count; i++) a.setZ(i, Math.max(a.getZ(i), 0.16)); }); };
 // Gives the finished room its weight: solid furniture, loose things, and in a search a heap that hides some of the targets.
 function weigh(L, free) {
   const P = root.PHYS, r = root.LEVELS.makeRng(L.seed ^ 0x3d7f), tune = W.tune; P.start(); P.float = false;
   for (const f of W.furn) { const shut = P.furniture(f.g, !!f.box); if (f.box) f.box.shut = shut; }
-  for (const m of W.mid.children.slice()) if (m.isMesh) { const g = new T.Group(); W.mid.add(g); g.add(m); P.furniture(g); W.mid.add(m); W.mid.remove(g); }
+  for (const m of W.mid.children.slice()) if (m.isMesh && !m.userData.trim) { const g = new T.Group(); W.mid.add(g); g.add(m); P.furniture(g); W.mid.add(m); W.mid.remove(g); }
   W.stones.forEach(q => P.furniture(q.g)); P.pillar(W.candle.position.x, W.candle.position.z, 0.16, 3);
   const top = (shape, x, y, z) => { const b = new root.CANNON.Body({ type: root.CANNON.Body.STATIC, shape }); b.position.set(x, y, z); P.world.addBody(b); };
   W.people.forEach(g => top(new root.CANNON.Cylinder(0.3, 0.33, 1.05, 10), g.position.x, 1.44, g.position.z));

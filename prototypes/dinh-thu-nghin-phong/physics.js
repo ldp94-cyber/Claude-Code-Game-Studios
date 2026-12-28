@@ -26,7 +26,7 @@ P.pillar = (x, z, r, h) => solid(new C.Cylinder(r, r, h, 10), { x, y: h / 2, z }
 P.furniture = function (group, shut) {
   group.updateMatrixWorld(true); const moving = []; const pos = new T.Vector3(), q = new T.Quaternion(), s = new T.Vector3(), c = new T.Vector3(), d = new T.Vector3();
   group.traverse(m => {
-    if (!m.isMesh || m.isSprite || /Cone|Torus|Plane|Sphere/.test(m.geometry.type)) return;
+    if (!m.isMesh || m.isSprite || m.userData.trim || /Cone|Torus|Plane|Sphere/.test(m.geometry.type)) return;
     if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); m.matrixWorld.decompose(pos, q, s); m.geometry.boundingBox.getSize(d).multiply(s); m.geometry.boundingBox.getCenter(c).multiply(s).applyQuaternion(q).add(pos);
     if (Math.max(d.x, d.y, d.z) < 0.2) return;
     const wide = /Cylinder|Lathe/.test(m.geometry.type) && d.x > 0.5, shape = wide ? new C.Cylinder(d.x / 2, d.x / 2, d.y, 16) : new C.Box(new C.Vec3(Math.max(0.05, d.x / 2), Math.max(0.045, d.y / 2), Math.max(0.05, d.z / 2)));

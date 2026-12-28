@@ -132,6 +132,7 @@
 <script src="levels.js"></script>
 <script src="story.js"></script>
 <script src="physics.js"></script>
+<script src="things.js"></script>
 <script src="world.js"></script>
 <script>
 'use strict';
@@ -367,10 +368,16 @@ function relight(first) {
   if (!first && on.every(Boolean)) solve();
 }
 function showRitual(slow) { state.show = { i: -1, wait: 0.5, slow }; drawHud(); }
+let shown = null;
 function collect(o, text) {
   PHYS.remove(o); o.taken = true; if (o.glint) o.glint.visible = false; sfx.at(o.group, () => { sfx.find(); sfx.take(o.sound || 'paper'); }); view.flare = Math.max(view.flare, 0.25);
-  const g = o.group, a = g.position.clone(), sc = g.scale.x; g.traverse(m => { m.castShadow = false; });
-  animate(0.75, k => { const q = k * k * (3 - 2 * k), c = WORLD.camera.position; g.position.set(a.x + (c.x * 0.75 - a.x) * q, a.y + (c.y * 0.72 - a.y) * q + Math.sin(k * 3.14) * 0.4, a.z + (c.z * 0.75 - a.z) * q); g.rotation.y += 0.12; g.scale.setScalar(sc * (1 + 0.5 * Math.sin(k * 3.14)) * (k > 0.8 ? (1 - k) * 5 : 1) + 0.001); }, () => { g.visible = false; });
+  // held up before the eyes for a moment, turning a little; the next find hurries the last one away
+  const g = o.group, a = g.position.clone(), from = g.quaternion.clone(), sc = g.scale.x, me = shown = {}, q0 = new THREE.Quaternion(), e = new THREE.Euler(), to = new THREE.Vector3(), secs = tune.look_time; let out = 0; WORLD.present(g);
+  animate(secs, k => {
+    const t = k * secs, q = Math.min(1, t / 0.5), s = q * q * (3 - 2 * q), c = WORLD.camera, page = document.querySelector('.pane.on'); if (me !== shown || secs - t < 0.3) out = Math.min(1, out + STEP / 0.28);
+    to.set(page && wide() ? -page.offsetWidth / innerWidth : 0, page && !wide() ? 0.45 : -0.02, 0.5).unproject(c).sub(c.position).normalize().multiplyScalar(2.3).add(c.position); g.position.lerpVectors(a, to, s); g.position.y += Math.sin(q * 3.14) * 0.3;
+    g.quaternion.slerpQuaternions(from, q0.setFromEuler(e.set(0.3, WORLD.cam.yaw + Math.sin(t * 1.7) * 0.5, 0, 'YXZ')), s); g.scale.setScalar((sc + (0.8 - sc) * s) * (1 - out) + 0.0001);
+  }, () => { g.visible = false; });
   if (text) say(text, '', 7); drawNote(); drawHud(); events.push('found');
   if (wispFor && !L.items) wispFor = 0.01;
 }
