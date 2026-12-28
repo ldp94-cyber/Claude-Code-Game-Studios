@@ -7,11 +7,15 @@ Game người lớn chơi"
 
 1–8. Các câu hỏi: "Lấy hết mặc định"
 
+After play: "Nhúng sẵn Three.js, dùng WebGL để dựng hình, JavaScript để mô phỏng,"
+
+After play: "Thêm vật lý cho đồ vật"
+
 **Pitch:** Bạn là thám tử bị nhốt trong dinh thự có 1000 căn phòng; mỗi phòng giấu một mảnh của chuỗi án mạng, và phải giải xong trước khi ngọn nến cuối cùng tắt. *(provisional)*
 
 **Genre:** Phá án + giải đố logic + thoát khỏi phòng kín
 
-**Controls:** Chuột hoặc chạm: kéo để xoay phòng, cuộn để phóng to, bấm để xem xét. Phím H gợi ý, N sổ tay, Esc tạm dừng. *(guessed)*
+**Controls:** Chuột hoặc chạm: kéo nền để xoay phòng, kéo đồ vật để cầm, dời và ném, cuộn để phóng to, bấm để xem xét. Phím H gợi ý, N sổ tay, Esc tạm dừng. *(guessed)*
 
 **Question:** Năm loại câu đố thay phiên nhau dưới áp lực ngọn nến có khiến người chơi muốn mở "thêm một phòng nữa" không? *(guessed)*
 
@@ -50,12 +54,14 @@ Màn 1–4 dạy từng loại câu đố. Từ khoảng màn 5 thời gian bắ
 - [x] Sổ tay manh mối và xác nhận theo nhóm
 - [x] Gợi ý chỉ nơi cần nhìn, không nói đáp án
 - [x] Màn hình chọn 1000 phòng, chấm sao, tự lưu tiến độ
+- [x] Vật lý cho đồ vật: có trọng lượng, rơi, va chạm, lăn; kéo dời và ném được; phòng tìm vật chứng có đống đồ phải bới; bóng người hất tung đồ đạc
 - [ ] Chương mở đầu viết tay và âm thanh căng dần
 
 ## Your systems
 - 1000 màn chơi · in the slice
 - nhiều thể loại câu đố · in the slice
 - phá án · in the slice
+- vật lý đồ vật · in the slice
 - cốt truyện · thin stand-in *(guessed)*
 
 ## Keep

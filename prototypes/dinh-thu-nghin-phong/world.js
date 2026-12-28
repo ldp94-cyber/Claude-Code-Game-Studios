@@ -185,7 +185,7 @@ function dispose(o) {
 W.build = function (L, wing) {
   if (W.room) { W.scene.remove(W.room); dispose(W.room); }
   const r = root.LEVELS.makeRng(L.seed), room = W.room = new T.Group(); W.scene.add(room);
-  Object.assign(W, { walls: [], boxes: [], items: [], tiles: [], stones: [], wheels: [], people: [], board: null, figure: null, clock: null });
+  Object.assign(W, { walls: [], boxes: [], items: [], tiles: [], stones: [], wheels: [], people: [], loose: [], furn: [], pile: 0, board: null, figure: null, clock: null });
   W.halo.visible = W.wisp.visible = false;
   W.moon.color.set(wing.moon); W.hemi.color.set(wing.moon);
   const fl = put(room, plane(R * 2, R * 2), textured(planks(wing)), 0, 0, 0, -Math.PI / 2); fl.castShadow = false;
@@ -227,6 +227,7 @@ W.build = function (L, wing) {
     const world = p => g.localToWorld(new T.Vector3(...p));
     f.slots.forEach(p => slots.push({ pos: world(p) }));
     if (f.inside) { const b = { group: g, open: f.open, k: 0, isOpen: false, i: W.boxes.length }; W.boxes.push(b); g.userData.pick = { type: 'box', i: b.i }; f.inside.forEach(p => inside.push({ pos: world(p), box: b })); }
+    W.furn.push({ g, box: f.inside ? W.boxes[W.boxes.length - 1] : null });
     if (f.clock && L.kind === 'shift') { W.clock = g; g.userData.pick = { type: 'clock' }; }
   });
   const floor = []; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + 0.2, d = 3.05 + (i % 2) * 0.55; floor.push({ pos: new T.Vector3(Math.cos(a) * d, 0.012, Math.sin(a) * d) }); }
@@ -242,7 +243,7 @@ W.build = function (L, wing) {
     g.position.copy(s.pos); g.rotation.y = r() * 6.28; if (!L.items) g.scale.setScalar(1.35);
     const h = new T.Mesh(ball(0.36, 8), mats.hit || (mats.hit = new T.MeshBasicMaterial({ visible: false }))); h.position.y = 0.22; g.add(h);
     g.userData.pick = { type: 'item', i: it.i }; room.add(g);
-    const o = { group: g, i: it.i, box: s.box, taken: false, home: s.pos.clone() };
+    const o = { group: g, id: it.id, i: it.i, box: s.box, taken: false, home: s.pos.clone() };
     if (!L.items) { o.glint = sprite(glint, '#ffe9b0', 0.9, true); o.glint.scale.setScalar(0.4); o.glint.position.copy(s.pos).y += 0.6; room.add(o.glint); }
     if (s.box) g.visible = false, o.glint && (o.glint.visible = false);
     W.items.push(o);
@@ -303,6 +304,8 @@ W.build = function (L, wing) {
   W.wax = put(c, cyl(0.09, 0.105, 1), new T.MeshStandardMaterial({ color: '#efe2c0', roughness: 0.6, emissive: '#c9782c', emissiveIntensity: 0.35 }), 0, 2.1); W.wax.castShadow = false;
   W.flame = sprite(flameTex, '#fff', 1, true); W.flame.scale.set(0.34, 0.68, 1); c.add(W.flame); W.glow = sprite(softTex, '#ff9c3a', 0.5, true); c.add(W.glow);
 
+  if (L.type !== 'none') weigh(L, open);
+
   // mist on the floor and dust in the light
   W.mist = []; for (let i = 0; i < (W.cheap ? 5 : 12); i++) { const s = sprite(softTex, wing.moon, 0.1); s.scale.set(6, 1.9, 1); s.position.set((r() - 0.5) * 9, 0.35 + r() * 0.4, (r() - 0.5) * 9); s.userData.p = r() * 6.28; room.add(s); W.mist.push(s); }
   const n = 170, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = (r() - 0.5) * 9.5; a[i * 3 + 1] = r() * 4; a[i * 3 + 2] = (r() - 0.5) * 9.5; }
@@ -312,6 +315,32 @@ W.build = function (L, wing) {
   const sc = document.createElement('canvas'); sc.width = 640; sc.height = 360; const st = new T.CanvasTexture(sc); st.colorSpace = T.SRGBColorSpace;
   W.play = new T.Mesh(plane(7.4, 4.16), new T.MeshBasicMaterial({ map: st, transparent: true, depthTest: false, fog: false, toneMapped: false })); W.play.renderOrder = 9; W.play.visible = false; room.add(W.play); W.playCanvas = sc; W.playTex = st;
   W.figure = stranger(); W.figure.visible = false; W.figure.userData.pick = { type: 'stranger' }; room.add(W.figure);
+};
+// Gives the finished room its weight: solid furniture, loose things, and in a search a heap that hides some of the targets.
+function weigh(L, free) {
+  const P = root.PHYS, r = root.LEVELS.makeRng(L.seed ^ 0x3d7f), tune = W.tune; P.start(); P.float = false;
+  for (const f of W.furn) { const shut = P.furniture(f.g, !!f.box); if (f.box) f.box.shut = shut; }
+  for (const m of W.mid.children.slice()) if (m.isMesh) { const g = new T.Group(); W.mid.add(g); g.add(m); P.furniture(g); W.mid.add(m); W.mid.remove(g); }
+  W.stones.forEach(q => P.furniture(q.g)); P.pillar(W.candle.position.x, W.candle.position.z, 0.16, 3);
+  const top = (shape, x, y, z) => { const b = new root.CANNON.Body({ type: root.CANNON.Body.STATIC, shape }); b.position.set(x, y, z); P.world.addBody(b); };
+  W.people.forEach(g => top(new root.CANNON.Cylinder(0.3, 0.33, 1.05, 10), g.position.x, 1.44, g.position.z));
+  if (W.board) top(new root.CANNON.Cylinder(1, 1, 1.1, 10), 0, 1.4, 0);
+  if (W.tiles.length) { const u = (L.size > 5 ? 0.56 : 0.68) * L.size / 2; top(new root.CANNON.Box(new root.CANNON.Vec3(u, 0.08, u)), 0, 0.94, 0); }
+  if (L.type === 'search') { // the heap falls as the door slams: targets first, so they end up underneath
+    const low = W.items.filter(o => !o.box), aim = o => L.items[o.i].target ? 0 : 1; low.sort((a, b) => aim(a) - aim(b) || a.i - b.i);
+    const n = Math.min(low.length, Math.round(W.items.length * tune.heap_share)); W.pile = n;
+    low.slice(0, n).forEach((o, k) => { const a = k * 2.4 + r(), d = 0.06 + (k % 3) * 0.1; o.group.position.set(Math.cos(a) * d, 0.12 + k * 0.42, Math.sin(a) * d); o.group.rotation.y = r() * 6.28; o.home.set(o.group.position.x, 0.2, o.group.position.z); o.heap = true; });
+  } else { // things with no secret, only weight
+    const spots = free.filter(s => s.pos.y > 0.5).slice(0, 3).concat(free.filter(s => s.pos.y < 0.5)).slice(0, tune.loose_things), kinds = r.shuffle(root.LEVELS.THINGS.map(t => t.id)), tints = Object.keys(TINT);
+    spots.forEach((s, i) => { const g = thing(kinds[i], r.pick(tints)); g.position.copy(s.pos); g.rotation.y = r() * 6.28; const h = new T.Mesh(ball(0.36, 8), mats.hit || (mats.hit = new T.MeshBasicMaterial({ visible: false }))); h.position.y = 0.22; g.add(h); g.userData.pick = { type: 'loose', i }; W.room.add(g); W.loose.push({ group: g, id: kinds[i], i, home: s.pos.clone() }); });
+  }
+  for (const o of [...W.items, ...W.loose]) { o.back = o.home; if (!o.box) P.add(o, o.id, !o.heap); }
+}
+W.held = p => (p.type === 'item' ? W.items.find(o => o.i === p.i) : p.type === 'loose' ? W.loose[p.i] : null);
+const floorAt = new T.Plane(new T.Vector3(0, 1, 0), 0);
+W.aim = function (px, py, y) { // where the pointer is, at the height a held thing is carried
+  ndc.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2); ray.setFromCamera(ndc, W.camera); floorAt.constant = -y; const at = ray.ray.intersectPlane(floorAt, new T.Vector3()); if (!at) return null;
+  at.x = Math.max(-4.7, Math.min(4.7, at.x)); at.z = Math.max(-4.7, Math.min(4.7, at.z)); at.y = y; return at;
 };
 W.wheel = function (i, text, runeId) {
   const w = W.wheels[i], g = w.c.getContext('2d'), a = g.createLinearGradient(0, 0, 0, 128);
@@ -353,7 +382,7 @@ W.frame = function (s, tune) {
     W.door.rotation.y = -1.9 * s.door; W.beyond.material.color.setRGB(0.04 + 0.3 * s.door, 0.08 + 0.95 * s.door, 0.07 + 0.6 * s.door);
     W.mist.forEach(m => { m.position.x += Math.sin(s.t * 0.13 + m.userData.p) * 0.003; m.position.z += Math.cos(s.t * 0.11 + m.userData.p) * 0.003; m.material.opacity = 0.075 + 0.05 * Math.sin(s.t * 0.3 + m.userData.p) + 0.06 * (1 - s.burn); });
     W.dust.rotation.y = s.t * 0.012; W.dust.position.y = Math.sin(s.t * 0.2) * 0.12;
-    for (const o of W.items) if (o.glint) { o.glint.visible = !o.taken && (!o.box || o.box.k > 0.6); o.glint.material.rotation = s.t * 0.8 + o.i; o.glint.material.opacity = 0.35 + 0.6 * Math.max(0, Math.sin(s.t * 2.6 + o.i * 1.7)); }
+    for (const o of W.items) if (o.glint) { o.glint.visible = !o.taken && (!o.box || o.box.k > 0.6); o.glint.position.copy(o.group.position).y += 0.6; o.glint.material.rotation = s.t * 0.8 + o.i; o.glint.material.opacity = 0.35 + 0.6 * Math.max(0, Math.sin(s.t * 2.6 + o.i * 1.7)); }
     if (W.board) W.board.rotation.y = C.yaw;
     if (W.figure.visible) W.figure.rotation.y = Math.atan2(cam.position.x - W.figure.position.x, cam.position.z - W.figure.position.z);
     if (W.play.visible) { W.play.position.set(-Math.sin(C.yaw) * 3.4, 2.7, -Math.cos(C.yaw) * 3.4); W.play.quaternion.copy(cam.quaternion); }
@@ -367,17 +396,17 @@ const ray = new T.Raycaster(), ndc = new T.Vector2();
 function seen(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
 W.pick = function (px, py) { // the nearest thing under the pointer that can be used
   ndc.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2); ray.setFromCamera(ndc, W.camera);
-  let first = null;
+  let near = null, low = Infinity, box = null, end = Infinity; const mid = new T.Vector3(); // near: only the generous ring round a small thing was touched
   for (const h of ray.intersectObjects([W.room], true)) {
+    if (h.distance > end) break;
     if (h.object.isSprite || h.object.isPoints || h.object === W.play || !seen(h.object)) continue;
     let o = h.object; while (o && !(o.userData && o.userData.pick)) o = o.parent;
-    if (o) { // a small object wins over the furniture it rests on
-      if (o.userData.pick.type !== 'box') return first && h.distance > first.d + 0.7 ? first : { ...o.userData.pick, group: o, d: h.distance };
-      if (!first) first = { ...o.userData.pick, group: o, d: h.distance };
-    } else if (!first) { first = { type: 'none', d: h.distance }; }
-    if (first && h.distance > first.d + 0.7) break;
+    const hit = o && { ...o.userData.pick, group: o, d: h.distance };
+    if (h.object.material === mats.hit) { h.object.getWorldPosition(mid); const off = ray.ray.distanceToPoint(mid); if (off < low) { low = off; near = hit; } continue; }
+    if (hit && hit.type !== 'box') return hit; // the thing itself always wins over the ring round another
+    if (end === Infinity) { box = hit; end = h.distance + 0.7; if (near) break; }
   }
-  return first && first.type !== 'none' ? first : null;
+  return near || box;
 };
 W.toScreen = function (v) { const p = v.clone().project(W.camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
 W.gallery = function () { // every figure side by side

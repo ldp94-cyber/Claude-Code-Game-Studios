@@ -50,6 +50,7 @@
   .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .cell { padding: 5px 4px; font-size: 17px; line-height: 1.15; text-align: center; min-height: 60px; } .cell .rune { width: 18px; height: 18px; } .cell .st svg { width: 14px; height: 14px; } .cell.last { border-color: var(--blood); }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .top h2 { margin: 0; color: var(--amber); }
   .tag { position: fixed; transform: translate(-50%, 0); font-size: 18px; text-shadow: 0 1px 4px #000; white-space: nowrap; }
+  @media (min-width: 861px) { body:has(#note.on) #say { left: calc((100vw - 440px) / 2); max-width: min(620px, calc(100vw - 480px)); } }
   @media (max-width: 860px) { #note { width: 100%; top: auto; height: 52vh; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); } #tools button { font-size: 14px; padding: 5px 8px; } #where { top: 62px; max-width: 92vw; } #where b { font-size: 18px; } #task { font-size: 16px; } #over.clear { padding-left: 24px; background: #04070bb0; } .cells { grid-template-columns: repeat(5, 1fr); } }
 </style>
 </head>
@@ -65,9 +66,11 @@
 </div>
 <div id="over"></div>
 <script src="vendor/three.js"></script>
+<script src="vendor/cannon.js"></script>
 <script src="config.js"></script>
 <script src="levels.js"></script>
 <script src="story.js"></script>
+<script src="physics.js"></script>
 <script src="world.js"></script>
 <script>
 'use strict';
@@ -106,16 +109,19 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => down.delete(e.code));
 addEventListener('blur', () => { down.clear(); if (scene === 'play' && state.phase === 'play' && !CHEAP) go('pause'); });
 const canvas = $('game'), touches = new Map();
-let drag = 0, pinch = 0, mouse = null;
-canvas.addEventListener('pointerdown', e => { startAudio(); touches.set(e.pointerId, [e.clientX, e.clientY]); drag = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* a pointer already gone */ } });
+let drag = 0, pinch = 0, mouse = null, lift = 1;
+canvas.addEventListener('pointerdown', e => { startAudio(); touches.set(e.pointerId, [e.clientX, e.clientY]); drag = 0;
+  if (scene === 'play' && state.phase === 'play' && touches.size === 1 && e.button === 0) { const p = WORLD.pick(e.clientX, e.clientY), o = p && WORLD.held(p); if (o && o.body) { PHYS.grab(o); lift = Math.max(0.95, o.body.position.y + 0.3); } } else PHYS.drop(0);
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* a pointer already gone */ } });
 canvas.addEventListener('pointermove', e => {
   mouse = [e.clientX, e.clientY]; const p = touches.get(e.pointerId); if (!p) return;
   const dx = e.clientX - p[0], dy = e.clientY - p[1]; touches.set(e.pointerId, [e.clientX, e.clientY]);
   if (touches.size > 1) { const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; drag = 99; return; }
   drag += Math.abs(dx) + Math.abs(dy);
+  if (drag > 6 && PHYS.held) { PHYS.held.to = WORLD.aim(e.clientX, e.clientY, lift); state.moved = PHYS.held.o.id; canvas.style.cursor = 'grabbing'; return; }
   if (drag > 6 && scene === 'play') { WORLD.cam.yaw -= dx * tune.turn_speed; WORLD.cam.pitch = Math.max(0.22, Math.min(1.35, WORLD.cam.pitch + dy * tune.turn_speed)); }
 });
-const release = (e, click) => { if (touches.delete(e.pointerId) && click && drag <= 6 && scene === 'play') clickWorld(e.clientX, e.clientY, e.button === 2 ? -1 : 1); pinch = 0; };
+const release = (e, click) => { PHYS.drop(drag > 6 ? tune.throw_speed : 0.5); if (touches.delete(e.pointerId) && click && drag <= 6 && scene === 'play') clickWorld(e.clientX, e.clientY, e.button === 2 ? -1 : 1); pinch = 0; };
 canvas.addEventListener('pointerup', e => release(e, true)); canvas.addEventListener('pointercancel', e => release(e, false));
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 const zoom = k => { WORLD.cam.dist = Math.max(4.5, Math.min(17, WORLD.cam.dist * k)); };
@@ -155,6 +161,7 @@ const sfx = {
   open() { hiss(0.7, 320, 0.3, 0, 5, 620); }, hint() { tone(1175, 1.2, 'sine', 0.08, 0, 880); tone(1480, 1.4, 'sine', 0.06, 0.15, 1100); },
   sting() { for (const f of [932, 988, 1047, 1109]) tone(f, 1.5, 'sawtooth', 0.045, 0, f * 0.94); tone(46, 1.4, 'sine', 0.6, 0, 34); }, face() { tone(620, 0.9, 'sine', 0.16, 0, 150); hiss(0.8, 1500, 0.2, 0, 1, 250); },
   win() { [220, 277, 330, 440, 554].forEach((f, i) => tone(f, 1.9, 'triangle', 0.15, i * 0.1)); hiss(1.2, 700, 0.15, 0, 0.7, 2800); }, stab() { hiss(0.25, 420, 0.8); tone(60, 0.9, 'sine', 0.7, 0, 32); },
+  knock(kind, v) { const k = Math.min(1, v / 5) ** 1.4 + 0.001; if (kind === 'glass') { tone(1900, 0.22, 'sine', 0.13 * k); tone(2870, 0.14, 'sine', 0.07 * k); } else if (kind === 'metal') { tone(720, 0.28, 'triangle', 0.14 * k); tone(1130, 0.2, 'sine', 0.09 * k); hiss(0.04, 3000, 0.2 * k); } else if (kind === 'wood') { tone(240, 0.09, 'triangle', 0.3 * k); hiss(0.05, 700, 0.4 * k); } else hiss(0.09, 260, 0.6 * k); },
   heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); }, creak() { hiss(0.9, 260, 0.1, 0, 14, 420); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
 };
 
@@ -174,6 +181,7 @@ function reset(n) {
 }
 const fly = []; // small animations, all on the step: {t, dur, run(k), done}
 const animate = (dur, run, done) => fly.push({ t: 0, dur, run, done });
+let knocks = 0, twitch = 2; PHYS.onHit = (o, v) => { if (knocks++ < 2) sfx.knock(o.sound, v); };
 let sayFor = 0, wispFor = 0, beat = 0, creakIn = 9;
 function say(html, kind = '', secs = 6) { const s = $('say'); if (html) { s.innerHTML = html; s.className = 'on ' + kind; sayFor = secs; } else { s.className = ''; sayFor = 0; } }
 const drawWheel = i => WORLD.wheel(i, L.wheels[i][state.wheels[i]], L.runes ? L.runes[i] : null);
@@ -183,7 +191,7 @@ const wide = () => innerWidth > 860;
 function task() {
   const all = total(), got = state.found.length;
   if (L.type === 'deduce') return got < all ? `Kéo để xoay phòng, bấm vào vật lấp lánh để thu manh mối (${got}/${all})` : 'Đủ manh mối. Mở sổ tay: ai, ở đâu, bằng gì?';
-  if (L.type === 'search') return `Tìm đúng những vật trong sổ tay (${got}/${all}). Rương và tủ mở được.`;
+  if (L.type === 'search') return `Tìm đúng những vật trong sổ tay (${got}/${all}). Rương và tủ mở được, đồ vật kéo dời được.`;
   if (L.type === 'cipher') return got < all ? `Thu manh mối trong phòng (${got}/${all}), rồi xoay các bánh số trên ổ khóa` : 'Xoay các bánh trên ổ khóa cho đúng, rồi kéo chốt';
   if (L.type === 'gears') return L.kind === 'net' ? 'Bấm để xoay từng phiến. Nối dòng sáng từ viên đá hổ phách tới mọi phiến' : 'Bấm một ngọn nến: nó và các ngọn kề bên đổi trạng thái. Thắp sáng tất cả';
   if (state.show) return 'Hãy nhìn. Đừng chạm.';
@@ -214,7 +222,7 @@ function drawNote() {
     const opt = (k, list) => `<div class="pick">${list.map((x, i) => `<button data-guess="${k}${i}" class="${state.guess[k] === i ? 'sel' : ''}">${x}</button>`).join('')}</div>`;
     h += `<h3>Ai đã giết ${tale.victim}?</h3>${opt('who', L.people.map(p => p.name))}<h3>Ở đâu?</h3>${opt('place', L.places)}<h3>Bằng gì?</h3>${opt('weapon', L.weapons.map(w => w.name[0].toUpperCase() + w.name.slice(1)))}<div class="row"><button class="main" id="accuse" ${Object.values(state.guess).includes(-1) ? 'disabled' : ''}>Buộc tội</button></div>`;
   } else if (L.type === 'search') {
-    h = `<h2>Cần tìm</h2><ol>${L.items.map((it, i) => it.target ? `<li class="${state.found.includes(i) ? 'got' : ''}">${esc(it.text)}</li>` : '').join('')}</ol><p>Nhặt nhầm sẽ làm nến cháy ngắn đi. Bấm vào đồ đạc thì không sao.</p>`;
+    h = `<h2>Cần tìm</h2><ol>${L.items.map((it, i) => it.target ? `<li class="${state.found.includes(i) ? 'got' : ''}">${esc(it.text)}</li>` : '').join('')}</ol><p>Bấm để nhặt, kéo để dời. Có thứ nằm dưới đống đồ. Nhặt nhầm sẽ làm nến cháy ngắn đi, còn kéo thì không sao.</p>`;
   } else if (L.type === 'cipher') {
     const list = [...L.clues, ...(L.kind === 'shift' ? [{ text: L.clockClue }] : [])];
     h = `<h2>Sổ tay</h2><ol>${list.map(line).join('')}</ol>${L.rule ? `<p>${L.rule}</p>` : ''}`;
@@ -234,7 +242,7 @@ const toggleNote = on => { const n = $('note'); if ($('bNote').hidden) return; n
 
 function burn(share, why) { state.left = Math.max(0.01, state.left - state.total * share); if (why) { $('why').textContent = why; whyFor = 2.5; } }
 let whyFor = 0;
-function mistake(msg) { state.wrong++; burn(tune.wrong_cost, 'Nến cháy sụt xuống'); sfx.wrong(); view.flare = -0.5; say(msg, 'bad', 5); events.push('wrong'); }
+function mistake(msg) { state.wrong++; burn(tune.wrong_cost, 'Nến cháy sụt xuống'); sfx.wrong(); PHYS.jolt(tune.jolt); view.flare = -0.5; say(msg, 'bad', 5); events.push('wrong'); }
 function accuse() {
   const g = state.guess, a = L.answer; if (Object.values(g).includes(-1)) return;
   if (g.who === a.who && g.place === a.place && g.weapon === a.weapon) solve();
@@ -249,7 +257,7 @@ function relight(first) {
 }
 function showRitual(slow) { state.show = { i: -1, wait: 0.5, slow }; drawHud(); }
 function collect(o, text) {
-  o.taken = true; if (o.glint) o.glint.visible = false; sfx.find(); view.flare = Math.max(view.flare, 0.25);
+  PHYS.remove(o); o.taken = true; if (o.glint) o.glint.visible = false; sfx.find(); view.flare = Math.max(view.flare, 0.25);
   const g = o.group, a = g.position.clone(), sc = g.scale.x; g.traverse(m => { m.castShadow = false; });
   animate(0.75, k => { const q = k * k * (3 - 2 * k), c = WORLD.camera.position; g.position.set(a.x + (c.x * 0.75 - a.x) * q, a.y + (c.y * 0.72 - a.y) * q + Math.sin(k * 3.14) * 0.4, a.z + (c.z * 0.75 - a.z) * q); g.rotation.y += 0.12; g.scale.setScalar(sc * (1 + 0.5 * Math.sin(k * 3.14)) * (k > 0.8 ? (1 - k) * 5 : 1) + 0.001); }, () => { g.visible = false; });
   if (text) say(text, '', 7); drawNote(); drawHud(); events.push('found');
@@ -259,7 +267,8 @@ function clickWorld(x, y, by) {
   if (state.phase === 'intro') { introCard(false); return; } if (state.phase !== 'play') return;
   const p = WORLD.pick(x, y); if (!p) return;
   if (p.type === 'stranger') { leave(true); return; }
-  if (p.type === 'box') { const b = WORLD.boxes[p.i]; if (!b.isOpen) { b.isOpen = true; sfx.open(); WORLD.items.forEach(o => { if (o.box === b) o.group.visible = !o.taken; }); animate(0.55, k => { b.k = 1 - (1 - k) * (1 - k); b.open(b.k); }); } return; }
+  if (p.type === 'box') { const b = WORLD.boxes[p.i]; if (!b.isOpen) { b.isOpen = true; sfx.open(); PHYS.open(b.shut); WORLD.items.forEach(o => { if (o.box === b) { o.group.visible = true; PHYS.add(o, o.id); } }); animate(0.55, k => { b.k = 1 - (1 - k) * (1 - k); b.open(b.k); }); } return; }
+  if (p.type === 'loose') { PHYS.push(WORLD.loose[p.i], Math.sin(view.t * 9) * 0.5, 1.8, Math.cos(view.t * 9) * 0.5, 4); sfx.tick(); return; }
   if (p.type === 'item') {
     const o = WORLD.items.find(q => q.i === p.i); if (o.taken) return;
     if (L.items) { const it = L.items[p.i]; if (it.target) { state.found.push(p.i); collect(o, `Đúng rồi: ${LEVELS.THINGS[it.kind].name.toLowerCase()} ${LEVELS.TINTS[it.tint].name}.`); if (state.found.length === total()) solve(); } else mistake(`Không phải ${LEVELS.THINGS[it.kind].name.toLowerCase()} này.`); return; }
@@ -284,7 +293,7 @@ function hint() {
   state.hints++; burn(tune.hint_cost, 'Gợi ý đổi bằng sáp nến'); sfx.hint(); events.push('hint');
   const lost = WORLD.items.find(o => !o.taken && (!L.items || L.items[o.i].target));
   const go = v => { WORLD.wisp.position.copy(v); WORLD.wisp.visible = true; wispFor = 7; };
-  if (lost) { go(lost.home.clone().add(new THREE.Vector3(Math.sin(lost.i * 2.3) * 0.45, 0.75, Math.cos(lost.i * 2.3) * 0.45))); if (lost.box && !lost.box.isOpen) WORLD.wisp.position.copy(lost.home).y = 2.9; say(lost.box && !lost.box.isOpen ? 'Đốm lửa ma lơ lửng trên một thứ đang đóng kín.' : 'Đốm lửa ma dừng lại gần thứ bạn cần.', 'ghost'); return; }
+  if (lost) { go(lost.group.position.clone().add(new THREE.Vector3(Math.sin(lost.i * 2.3) * 0.45, 0.75, Math.cos(lost.i * 2.3) * 0.45))); if (lost.box && !lost.box.isOpen) WORLD.wisp.position.copy(lost.home).y = 2.9; say(lost.box && !lost.box.isOpen ? 'Đốm lửa ma lơ lửng trên một thứ đang đóng kín.' : lost.heap ? 'Đốm lửa ma lượn trên đống đồ. Kéo những thứ nằm trên ra.' : 'Đốm lửa ma dừng lại gần thứ bạn cần.', 'ghost'); return; }
   if (L.kind === 'shift' && !state.found.includes(L.clues.length)) { const p = new THREE.Vector3(); WORLD.clock.getWorldPosition(p); p.y = 3.6; go(p); say('Có thứ trong phòng này đã ngừng đếm giờ.', 'ghost'); return; }
   if (L.type === 'deduce') { // the clue that narrows it most, given those already pointed at
     let left = LEVELS.worlds(L.N).filter(w => state.hinted.every(i => LEVELS.TEST[L.clues[i].k](L.clues[i], w))), best = -1, low = Infinity;
@@ -298,7 +307,7 @@ function hint() {
 }
 function appear() {
   const s = state.stage++, r = LEVELS.makeRng(L.seed + s * 31), a = Math.PI / 4 + r.int(4) * Math.PI / 2, d = [4.5, 3.9, 3.2][s];
-  WORLD.figure.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); WORLD.figure.scale.setScalar(1.1); WORLD.figure.visible = true; state.stranger = true; sfx.sting(); events.push('stranger');
+  WORLD.figure.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); WORLD.figure.scale.setScalar(1.1); WORLD.figure.visible = true; state.stranger = true; twitch = 2.2; PHYS.blast(WORLD.figure.position, 5.5, tune.ghost_push); sfx.sting(); events.push('stranger');
   say(L.n === 3 || (s === 0 && L.n < 8) ? 'Kẻ Không Bóng đã vào phòng. Khi hắn đứng đó, nến cháy nhanh hơn. Tìm và bấm vào hắn để xua đi.' : ['Có ai đó vừa đứng vào phòng.', 'Hắn lại gần thêm.', 'Hắn đứng ngay sau ánh nến.'][s], 'ghost', 6);
 }
 function leave(faced) {
@@ -320,7 +329,7 @@ function solve() {
   }, () => go('results'));
 }
 function loseRoom() {
-  state.phase = 'lost'; save.lost[L.n] = (save.lost[L.n] || 0) + 1; keep(); toggleNote(false); act(); say(''); sfx.out(); events.push('lost');
+  state.phase = 'lost'; save.lost[L.n] = (save.lost[L.n] || 0) + 1; keep(); toggleNote(false); act(); say(''); sfx.out(); events.push('lost'); PHYS.drop(0); PHYS.float = true; PHYS.jolt(0.5);
   const f = WORLD.figure, a = WORLD.cam.yaw; f.visible = true; f.scale.setScalar(1.1); f.position.set(Math.sin(a) * 4.2, 0, Math.cos(a) * 4.2);
   animate(2.4, k => { view.lightOn = Math.max(0, 1 - k * 5); const d = 4.2 + k * 1.6; f.position.set(Math.sin(a) * d, k * 1.5, Math.cos(a) * d); }, () => go('over'));
 }
@@ -332,7 +341,7 @@ const screens = {
     const has = save.next > 1, done = Object.keys(save.stars).length;
     return ['clear', `<div class="card"><h1>Dinh Thự Nghìn Phòng</h1><p>Bạn là thám tử được mời tới một căn nhà không có lối ra. Mỗi phòng là một câu đố. Mỗi ngọn nến là quãng đời còn lại của bạn.</p>
     <div class="row"><button class="main" data-go="next">${has ? `Vào phòng ${save.next}` : 'Bước vào'} (Enter)</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button></div>
-    <p class="small">Kéo chuột hoặc phím mũi tên: xoay phòng. Cuộn: phóng to. Bấm: xem xét.<br>H: gợi ý. N: sổ tay. Esc: tạm dừng.</p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
+    <p class="small">Kéo nền hoặc phím mũi tên: xoay phòng. Cuộn: phóng to. Bấm: xem xét.<br>Kéo một đồ vật: cầm lên, dời đi, ném. H: gợi ý. N: sổ tay. Esc: tạm dừng.</p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
   },
   pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục (Esc)</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button><button data-go="title">Về cửa chính</button></div></div>`]; },
   over() { const skip = save.lost[L.n] >= tune.skip_after && L.n < LEVELS.TOTAL; return ['', `<div class="card"><h2>Nến đã tắt</h2><p>Trong bóng tối, có ai đó gọi đúng tên bạn.</p><p class="small">Câu đố của phòng ${L.n} vẫn như cũ. Những gì bạn đã suy luận ra vẫn còn đúng.</p><div class="row"><button class="main" data-go="retry">Thắp lại nến (Enter)</button>${skip ? '<button data-go="skip">Bỏ qua phòng này</button>' : ''}<button data-go="rooms">Chọn phòng</button></div></div>`]; },
@@ -387,8 +396,10 @@ function play(dt) {
   if (wispFor > 0) { wispFor -= dt; WORLD.wisp.position.y += Math.sin(view.t * 3) * 0.002; if (wispFor <= 0) WORLD.wisp.visible = false; }
   WORLD.stones.forEach(q => { q.on = Math.max(0, q.on - dt * 2.2); });
   const want = $('note').classList.contains('on') && wide() ? 205 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
+  knocks = 0; PHYS.step(dt, tune);
+  if (s.stranger && s.phase === 'play' && (twitch -= dt) <= 0 && PHYS.bodies.length) { twitch = 1.6 + Math.abs(Math.sin(s.t * 3)) * 2; PHYS.push(PHYS.bodies[Math.floor(Math.abs(Math.sin(s.t * 7.7)) * 0.999 * PHYS.bodies.length)], Math.sin(s.t * 5), 1.3, Math.cos(s.t * 5), 3); }
   if (s.phase === 'intro') { // the door slams, then one flame
-    const p = s.t - dt; if (p < 0.45 && s.t >= 0.45) sfx.slam(); if (p < 1.1 && s.t >= 1.1) sfx.light();
+    const p = s.t - dt; if (p < 0.45 && s.t >= 0.45) { sfx.slam(); if (L.type === 'search') PHYS.jolt(0.8); } if (p < 1.1 && s.t >= 1.1) sfx.light();
     view.door = Math.max(0, 0.55 - Math.pow(Math.max(0, s.t - 0.2) / 0.27, 2) * 0.55); view.lightOn = Math.max(0, Math.min(1, (s.t - 1.1) / 0.7)); view.flare = Math.max(0, 0.7 - Math.abs(s.t - 1.7));
     if (s.t >= 4.2 || pressed('Enter') || pressed('Space')) { s.phase = 'play'; view.door = 0; view.lightOn = 1; view.flare = 0; introCard(false); act(); drawNote(); if (L.type === 'search' && wide()) toggleNote(true); if (L.type === 'ritual') showRitual(1); events.push('start'); }
     return;
@@ -432,7 +443,7 @@ window.game = {
   step(n = 1, draw = true) { for (let i = 0; i < n; i++) step(); if (draw) drawFrame(); },
 };
 
-WORLD.init(canvas, CHEAP);
+WORLD.tune = tune; WORLD.init(canvas, CHEAP);
 if (params.get('scene') === 'figures') {
   scene = 'figures'; state = {}; tags = WORLD.gallery().map(f => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = f.name; document.body.append(e); return { e, at: f.at }; });
 } else if (params.get('scene') === 'play') enter(Math.max(1, Math.min(LEVELS.TOTAL, Number(params.get('room')) || 1)));

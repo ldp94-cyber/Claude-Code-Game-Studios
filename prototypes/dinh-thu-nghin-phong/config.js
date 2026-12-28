@@ -22,5 +22,12 @@ window.CONFIG = {
   fog: { value: 0.028, min: 0, max: 0.12, step: 0.002 },          // density per metre
   turn_speed: { value: 0.0065, min: 0.001, max: 0.02, step: 0.0005 }, // radians a pixel dragged
   key_turn: { value: 1.7, min: 0.3, max: 5, step: 0.1 },          // radians a second on the arrow keys
+  gravity: { value: 9.8, min: 1, max: 25, step: 0.2 },            // metres a second, each second
+  grab_pull: { value: 11, min: 3, max: 25, step: 0.5 },           // how tightly a dragged thing follows the hand
+  throw_speed: { value: 6.5, min: 1, max: 9, step: 0.5 },         // fastest a thing leaves the hand, metres a second
+  loose_things: { value: 5, min: 0, max: 10, step: 1 },           // things without a secret in rooms that are not a search
+  heap_share: { value: 0.4, min: 0, max: 0.7, step: 0.05 },       // share of a search room's objects that fall in a heap
+  ghost_push: { value: 4.2, min: 0, max: 9, step: 0.2 },          // how hard he throws things about when he appears
+  jolt: { value: 1.5, min: 0, max: 5, step: 0.1 },                // how high things jump at a wrong answer
   volume: { value: 0.5, min: 0, max: 1, step: 0.05 },
 };
