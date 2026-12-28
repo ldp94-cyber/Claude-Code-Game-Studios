@@ -39,6 +39,9 @@ window.CONFIG = {
   tolerance: { value: 1, min: 0.4, max: 2.5, step: 0.05 },           // độ rộng lượng của mọi vùng xanh
   // Hình ảnh
   fxLevel: { value: 1, min: 0, max: 1, step: 0.05 },                 // độ dày hiệu ứng; máy chậm tự giảm thêm
+  detail3d: { value: 1.5, min: 0.5, max: 2, step: 0.25 },            // độ nét hình 3D, nhân với cỡ màn hình
+  light3d: { value: 1.02, min: 0.6, max: 1.6, step: 0.02 },          // độ sáng căn bếp 3D
+  shadow3d: { value: 0.62, min: 0, max: 1, step: 0.02 },             // độ đậm bóng đổ; 0 là tắt bóng
   fxParticles: { value: 260, min: 40, max: 600, step: 10 },          // số hạt nhiều nhất cùng lúc
   shakeAmount: { value: 1, min: 0, max: 2, step: 0.1 },              // rung và phóng nhẹ màn hình
   wipeTime: { value: 0.55, min: 0, max: 1.5, step: 0.05 },           // giây chuyển cảnh

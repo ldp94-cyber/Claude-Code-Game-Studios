@@ -12,6 +12,7 @@
   html, body { margin: 0; height: 100%; background: #e0a55c; overflow: hidden; overscroll-behavior: none; }
   body { font-family: 'Baloo 2', Nunito, Quicksand, 'Arial Rounded MT Bold', 'Segoe UI', sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   canvas { display: block; margin: 0 auto; touch-action: none; }
+  #game { position: relative; z-index: 2; } #nen2d, #bep3d { position: fixed; pointer-events: none; }
   #xoay { display: none; position: fixed; left: 16px; right: 16px; bottom: 24px; text-align: center; color: #4a2615; font-size: 20px; font-weight: 700; }
   @media (orientation: portrait) and (max-width: 800px) { #xoay { display: block; } }
 </style>
@@ -19,6 +20,7 @@
 <body>
 <canvas id="game"></canvas>
 <div id="xoay">Xoay ngang máy để bếp rộng hơn nhé!</div>
+<script src="vendor/three.min.js"></script>
 <script src="config.js"></script>
 <script src="data-food.js"></script>
 <script src="data-drink.js"></script>
@@ -29,6 +31,9 @@
 <script src="canh.js"></script>
 <script src="recipes.js"></script>
 <script src="actions.js"></script>
+<script src="ba-chieu.js"></script>
+<script src="mo-hinh.js"></script>
+<script src="bep-3d.js"></script>
 <script src="am-thanh.js"></script>
 <script>
 'use strict';
@@ -56,7 +61,7 @@ function fit() {
   canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
   canvas.style.width = Math.round(W * scale) + 'px'; canvas.style.height = Math.round(H * scale) + 'px';
   canvas.style.marginTop = Math.max(0, Math.floor((innerHeight - H * scale) / 2)) + 'px';
-  ctx.setTransform(r, 0, 0, r, 0, 0);
+  ctx.setTransform(r, 0, 0, r, 0, 0); fit3();
 }
 addEventListener('resize', fit); fit();
 function text(s, x, y, size, c = '#4a2615', align = 'center', max = 0) {
@@ -92,16 +97,16 @@ function readInput() {
 
 // ---- Lưu tiến trình, chỉ nằm trong máy này ------------------------------------------------------
 const KEY = 'bep-nhi-v1';
-const blank = () => ({ stars: {}, at: 0, seen: {}, guests: 0, all: false, voice: true, mute: false, done: false });
+const blank = () => ({ stars: {}, at: 0, seen: {}, guests: 0, all: false, voice: true, mute: false, done: false, ba: true });
 let save = blank(), total = 0;
 try { // bản lưu hỏng từng phần: giữ phần đọc được, phần còn lại về mặc định
   const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, n = (v, hi) => Number.isInteger(v) && v >= 0 && v <= hi ? v : 0, b = blank();
-  for (const k of ['all', 'voice', 'mute', 'done']) if (typeof o[k] === 'boolean') b[k] = o[k];
+  for (const k of ['all', 'voice', 'mute', 'done', 'ba']) if (typeof o[k] === 'boolean') b[k] = o[k];
   for (const k in o.stars || {}) if (n(o.stars[k], 3)) b.stars[k] = o.stars[k];
   for (const k in o.seen || {}) if (A[k]) b.seen[k] = 1;
   b.guests = n(o.guests, 1e9); b.at = n(o.at, COUNTRIES.length - 1); save = b;
 } catch (_) { save = blank(); }
-muted = save.mute;
+muted = save.mute; init3(); fit3();
 function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (_) { /* trình duyệt chặn lưu: vẫn chơi được */ } }
 const recount = () => { total = Object.values(save.stars).reduce((a, b) => a + b, 0); };
 const unlocked = () => save.all ? COUNTRIES.length : Math.min(COUNTRIES.length, 1 + Math.floor(total / tune.starsPerCountry));
@@ -150,7 +155,7 @@ function pick(kind) { // khách gọi món: ưu tiên món chưa nấu; mấy kh
 }
 function newOrder(r, kind) { const same = order && (r || kind); order = { r: r || pick(kind), who: same ? order.who : save.guests % ANIMALS.length }; state.mode = 'goi'; state.t = same ? 1.2 : 0; state.dish = order.r.ten; cur = null; P.block = true; say(`${ANIMALS[order.who][1]} muốn ${order.r.kind === 'an' ? 'ăn' : 'uống'} ${order.r.ten}`); }
 function play(r) { go('play'); newOrder(r); }
-function startStep(i) { const d = order.r.steps[i]; cur = { i, a: A[d.a], s: { ...d, done: false, q: 0 }, idle: save.seen[d.a] ? 0 : 99, end: 0, inn: 0, lock: 0.25, tt: 0 }; cur.a.init(cur.s, order.r); state.step = i + 1; state.prog = 0; P.block = true; say(d.t); }
+function startStep(i) { const d = order.r.steps[i]; cur = { i, id: d.a, a: A[d.a], s: { ...d, done: false, q: 0 }, idle: save.seen[d.a] ? 0 : 99, end: 0, inn: 0, lock: 0.25, tt: 0 }; cur.a.init(cur.s, order.r); state.step = i + 1; state.prog = 0; P.block = true; say(d.t); }
 function cookNow() { state.mode = 'nau'; order.q = []; startStep(0); events.push('cook'); }
 function endCook() {
   const m = order.q.reduce((a, b) => a + b, 0) / order.q.length, st = m >= tune.threeStarAt ? 3 : m >= tune.twoStarAt ? 2 : 1, was = unlocked(); order.stars = st; order.first = !save.stars[order.r.id];
@@ -191,7 +196,7 @@ const scenes = {
   figures: { ui: () => [], update() { state.t += STEP; }, draw() { drawKitchen(); ANIMALS.forEach(([k, n], i) => { const x = 140 + (i % 5) * 250, y = i < 5 ? 325 : 655; drawAnimal(k, x, y, 0.72, ['cho', 'vui', 'wow'][i % 3], T() + i); label(n, x, y + 28, 24); }); } },
   // Hai trang trưng bày để soi hình: ?scene=thaotac&trang=0..4 và ?scene=mon&trang=0..1
   thaotac: { ui: () => [], update() { state.t += STEP; }, draw() {
-    drawKitchen(); const pg = Number(params.get('trang')) || 0, names = Object.keys(A).slice(pg * 6, pg * 6 + 6);
+    if (X3.on) set3(false); drawKitchen(); const pg = Number(params.get('trang')) || 0, names = Object.keys(A).slice(pg * 6, pg * 6 + 6);
     names.forEach((a, i) => { const r = RECIPES.find(r => r.steps.some(s => s.a === a)), d = r.steps.find(s => s.a === a), s = { ...d }; order = { r }; A[a].init(s, r); ({ thai: () => { s.cut[1].on = true; }, got: () => { s.b[0] = 1; s.b[1] = 0.5; }, gia: () => { s.n = 4; }, trung: () => { s.egg = 1; s.n = 2; }, danh: () => { s.d = 1500; s.a = 3; }, nhao: () => { s.n = 3; }, can: () => { s.g = 0.6; }, nan: () => { s.b = [1]; s.v = 0.8; }, cuon: () => { s.p = 0.6; }, xep: () => { s.off = [0, 12]; s.i = 2; s.x = 60; }, tha: () => { s.it[0].in = 1; s.it[0].sx = s.it[0].sy = 0; }, khuay: () => { s.t0 = 18; s.w = 3; }, xao: () => { s.air = 0.5; s.n = 2; }, chien: () => { s.b[0].c = 1; }, hap: () => { s.v = 0.7; }, nuong: () => { s.h = 0.5; s.c = 0.5; }, lo: () => { s.ph = 1; s.a = s.aim; s.v = 0.7; }, rac: () => { s.v = 1; }, rot: () => { s.v = 0.6; s.pour = 1; }, lac: () => { s.n = 5; }, ep: () => { s.n = 2; s.y = 0.5; }, xay: () => { s.v = 0.5; s.on = 1; }, pha: () => { s.n = 3; s.y = CY; }, phin: () => { s.t0 = 12; } })[a]?.(); g.save(); g.beginPath(); g.rect((i % 3) * 427, (i / 3 | 0) * 360, 425, 358); g.clip(); g.translate((i % 3) * 427, (i / 3 | 0) * 360 - 20); g.scale(0.333, 0.5); g.scale(1.5, 1); g.translate(-213, 0); A[a].draw(s, r, 1); g.restore(); label(a + ': ' + r.ten, (i % 3) * 427 + 213, (i / 3 | 0) * 360 + 20, 20); });
   } },
   mon: { ui: () => [], update() { state.t += STEP; }, draw() { drawKitchen(); const k = params.get('trang') === '1' ? 'uong' : 'an', by = {}; RECIPES.filter(r => r.kind === k).forEach(r => { const l = by[r.arch] = by[r.arch] || []; if (l.length < (k === 'an' ? 1 : 3) && r.c + r.seed % 5 > 2) l.push(r); }); Object.values(by).flat().slice(0, 40).forEach((r, i) => { icon(r, 80 + (i % 8) * 160, 66 + (i / 8 | 0) * 144, 132); label(r.ten, 80 + (i % 8) * 160, 134 + (i / 8 | 0) * 144, 18, '#4a2615', 155); }); } },
@@ -201,7 +206,7 @@ const scenes = {
     update() { state.t += STEP; if (steps % 13 === 0) twinkle(V(330, 950), V(60, 210), V(8, 20)); if (steps % 24 === 0) hat({ x: 640 + V(-80, 80), y: 372, vx: V(-20, 20), vy: V(-110, -60), k: 'bong', s: V(8, 18), l: 1.5, f: 1, w: 3 }); if (steps % 50 === 0) { const r = RECIPES[Math.floor(rng() * RECIPES.length)]; parts.push({ x: 520 + rng() * 240, y: 400, vx: (rng() - 0.5) * 260, vy: -420, k: r.ing[0], l: 1.4, r: 0 }); } },
     draw() {
       const t = T(); drawOutdoor(t); drawAnimal('cao', 1130, 600, 0.95, 'vui', t + 1); drawAnimal('tho', 150, 600, 0.95, 'vui', t + 2, { wave: 1 }); drawAnimal('gautruc', 330, 640, 1.02, 'wow', t); drawAnimal('voi', 950, 640, 1.02, 'vui', t + 3, { wave: 1 });
-      at(640, 372, 0.62, 0, () => { potBack(0, 0); E(0, 14, 178, 50, '#ffc56a', 4); ['cachua', 'nam', 'tom', 'carot', 'trung', 'hanhla', 'bongcai'].forEach((k, i) => piece(k, -130 + i * 43, 6 + (i % 2) * 22 + Math.sin(t * 3 + i) * 4, 1.9, i)); potFront(0, 0, 'vui', t); steam(0, -30, 220, t, 0.6); });
+      if (X3.on) title3(t); else at(640, 372, 0.62, 0, () => { potBack(0, 0); E(0, 14, 178, 50, '#ffc56a', 4); ['cachua', 'nam', 'tom', 'carot', 'trung', 'hanhla', 'bongcai'].forEach((k, i) => piece(k, -130 + i * 43, 6 + (i % 2) * 22 + Math.sin(t * 3 + i) * 4, 1.9, i)); potFront(0, 0, 'vui', t); steam(0, -30, 220, t, 0.6); });
       const big = () => { g.font = `900 124px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; }; big(); const chs = 'BẾP NHÍ'.split(''), wid = chs.map(c => g.measureText(c).width + 9), left = 640 - wid.reduce((a, b) => a + b, 0) / 2;
       for (const pass of [0, 1, 2]) chs.reduce((x, ch, i) => { at(x + wid[i] / 2, 138 + Math.sin(t * 2.4 + i * 0.7) * 5, 1, Math.sin(i * 1.7) * 0.04, () => { big(); const co = ['#f2553f', '#ff8f1f', '#f2b01a', '#4fb040', '#2f95d0', '#8a62d8', '#ef4a88'][i]; if (pass < 2) { g.lineWidth = pass ? 20 : 38; g.strokeStyle = pass ? '#fffdf4' : LINE; g.strokeText(ch, 0, pass ? 0 : 7); } else { const z = g.createLinearGradient(0, -56, 0, 56); z.addColorStop(0, light(co, 0.5)); z.addColorStop(0.45, co); z.addColorStop(1, shadeOf(co)); g.fillStyle = shadeOf(shadeOf(co)); g.fillText(ch, 0, 5); g.fillStyle = z; g.fillText(ch, 0, 0); } }); return x + wid[i]; }, left);
       label('Vòng quanh thế giới', 640, 232, 44, '#c24a2a'); R(320, 628, 640, 78, 24, '#fffaf0', 4); text('Chạm, kéo, vuốt bằng ngón tay hoặc chuột', 640, 652, 26, '#4a2615', 'center', 600); text('Bàn phím: phím mũi tên và phím cách. M: tắt tiếng. P: tạm dừng', 640, 684, 20, '#7a4a2a', 'center', 600);
@@ -212,15 +217,15 @@ const scenes = {
     update() { state.t += STEP; const ui = playUI(); if (runUI(ui)) return; if (state.mode === 'nau') { if (pressed('KeyP') || pressed('Escape')) { scene = 'pause'; return; } updateCook(); } else if (state.mode === 'an') { const t = state.t; if (t >= 0.32 && t - STEP < 0.32) { for (let i = 0; i < 12; i++) hat({ x: 730 + V(-150, 150), y: 440, vx: V(-190, 190), vy: V(-230, -60), k: 'khoi', c: '#ffffff', s: V(24, 48), l: V(0.6, 1.1), f: 1, d: 1.8, w: 1, a: 0.8 }); for (let i = 0; i < 10; i++) twinkle(730 + V(-190, 190), 400 + V(-130, 90), V(12, 26), V(0.5, 0.9)); ring(730, 470, 300, '#fff3b0', 0.36, 0.6, 14); } if (t > 3 && order.stars === 3 && steps % 9 === 0) twinkle(V(560, 1120), V(90, 330), V(10, 22)); for (const [at0, k] of [[1.0, 'nham'], [1.7, 'nham'], [2.4, 'nham']]) if (t >= at0 && t - STEP < at0) { sfx(k); burst(610, 440, order.r.ing[0]); } if (t >= 3 && t - STEP < 3) { sfx('vui'); punch(0.03); burst(400, 330, 'tim'); if (order.stars === 3) { confetti(50); cannon(40, 700, 1); cannon(1240, 700, -1); } say(order.stars === 3 ? 'Ngon tuyệt!' : 'Ngon quá!'); } for (let i = 0; i < order.stars; i++) if (t >= 3.2 + i * 0.35 && t - STEP < 3.2 + i * 0.35) { sfx('sao'); burst(700 + i * 130, 170, 'lua'); shake(7); punch(0.016); } } },
     draw() {
       const t = T(), r = order?.r; if (!r) return;
-      if (state.mode === 'nau') { drawKitchen(); g.save(); const e = 1 - cur.inn; g.translate(e * e * 700, 0); cur.a.draw(cur.s, r, cur.tt); g.restore(); return; }
-      const joy0 = state.mode === 'an' && t > 3; drawGuestRoom(joy0 && (() => { const k = clamp((t - 3) * 3); rays(830, 175, 620 * k, t * 0.35, '#fff0a0', 0.75, 16); glow(830, 175, 420 * k, '#fff6d0', 0.8); })); const [who, name] = ANIMALS[order.who];
+      if (state.mode === 'nau') { drawKitchen(); g.save(); const e = 1 - cur.inn; g.translate(e * e * 700, 0); if (X3.on) draw3cook(cur.s, r, cur.tt, e * e * 700); else cur.a.draw(cur.s, r, cur.tt); g.restore(); return; }
+      const joy0 = state.mode === 'an' && t > 3; drawGuestRoom(joy0 && (() => { const k = clamp((t - 3) * 3); const m = X3.on ? 0.55 : 1; rays(830, 175, 620 * k * m, t * 0.35, '#fff0a0', 0.75 * m, 16); glow(830, 175, 420 * k * m, '#fff6d0', 0.8); })); const [who, name] = ANIMALS[order.who];
       if (state.mode === 'goi') {
         const x = lerp(-160, 300, 1 - (1 - clamp(t / 0.9)) ** 3), step1 = t < 0.9 ? Math.abs(Math.sin(t * 14)) * 16 : 0; drawAnimal(who, x, 566 - step1, 1.06, t < 1.2 ? 'cho' : t % 5 < 1.6 ? 'wow' : 'vui', t, { wave: t < 2.6 });
         if (t > 0.9) { const u = Math.min(1, (t - 0.9) * 4); at(480, 330, u, 0, () => { C('M40 -190 C10 -190 0 -180 0 -150 L0 -26 L-52 18 L0 26 L0 196 C0 226 10 236 40 236 L700 236 C730 236 740 226 740 196 L740 -150 C740 -180 730 -190 700 -190Z', '#fffaf0', 6); drawDish(r, 200, 30, 1.12); const l = wrap(r.ten, 320, 38); l.slice(0, 3).forEach((s, i) => text(s, 545, -112 + i * 44, 38, '#c24a2a', 'center', 340)); const y = -112 + Math.min(3, l.length) * 44; text(`${COUNTRIES[r.c].ten} · ${r.steps.length} bước`, 545, y, 24, '#7a4a2a'); const ks = r.ing.slice(0, 4); ks.forEach((k, i) => { const u = 545 + (i - (ks.length - 1) / 2) * 84; E(u, y + 78, 38, 38, '#fdeecb', 3); drawIng(k, u, y + 78, 0.62); }); if (save.stars[r.id]) for (let i = 0; i < 3; i++) star(495 + i * 50, 196, 19, i < save.stars[r.id] ? '#ffcb2e' : '#eadbc0', 3.5); }); if (t < 3.4) { at(300, 176 - (who === 'huou' ? 40 : 0), Math.min(1, (t - 0.9) * 5), -0.04, () => { R(-140, -34, 280, 62, 26, '#ffe08a', 5); text(COUNTRIES[r.c].chao, 0, -2, 30, '#4a2615', 'center', 250); }); } else label(name, 300, 588, 24); }
       } else {
         const b = t < 1 ? 0 : t < 1.7 ? 1 : t < 2.4 ? 2 : 3, joy = t > 3, jump = joy ? Math.abs(Math.sin((t - 3) * 6)) * (order.stars * 14) : 0, lift = clamp((t - 0.3) / 0.55), cc = CANH[COUNTRIES[r.c].id];
-        if (lift > 0 && !b) { rays(730, 420, 430 * lift, t * 0.5, '#ffe89a', 0.8 * lift, 14); glow(730, 420, 300 * lift, '#fff6d0', 0.9); }
-        drawAnimal(who, 400, 580 - jump, 1.12, joy ? 'vui' : b ? 'an' : 'wow', t, { wave: joy }); placemat(730, 500, cc); if (b < 3) { if (r.kind === 'uong') drawDish(r, 730, 430 + (b ? Math.sin(t * 20) * 3 : 0), 1.15, { fill: 0.86 * (1 - b / 3), garnish: b < 2 }); else { emptyAt(r); g.save(); g.beginPath(); g.moveTo(1000, 200); g.lineTo(1000, 700); g.lineTo(560 + b * 105, 700); for (let y = 660; y > 220; y -= 44) g.quadraticCurveTo(596 + b * 105, y - 22, 560 + b * 105, y - 44); g.closePath(); g.clip(); drawDish(r, 730, 440, 1.15); g.restore(); if (lift > 0.5 && !/kem|goi|salad/.test(r.arch)) steam(730, 400, 200, t, 0.5); } } else emptyAt(r); drawCloche(730, 455, lift, t < 0.3 ? Math.sin(t * 46) * 0.025 : 0);
+        if (lift > 0 && !b && !X3.on) { rays(730, 420, 430 * lift, t * 0.5, '#ffe89a', 0.8 * lift, 14); glow(730, 420, 300 * lift, '#fff6d0', 0.9); }
+        drawAnimal(who, 400, 580 - (X3.on ? 0 : jump), 1.12, joy ? 'vui' : b ? 'an' : 'wow', t, { wave: joy, jump }); placemat(730, 500, cc); if (X3.on) eat3(r, t, b, lift); else if (b < 3) { if (r.kind === 'uong') drawDish(r, 730, 430 + (b ? Math.sin(t * 20) * 3 : 0), 1.15, { fill: 0.86 * (1 - b / 3), garnish: b < 2 }); else { emptyAt(r); g.save(); g.beginPath(); g.moveTo(1000, 200); g.lineTo(1000, 700); g.lineTo(560 + b * 105, 700); for (let y = 660; y > 220; y -= 44) g.quadraticCurveTo(596 + b * 105, y - 22, 560 + b * 105, y - 44); g.closePath(); g.clip(); drawDish(r, 730, 440, 1.15); g.restore(); if (lift > 0.5 && !/kem|goi|salad/.test(r.arch)) steam(730, 400, 200, t, 0.5); } } else emptyAt(r); drawCloche(730, 455, lift, t < 0.3 ? Math.sin(t * 46) * 0.025 : 0);
         if (joy) { for (let i = 0; i < 3; i++) { const u = clamp((t - 3.2 - i * 0.35) * 4), got = i < order.stars, sx = 700 + i * 130, sy = i === 1 ? 156 : 172; star(sx, sy, 52, '#eadbc0', 5); if (got && u > 0) { glow(sx, sy, 110, '#ffe27a', 0.8); at(sx, sy, (3 - 2 * u) * (1 + Math.sin(u * Math.PI) * 0.15), (1 - u) * 2.6 + Math.sin(t * 2.4 + i) * 0.06, () => { star(0, 0, 60, '#ffcb2e', 6); g.globalAlpha *= 0.75; C('M-6 -44 L-15 -18 L-40 -15 L-22 0 C-14 -14 -8 -26 -6 -44Z', '#fff3b0', 0); }); } } label(['Ngon đó!', 'Ngon quá!', 'Ngon tuyệt vời!'][order.stars - 1], 830, 268, 52, '#c24a2a'); if (order.first) { const u = clamp((t - 3.6) * 1.4); at(lerp(730, 1090, u), lerp(440, 420, u), 1, lerp(0, 0.08, u), () => { R(-104, -112, 208, 238, 16, '#fffaf0', 5); icon(r, 0, -22, 170); wrap(r.ten, 190, 22).slice(0, 3).forEach((s, i, z) => text(s, 0, (z.length > 2 ? 88 : 84) + (i - (z.length - 1) / 2) * 24, 22, '#4a2615', 'center', 190)); R(-40, -126, 80, 24, 4, '#8fd08a', 3); }); } if (order.open > 0) label(`Mở nước mới: ${COUNTRIES[order.open].ten}!`, 760, 560, 34, '#3f8a3a'); else label(`Còn ${tune.starsPerCountry - total % tune.starsPerCountry} sao nữa để đi nước tiếp theo`, 730, 574, 24); }
       }
     },
@@ -260,7 +265,8 @@ const scenes = {
   parents: {
     ui: () => [{ id: 've', x: 14, y: 16, w: 62, h: 62, icon: 'nha', c: '#ff9a4a', main: true, act: () => go('title') }, soundBtn(),
       { id: 'het', x: 250, y: 330, w: 370, h: 76, t: save.all ? 'Đang mở hết 28 nước' : 'Mở hết 28 nước', c: save.all ? '#6cc05a' : '#5fa8d8', act: () => { save.all = !save.all; if (!save.all) save.at = Math.min(save.at, unlocked() - 1); store(); } }, { id: 'noi', x: 660, y: 330, w: 370, h: 76, t: save.voice ? 'Giọng đọc: bật' : 'Giọng đọc: tắt', c: save.voice ? '#6cc05a' : '#b08a6a', act: () => { save.voice = !save.voice; store(); } },
-      { id: 'xoa', x: 250, y: 432, w: 780, h: 76, t: 'Nhấn giữ để xóa tiến trình và chơi lại từ đầu', c: '#d9614c', hold: true, act: () => { const v = save.voice, m = save.mute; save = { ...blank(), voice: v, mute: m }; store(); reset(); order = null; } }],
+      { id: 'ba', x: 250, y: 432, w: 370, h: 76, t: !X3.ok ? 'Máy này dùng hình phẳng' : X3.on ? 'Hình nổi 3D: bật' : 'Hình nổi 3D: tắt', c: X3.on ? '#6cc05a' : '#b08a6a', act: () => { if (!X3.ok) return; set3(!X3.on); if (X3.on) { fxAuto = 1; dprCap = 2; fit(); } save.ba = X3.on; store(); } },
+      { id: 'xoa', x: 660, y: 432, w: 370, h: 76, t: 'Nhấn giữ để chơi lại từ đầu', c: '#d9614c', hold: true, act: () => { save = { ...blank(), voice: save.voice, mute: save.mute, ba: save.ba }; store(); reset(); order = null; } }],
     update() { state.t += STEP; runUI(this.ui()); },
     draw() { drawKitchen(); R(190, 100, 900, 560, 40, '#fffaf0', 7); text('Dành cho người lớn', 640, 156, 46); const n = k => RECIPES.filter(r => r.kind === k).length; text(`${n('an')} món ăn và ${n('uong')} thức uống không cồn của 28 nước, món nào cũng nấu được.`, 640, 216, 26, '#4a2615', 'center', 830); text(`Bé đã nấu ${Object.keys(save.stars).length} món, có ${total} sao, mở ${unlocked()} nước.`, 640, 262, 26, '#7a4a2a', 'center', 830); text('Không quảng cáo, không mua hàng, không gửi dữ liệu đi đâu. Tiến trình chỉ lưu trong máy này.', 640, 556, 24, '#4a2615', 'center', 830); text('Bếp thật có dao và lửa nóng: khi nấu thật, bé cần người lớn ở bên.', 640, 602, 24, '#c24a2a', 'center', 830); },
   },
@@ -273,7 +279,7 @@ const scenes = {
 // Đồ đựng trống sau khi khách ăn: ly cho đồ uống, tô cho món nước, đĩa cho món còn lại
 const emptyAt = r => { if (r.kind === 'uong') drawDish(r, 730, 430, 1.15, { fill: 0, garnish: false }); else if (/^(pho|canh|kho|che|goi)$/.test(r.arch)) at(730, 440, 1.15, 0, () => { const c = VESSEL[r.seed % 6]; bowlBack(c); bowlFront(c); }); else at(730, 470, 1.1, 0, () => plate('#6cc4e0')); };
 function spot(i) { const row = Math.floor(i / 7), k = i % 7, col = row % 2 ? 6 - k : k; return [130 + col * 170, [172, 306, 468, 606][row]]; }
-function cart(x, y, s) { at(x, y, s, 0, () => { R(-40, -14, 80, 36, 8, '#ff8f7a', 6); L([[-34, -14], [-34, -48]], LINE, 6); L([[34, -14], [34, -48]], LINE, 6); C('M-50 -46 L-38 -70 L38 -70 L50 -46Z', '#ffcb2e', 6); for (const u of [-22, 22]) { E(u, 26, 13, 13, '#fffaf0', 6); E(u, 26, 3, 3, LINE, 0); } }); }
+function cart(x, y, s) { if (X3.on && scene === 'map') return cart3(x, y, s); at(x, y, s, 0, () => { R(-40, -14, 80, 36, 8, '#ff8f7a', 6); L([[-34, -14], [-34, -48]], LINE, 6); L([[34, -14], [34, -48]], LINE, 6); C('M-50 -46 L-38 -70 L38 -70 L50 -46Z', '#ffcb2e', 6); for (const u of [-22, 22]) { E(u, 26, 13, 13, '#fffaf0', 6); E(u, 26, 3, 3, LINE, 0); } }); }
 function palm(x, y) { at(x, y, 0.62, 0, () => { L([[0, 30], [6, -10], [2, -40]], LINE, 15); L([[0, 30], [6, -10], [2, -40]], '#c98a4e', 8); for (const a of [-1.9, -1.2, -0.5, 0.2, 0.9]) at(2, -42, 1, a + 0.5, () => C('M0 0 C14 -20 40 -18 52 2 C34 -4 16 2 0 0Z', '#6cc05a', 4)); }); }
 function pine(x, y) { at(x, y, 0.62, 0, () => { R(-5, 18, 10, 18, 2, '#a86c38', 4); for (const [v, w] of [[20, 32], [-4, 26], [-26, 19]]) C(`M${-w} ${v} L0 ${v - 36} L${w} ${v}Z`, '#4f9e6a', 4); }); }
 
@@ -287,12 +293,12 @@ function step() {
 let last, acc = 0;
 function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } drawFrame(); }
 function drawFrame() {
-  g = ctx; g.save(); g.globalAlpha = 1; if (zoom) { g.translate(W / 2, H / 2); g.scale(1 + zoom, 1 + zoom); g.translate(-W / 2, -H / 2); } if (shk) g.translate(Math.sin(steps * 2.1) * shk, Math.cos(steps * 2.7) * shk * 0.7);
+  g = ctx; start3(); g.save(); g.globalAlpha = 1; if (zoom) { g.translate(W / 2, H / 2); g.scale(1 + zoom, 1 + zoom); g.translate(-W / 2, -H / 2); } if (shk) g.translate(Math.sin(steps * 2.1) * shk, Math.cos(steps * 2.7) * shk * 0.7);
   scenes[scene].draw(); drawParts(); if (scene === 'play' && state.mode === 'nau' && cur.s.done && cur.word) drawPraise(cur.word[0], cur.word[1], cur.end, cur.end); g.restore();
   const S = scenes[scene]; if (scene === 'play' && state.mode === 'nau') { hudCook(); const c = cur; if (!c.s.done && c.idle > tune.hintAfter) { const u = (c.tt % 2.2) / 2.2, h = c.a.hand(c.s, u); handPointer(h[0], h[1], h[2]); } }
   for (const b of S.ui()) if (!b.dot) { if (b.hold && grab === b.id) b.held = heldFor; button(b); }
   if (P.key) handPointer(P.x, P.y, P.down);
-  drawWipe();
+  drawWipe(); end3();
 }
 let prev = 0;
 function frame(now) { if (prev && document.visibilityState === 'visible') watchSpeed(now - prev); prev = now; tick(); requestAnimationFrame(frame); }

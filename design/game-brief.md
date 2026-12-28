@@ -9,6 +9,8 @@
 
 > After play: Hiệu ứng hình ảnh quá đơn điệu, là chi tiết và tốt nhất
 
+> After play: Áp dụng three.js vào game
+
 **Pitch:** Bé làm đầu bếp nhí, tự tay thái, xào, hấp, lắc, rót hơn 1.000 món ăn và thức uống để đãi những vị khách thú dễ thương trên hành trình từ châu Á sang châu Âu.
 
 **Genre:** nấu ăn bằng thao tác tay *(guessed)*
@@ -25,7 +27,7 @@
 - Look: hoạt hình rực rỡ, hình bo tròn, viền nâu ấm. Mặt bếp gỗ mật ong; mỗi nước một căn bếp riêng (gạch, rèm, dây treo, thắng cảnh ngoài cửa sổ). Mọi hình có khối sáng tối, món ăn có màu tươi nhất màn hình. Mọi hình đều được vẽ, không dùng emoji. *(guessed)*
 - Signature: cái nồi có khuôn mặt, đổi nét mặt theo việc bé đang làm *(guessed)*
 - References: Cooking Mama (mỗi bước là một thao tác nhỏ), Toca Kitchen (không thua, khách phản ứng vui) *(guessed)*
-- View: 2D · Camera: đứng yên, nhìn cận mặt bếp *(provisional)*
+- View: 3D bằng three.js, chữ và nút vẽ 2D ở trên; máy không có WebGL hoặc quá chậm tự về hình phẳng 2D *(you said: three.js)* · Camera: đứng yên trong mỗi thao tác, nghiêng theo việc đang làm *(provisional)*
 
 ## First minute
 Bạn gấu trúc bước vào, bong bóng hiện hình một món. Bàn tay mẫu chỉ cách vuốt để thái, rồi thả nguyên liệu vào nồi và xoay tròn để khuấy. Khói bốc lên, nồi cười, món được bày ra đĩa. Gấu trúc ăn, nhảy mừng, tặng sao, và món đầu tiên được dán vào sổ sưu tập *(guessed)*.
@@ -51,6 +53,7 @@ Không thua, không bị giục giờ, khách luôn chờ. Từ khoảng món th
 - [x] Hướng dẫn bằng hình, đọc tên món bằng giọng nói nếu máy có giọng tiếng Việt, tự lưu tiến trình *(guessed)*
 - [x] Âm thanh sinh động: mỗi thao tác một tiếng riêng, nhạc nền theo từng vùng, tiếng kêu của 10 bạn thú
 - [x] 28 căn bếp theo nước, bản đồ quả cầu thắng cảnh, hiệu ứng riêng cho từng thao tác, tự giảm khi máy chậm
+- [x] Căn bếp, dụng cụ, nguyên liệu, món ăn và 10 bạn thú dạng khối 3D có ánh sáng và bóng đổ; bật tắt được trong mục Người lớn
 
 ## Keep
 -
