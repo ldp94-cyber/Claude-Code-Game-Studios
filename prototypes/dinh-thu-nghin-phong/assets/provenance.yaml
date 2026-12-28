@@ -124,3 +124,8 @@
 # Stand-ins still drawn by code in world.js, to be replaced by real models (placeholder: true):
 #   the ten suspects and Kẻ Không Bóng; the evidence objects; shelf, desk, fireplace, piano, coffin,
 #   barrels, mirror, chest, cabinet, clock, side table, door, candle stand, stones and puzzle boards.
+- path: icon.png
+  origin: code
+  tool: "drawn as SVG by the assistant, rendered to PNG"
+  date: 2026-12-28
+  ships: true
