@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>TIDE RAIDERS</title>
-<meta name="claude:search" content="Tide Raiders is a single-player 3D naval combat arcade game. Drive an armored pirate speedboat across a sunset sea and fight AI captains in Free For All, race in Riptide GP, crack an armored ship in Iron Convoy or battle giant bosses in Titan Hunt. Keyboard, mouse or touch, with a garage, upgrades and paint schemes.">
+<meta name="claude:search" content="Tide Raiders là game hải chiến 3D arcade một người chơi bằng tiếng Việt. Lái thuyền cướp biển bọc thép trên biển hoàng hôn: Hỗn chiến với thuyền trưởng máy, Đua sóng dữ, phá Đoàn tàu thép hoặc Săn Titan. Chơi bằng bàn phím, chuột hoặc cảm ứng, có xưởng thuyền, nâng cấp và màu sơn. Vietnamese naval combat game.">
 <style>
-:root{--bone:#f3ead2;--brass:#e0ae56;--rust:#c2411f;--ink:#120f0d;--plate:rgba(22,18,16,.86);--sea:#7dffb0;--head:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Bold",sans-serif;--body:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif}
+/*FONTS*/
+:root{--bone:#f3ead2;--brass:#e0ae56;--rust:#c2411f;--ink:#120f0d;--plate:rgba(22,18,16,.86);--sea:#7dffb0;--head:"TR Head",sans-serif;--body:"TR Body",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#1a1212;color:var(--bone);font:16px/1.35 var(--body);user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block}#gl,#hud{position:fixed;inset:0;width:100%;height:100%}#hud{pointer-events:none}
@@ -15,14 +16,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 12px rgba(205,36,10,.7)}
 .plate{background:var(--plate);border:1px solid rgba(224,174,86,.38);border-radius:3px;background-image:radial-gradient(circle at 8px 8px,#a08a62 0 2px,transparent 3px),radial-gradient(circle at calc(100% - 8px) 8px,#a08a62 0 2px,transparent 3px),radial-gradient(circle at 8px calc(100% - 8px),#a08a62 0 2px,transparent 3px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#a08a62 0 2px,transparent 3px)}
-h1,h2,h3,.mode b,.bt b{font-family:var(--head);font-weight:400;letter-spacing:.02em;line-height:1}
+h1,h2,h3,.mode b,.bt b{font-family:var(--head);font-weight:400;letter-spacing:.02em;line-height:1.15}
 .meter{height:6px;background:rgba(255,255,255,.13);overflow:hidden}.meter i{display:block;height:100%;background:var(--brass)}
 /* screens */
 .screen{position:fixed;inset:0;display:none;padding:max(22px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));overflow:auto;touch-action:pan-y}.screen.on{display:flex}
 #title{justify-content:space-between;align-items:flex-end;gap:24px;background:linear-gradient(90deg,rgba(14,9,8,.82),rgba(14,9,8,.35) 42%,transparent 62%)}
 .left{width:min(440px,100%);display:flex;flex-direction:column;gap:14px;margin:auto 0}
-h1{font-size:clamp(58px,8.6vw,118px);line-height:.84;color:var(--bone);text-shadow:0 4px 0 #7a2412,0 9px 24px rgba(0,0,0,.6)}h1 em{display:block;font-style:normal;color:var(--brass);text-shadow:0 4px 0 #5b3a12,0 9px 24px rgba(0,0,0,.6)}
-#modes{display:grid;gap:6px}.mode{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;background:rgba(18,15,13,.72);border-left:5px solid #5b4a38;min-height:44px}.mode b{font-size:23px}.mode span{font-size:14px;color:#cbbd9f}.mode:hover{background:rgba(62,40,26,.85)}.mode.sel{border-color:var(--rust);background:#7a2412}.mode.sel span{color:#f5d9c0}
+h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;padding-bottom:.08em;color:var(--bone);text-shadow:0 4px 0 #7a2412,0 9px 24px rgba(0,0,0,.6)}h1 em{display:block;font-style:normal;color:var(--brass);text-shadow:0 4px 0 #5b3a12,0 9px 24px rgba(0,0,0,.6)}
+#modes{display:grid;gap:6px}.mode{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;background:rgba(18,15,13,.72);border-left:5px solid #5b4a38;min-height:44px}.mode b{font-size:23px;white-space:nowrap}.mode span{font-size:14px;color:#cbbd9f}.mode:hover{background:rgba(62,40,26,.85)}.mode.sel{border-color:var(--rust);background:#7a2412}.mode.sel span{color:#f5d9c0}
 #modeinfo{min-height:44px;font-size:16px;color:#e4d8bd}.best{color:var(--brass)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.primary,.sec{font-family:var(--head);font-size:26px;padding:12px 26px;min-height:52px;letter-spacing:.03em}.primary{background:var(--brass);color:#1c120a;box-shadow:0 5px 0 #7d5519}.primary:hover{background:#f3c673}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #7d5519}.sec{background:rgba(18,15,13,.8);box-shadow:inset 0 0 0 2px rgba(224,174,86,.6);font-size:22px}.sec:hover{background:#3e281a}
 .chip{padding:8px 13px;min-height:40px;background:rgba(18,15,13,.72);font-size:15px}.chip.sel{background:var(--bone);color:#1c120a}
@@ -51,7 +52,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px}dt{co
 #feed{left:30px;top:148px;list-style:none;padding:0;font-size:15px;max-width:300px;text-shadow:0 1px 3px #000}#feed li:not(:first-child){opacity:.62}
 #roster{right:18px;top:66px;width:206px;list-style:none;padding:7px 10px;background:rgba(16,11,10,.5);font-size:14px;text-shadow:0 1px 3px #000}#roster li{position:relative;display:flex;justify-content:space-between;padding:1px 0 5px}#roster i{position:absolute;left:0;bottom:1px;height:3px;background:var(--brass)}#roster em{font-style:normal}.me{color:var(--sea)}.me i{background:var(--sea)!important}.out{opacity:.45}
 #pbtn{right:18px;top:16px;pointer-events:auto}#pbtn button{padding:8px 14px;min-height:40px;font-size:15px}
-#boss{display:none;left:50%;top:14px;width:min(420px,38vw);transform:translateX(-50%);text-align:center;font:400 18px var(--head)}#boss.on{display:block}#boss .meter{height:9px;margin-top:3px}#boss i,#hull i,#gunbox i{transform-origin:left;transition:none;width:100%}#boss i{background:var(--rust)}
+#boss{display:none;left:50%;top:14px;width:min(420px,38vw);transform:translateX(-50%);text-align:center;font:400 18px var(--head);text-shadow:0 1px 3px #000,0 0 8px #000}#boss.on{display:block}#boss .meter{height:9px;margin-top:3px}#boss i,#hull i,#gunbox i{transform-origin:left;transition:none;width:100%}#boss i{background:var(--rust)}
 #warn{left:50%;bottom:22px;transform:translateX(-50%);color:#ff8a5c;font:400 21px var(--head);text-shadow:0 2px 4px #000;white-space:nowrap}
 #bl{left:18px;bottom:18px;display:flex;align-items:flex-end;gap:14px}#radar{width:168px;height:168px;border-radius:50%;box-shadow:0 0 0 3px #6e4a1e,0 0 0 5px #1b1512}
 #hull{width:190px;padding:12px 15px}#hull .meter{height:13px;margin:3px 0 8px}#hull.low #hp{background:#ff4a28}#hull.low{box-shadow:0 0 0 2px #ff4a28}#hull .crow{font-size:14px}#hull .crow b{font:400 21px/1 var(--head);color:var(--bone)}#bo{background:#6fc7e8!important}#hull .thin{height:6px;margin-bottom:0}
@@ -60,11 +61,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px}dt{co
 #touch{position:fixed;inset:0;pointer-events:none;display:none}body.touch[data-screen=play] #touch{display:block}
 #pad{position:absolute;left:0;bottom:0;width:46%;height:58%;pointer-events:auto;touch-action:none}#pad>div{position:absolute;width:120px;height:120px;border:2px solid rgba(243,234,210,.35);border-radius:50%;left:0;top:0;transform:translate(26px,calc(58vh - 146px));display:grid;place-items:center}#nub{width:54px;height:54px;border-radius:50%;background:rgba(224,174,86,.7)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;width:64px;height:64px;background:rgba(22,18,16,.72);border:2px solid rgba(224,174,86,.4);display:grid;place-items:center;color:#a5977a;font:400 17px var(--head)}.tb.rdy,.tb.on{border-color:var(--brass);color:var(--bone)}.tb i{position:absolute;font-style:normal;font-size:23px;color:#fff;text-shadow:0 0 5px #000}.tb.dn{background:#7a2412}.fire{width:96px;height:96px;right:26px;bottom:26px;font-size:23px;background:rgba(122,36,18,.8)}
-body.touch #br{display:none}body.touch #bl{left:14px;top:92px;bottom:auto;flex-direction:column;align-items:flex-start;gap:8px}@media(orientation:landscape){body.touch #bl{flex-direction:row;align-items:flex-start}}body.touch .keys{display:none}body.touch #radar{width:104px;height:104px}body.touch #hull{width:150px;padding:8px 12px}body.touch #feed{left:180px;top:14px}body.touch #roster{display:none}body.touch #obj{left:14px;top:10px;font-size:14px}body.touch #warn{bottom:auto;top:52px}
+body.touch #br{display:none}body.touch #bl{left:14px;top:138px;bottom:auto;flex-direction:column;align-items:flex-start;gap:8px}@media(orientation:landscape){body.touch #bl{flex-direction:row;align-items:flex-start}}body.touch .keys{display:none}body.touch #radar{width:104px;height:104px}body.touch #hull{width:150px;padding:8px 12px}body.touch #feed{left:180px;top:14px}body.touch #roster{display:none}body.touch #obj{left:14px;top:10px;font-size:14px}body.touch #warn{bottom:auto;top:52px}
 #nogl{position:fixed;inset:0;display:none;place-items:center;background:#1a1212;padding:30px;text-align:center;font-size:20px;z-index:9}
 @media(max-width:980px){.side{display:none}#title{background:linear-gradient(0deg,rgba(14,9,8,.9),rgba(14,9,8,.25) 90%)}}
 @media(max-width:760px){#garage{flex-direction:column;justify-content:flex-start;padding-top:44vh}.panel{width:100%;overflow:visible}#r-stats{grid-template-columns:repeat(2,1fr)}.card{padding:20px}}
-@media(max-height:760px) and (min-width:761px){h1{font-size:clamp(44px,12vh,84px)}.left{gap:8px}.mode{padding:5px 12px;min-height:38px}.panel{padding:13px;gap:8px}}
+@media(max-height:760px) and (min-width:761px){h1{font-size:clamp(40px,10.5vh,76px)}.left{gap:8px}.mode{padding:5px 12px;min-height:38px}.panel{padding:13px;gap:8px}}
 @media(max-height:480px){.keys,#modeinfo{display:none}.mode span{display:none}#modes{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -73,22 +74,22 @@ body.touch #br{display:none}body.touch #bl{left:14px;top:92px;bottom:auto;flex-d
 <canvas id="gl"></canvas><canvas id="hud"></canvas><div id="hurt"></div>
 <div id="play">
   <div id="obj"></div><ul id="feed" aria-live="polite"></ul><div id="boss"><span id="bossn"></span><div class="meter"><i id="bossb"></i></div></div>
-  <div id="pbtn"><button class="plate" data-act="pause">Pause</button></div><ul id="roster"></ul><div id="warn"></div>
-  <div id="bl"><canvas id="radar"></canvas><div id="hull" class="plate"><div class="crow"><span>Hull</span><b id="hpn"></b></div><div class="meter"><i id="hp"></i></div><div class="crow"><span>Boost</span><span><span id="spd"></span> kn</span></div><div class="meter thin"><i id="bo"></i></div></div></div>
+  <div id="pbtn"><button class="plate" data-act="pause">Tạm dừng</button></div><ul id="roster"></ul><div id="warn"></div>
+  <div id="bl"><canvas id="radar"></canvas><div id="hull" class="plate"><div class="crow"><span>Thân tàu</span><b id="hpn"></b></div><div class="meter"><i id="hp"></i></div><div class="crow"><span>Tăng tốc</span><span><span id="spd"></span> hải lý/h</span></div><div class="meter thin"><i id="bo"></i></div></div></div>
   <div id="br"><div id="slots"></div><div id="gunbox" class="plate"><span id="gunname"></span><div class="meter"><i id="heat"></i></div></div></div>
 </div>
-<div id="touch"><div id="pad"><div><div id="nub"></div></div></div><button class="tb fire" data-t="fire">FIRE</button><button class="tb on" data-t="boost" style="right:134px;bottom:22px">BURN</button><button class="tb" data-t="special" style="right:128px;bottom:100px"></button><button class="tb" data-t="g0" style="right:62px;bottom:136px"></button><button class="tb" data-t="g1" style="right:-4px;bottom:150px;margin-right:0;right:14px;bottom:206px"></button></div>
+<div id="touch"><div id="pad"><div><div id="nub"></div></div></div><button class="tb fire" data-t="fire">BẮN</button><button class="tb on" data-t="boost" style="right:134px;bottom:22px">TĂNG</button><button class="tb" data-t="special" style="right:128px;bottom:100px"></button><button class="tb" data-t="g0" style="right:62px;bottom:136px"></button><button class="tb" data-t="g1" style="right:-4px;bottom:150px;margin-right:0;right:14px;bottom:206px"></button></div>
 
-<section class="screen on" id="title"><div class="left"><h1>TIDE<em>RAIDERS</em></h1><div id="modes"></div><div id="modeinfo"></div><div class="row" id="diffs"></div><div class="row"><button class="primary" data-act="start">Set sail</button><button class="sec" data-act="garage">Garage</button></div><p class="keys"><span id="t-boat"></span>. WASD steers, mouse aims and fires, F special, Q and E gadgets, Shift burns boost.</p></div>
-<aside class="side plate"><p class="scrap"><b id="t-scrap"></b> scrap</p><h2>Contracts</h2><div id="t-con" style="display:grid;gap:11px"></div></aside></section>
+<section class="screen on" id="title"><div class="left"><h1>TIDE<em>RAIDERS</em></h1><div id="modes"></div><div id="modeinfo"></div><div class="row" id="diffs"></div><div class="row"><button class="primary" data-act="start">Ra khơi</button><button class="sec" data-act="garage">Xưởng thuyền</button></div><p class="keys"><span id="t-boat"></span>. WASD để lái, chuột để ngắm và bắn, F vũ khí đặc biệt, Q và E thiết bị, Shift tăng tốc.</p></div>
+<aside class="side plate"><p class="scrap"><b id="t-scrap"></b> phế liệu</p><h2>Hợp đồng</h2><div id="t-con" style="display:grid;gap:11px"></div></aside></section>
 
-<section class="screen" id="garage"><div class="panel plate"><div class="crow"><h2>Garage</h2><span class="scrap"><b id="g-scrap"></b> scrap</span></div><div id="boats"></div><div id="binfo"></div><div class="row" style="margin-top:auto"><button class="primary" data-act="title">Done</button></div></div>
-<div class="panel plate"><h2>Upgrades</h2><div id="ups" style="display:grid;gap:9px"></div><h2>Paint</h2><div id="paints"></div><h2>Gadgets, pick two</h2><div id="gads"></div><p id="gdesc"></p><h2>Contracts</h2><div id="g-con" style="display:grid;gap:9px"></div></div></section>
+<section class="screen" id="garage"><div class="panel plate"><div class="crow"><h2>Xưởng thuyền</h2><span class="scrap"><b id="g-scrap"></b> phế liệu</span></div><div id="boats"></div><div id="binfo"></div><div class="row" style="margin-top:auto"><button class="primary" data-act="title">Xong</button></div></div>
+<div class="panel plate"><h2>Nâng cấp</h2><div id="ups" style="display:grid;gap:9px"></div><h2>Màu sơn</h2><div id="paints"></div><h2>Thiết bị, chọn hai</h2><div id="gads"></div><p id="gdesc"></p><h2>Hợp đồng</h2><div id="g-con" style="display:grid;gap:9px"></div></div></section>
 
-<section class="screen" id="pause"><div class="card plate"><h2>PAUSED</h2><div class="row"><button class="primary" data-act="resume">Resume</button><button class="sec" data-act="restart">Restart</button><button class="sec" data-act="quit">Quit</button></div><label class="opt">Volume<input id="vol" type="range" min="0" max="1" step="0.05"></label><label class="opt">Camera shake<input id="shake" type="checkbox"></label><dl><dt>W A S D</dt><dd>Throttle and steer (or arrows)</dd><dt>Mouse</dt><dd>Aim; left button or Space fires</dd><dt>F / right button</dt><dd>Special weapon</dd><dt>Q, E</dt><dd>Gadgets</dd><dt>Shift</dt><dd>Burn boost</dd><dt>C</dt><dd>Look behind</dd><dt>Esc / P</dt><dd>Pause</dd></dl></div></section>
+<section class="screen" id="pause"><div class="card plate"><h2>TẠM DỪNG</h2><div class="row"><button class="primary" data-act="resume">Tiếp tục</button><button class="sec" data-act="restart">Chơi lại</button><button class="sec" data-act="quit">Thoát</button></div><label class="opt">Âm lượng<input id="vol" type="range" min="0" max="1" step="0.05"></label><label class="opt">Rung camera<input id="shake" type="checkbox"></label><dl><dt>W A S D</dt><dd>Ga và lái (hoặc phím mũi tên)</dd><dt>Chuột</dt><dd>Ngắm; chuột trái hoặc Space để bắn</dd><dt>F / chuột phải</dt><dd>Vũ khí đặc biệt</dd><dt>Q, E</dt><dd>Thiết bị</dd><dt>Shift</dt><dd>Tăng tốc</dd><dt>C</dt><dd>Nhìn phía sau</dd><dt>Esc / P</dt><dd>Tạm dừng</dd></dl></div></section>
 
-<section class="screen" id="results"><div class="card plate"><div><h2 id="r-title"></h2><p id="r-line" style="font-size:19px"></p></div><div id="r-stats"></div><table id="r-pay"></table><div id="r-con"></div><div id="r-cons"></div><div class="row"><button class="primary" data-act="again">Again</button><button class="sec" data-act="garage">Garage</button><button class="sec" data-act="quit">Modes</button></div></div></section>
-<div id="nogl">TIDE RAIDERS needs WebGL. Turn on hardware acceleration in your browser and reload.</div>
+<section class="screen" id="results"><div class="card plate"><div><h2 id="r-title"></h2><p id="r-line" style="font-size:19px"></p></div><div id="r-stats"></div><table id="r-pay"></table><div id="r-con"></div><div id="r-cons"></div><div class="row"><button class="primary" data-act="again">Chơi tiếp</button><button class="sec" data-act="garage">Xưởng</button><button class="sec" data-act="quit">Chế độ</button></div></div></section>
+<div id="nogl">TIDE RAIDERS cần WebGL. Hãy bật tăng tốc phần cứng trong trình duyệt rồi tải lại trang.</div>
 <script>/*BUNDLE*/</script>
 </body>
 </html>
