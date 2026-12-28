@@ -1,0 +1,1001 @@
+room	type	kind	clues	candle_work_s	result
+1	deduce	3	3	164	solvable
+2	gears	net		60	solvable
+3	cipher	lock	3	150	solvable
+4	ritual	normal		52	solvable
+5	search			91	solvable
+6	deduce	3	5	192	solvable
+7	cipher	shift	2	120	solvable
+8	gears	candles		119	solvable
+9	ritual	reverse		73	solvable
+10	deduce	4	7	276	solvable
+11	gears	net		89	solvable
+12	ritual	skip		80	solvable
+13	cipher	lock	3	150	solvable
+14	search			105	solvable
+15	gears	net		127	solvable
+16	search			105	solvable
+17	cipher	lock	3	150	solvable
+18	deduce	3	4	178	solvable
+19	ritual	skip		80	solvable
+20	deduce	4	7	276	solvable
+21	cipher	shift	2	120	solvable
+22	deduce	3	5	192	solvable
+23	gears	net		127	solvable
+24	ritual	reverse		80	solvable
+25	search			119	solvable
+26	gears	net		127	solvable
+27	search			119	solvable
+28	ritual	skip		80	solvable
+29	cipher	runes	3	144	solvable
+30	deduce	4	5	248	solvable
+31	cipher	lock	4	170	solvable
+32	ritual	normal		73	solvable
+33	deduce	4	8	290	solvable
+34	search			120	solvable
+35	gears	net		127	solvable
+36	ritual	skip		87	solvable
+37	gears	candles		161	solvable
+38	search			120	solvable
+39	cipher	runes	3	154	solvable
+40	deduce	4	6	262	solvable
+41	gears	candles		161	solvable
+42	search			120	solvable
+43	deduce	4	6	262	solvable
+44	cipher	lock	5	190	solvable
+45	ritual	reverse		87	solvable
+46	gears	net		127	solvable
+47	cipher	runes	5	190	solvable
+48	search			121	solvable
+49	ritual	skip		87	solvable
+50	deduce	4	8	290	solvable
+51	gears	net		127	solvable
+52	ritual	reverse		87	solvable
+53	search			121	solvable
+54	ritual	normal		73	solvable
+55	cipher	lock	4	180	solvable
+56	gears	candles		161	solvable
+57	search			132	solvable
+58	deduce	4	8	290	solvable
+59	cipher	lock	4	180	solvable
+60	deduce	4	7	276	solvable
+61	cipher	runes	3	154	solvable
+62	gears	candles		161	solvable
+63	deduce	4	6	262	solvable
+64	search			133	solvable
+65	ritual	reverse		87	solvable
+66	search			133	solvable
+67	gears	candles		161	solvable
+68	ritual	skip		87	solvable
+69	cipher	lock	3	160	solvable
+70	deduce	4	6	262	solvable
+71	cipher	runes	3	154	solvable
+72	gears	candles		161	solvable
+73	ritual	reverse		87	solvable
+74	cipher	runes	3	154	solvable
+75	gears	net		173	solvable
+76	search			133	solvable
+77	deduce	4	6	262	solvable
+78	search			133	solvable
+79	ritual	normal		73	solvable
+80	deduce	4	9	304	solvable
+81	ritual	normal		73	solvable
+82	cipher	runes	3	154	solvable
+83	ritual	normal		73	solvable
+84	gears	candles		161	solvable
+85	deduce	4	8	290	solvable
+86	cipher	lock	3	160	solvable
+87	search			134	solvable
+88	gears	candles		175	solvable
+89	search			134	solvable
+90	deduce	4	7	276	solvable
+91	search			134	solvable
+92	gears	net		173	solvable
+93	ritual	reverse		94	solvable
+94	cipher	runes	3	154	solvable
+95	ritual	skip		94	solvable
+96	cipher	runes	3	154	solvable
+97	deduce	4	6	262	solvable
+98	gears	candles		175	solvable
+99	search			134	solvable
+100	deduce	4	8	290	solvable
+101	ritual	reverse		94	solvable
+102	search			134	solvable
+103	deduce	4	6	262	solvable
+104	cipher	shift	2	133	solvable
+105	search			134	solvable
+106	gears	net		173	solvable
+107	cipher	shift	3	169	solvable
+108	ritual	reverse		94	solvable
+109	gears	net		173	solvable
+110	deduce	4	5	248	solvable
+111	search			134	solvable
+112	ritual	skip		94	solvable
+113	search			134	solvable
+114	cipher	lock	6	220	solvable
+115	gears	net		173	solvable
+116	cipher	runes	4	172	solvable
+117	ritual	reverse		94	solvable
+118	deduce	4	6	262	solvable
+119	gears	candles		175	solvable
+120	deduce	4	7	276	solvable
+121	cipher	lock	6	220	solvable
+122	deduce	4	7	276	solvable
+123	ritual	skip		94	solvable
+124	search			136	solvable
+125	gears	net		173	solvable
+126	cipher	shift	3	169	solvable
+127	gears	net		173	solvable
+128	search			136	solvable
+129	ritual	reverse		94	solvable
+130	deduce	4	7	276	solvable
+131	ritual	normal		80	solvable
+132	search			136	solvable
+133	gears	candles		175	solvable
+134	deduce	4	8	290	solvable
+135	gears	net		173	solvable
+136	ritual	reverse		94	solvable
+137	cipher	runes	4	172	solvable
+138	search			136	solvable
+139	cipher	shift	3	188	solvable
+140	deduce	4	8	290	solvable
+141	cipher	lock	5	200	solvable
+142	ritual	normal		80	solvable
+143	search			136	solvable
+144	gears	candles		175	solvable
+145	ritual	normal		80	solvable
+146	cipher	shift	3	169	solvable
+147	deduce	4	6	262	solvable
+148	search			136	solvable
+149	gears	net		173	solvable
+150	deduce	4	8	290	solvable
+151	gears	net		173	solvable
+152	ritual	normal		80	solvable
+153	deduce	4	7	276	solvable
+154	cipher	shift	2	146	solvable
+155	gears	net		173	solvable
+156	cipher	shift	2	133	solvable
+157	search			136	solvable
+158	ritual	normal		80	solvable
+159	search			136	solvable
+160	deduce	4	9	304	solvable
+161	ritual	reverse		94	solvable
+162	search			136	solvable
+163	cipher	shift	2	133	solvable
+164	gears	candles		175	solvable
+165	deduce	4	9	304	solvable
+166	cipher	shift	2	133	solvable
+167	ritual	skip		94	solvable
+168	gears	candles		175	solvable
+169	search			137	solvable
+170	deduce	4	9	304	solvable
+171	ritual	reverse		94	solvable
+172	cipher	runes	4	172	solvable
+173	deduce	4	6	262	solvable
+174	gears	net		173	solvable
+175	search			137	solvable
+176	cipher	shift	3	169	solvable
+177	ritual	skip		94	solvable
+178	gears	net		173	solvable
+179	search			148	solvable
+180	deduce	4	9	304	solvable
+181	cipher	lock	4	180	solvable
+182	gears	net		173	solvable
+183	deduce	4	8	290	solvable
+184	cipher	lock	5	200	solvable
+185	search			148	solvable
+186	ritual	skip		94	solvable
+187	search			148	solvable
+188	gears	net		173	solvable
+189	ritual	normal		80	solvable
+190	deduce	4	6	262	solvable
+191	search			148	solvable
+192	ritual	skip		94	solvable
+193	cipher	lock	5	200	solvable
+194	ritual	normal		80	solvable
+195	gears	net		173	solvable
+196	deduce	4	7	276	solvable
+197	search			148	solvable
+198	cipher	shift	3	169	solvable
+199	gears	net		173	solvable
+200	deduce	4	9	304	solvable
+201	cipher	shift	2	146	solvable
+202	gears	candles		175	solvable
+203	ritual	skip		94	solvable
+204	search			148	solvable
+205	gears	net		173	solvable
+206	ritual	reverse		94	solvable
+207	deduce	4	5	248	solvable
+208	search			148	solvable
+209	cipher	shift	2	133	solvable
+210	deduce	4	8	290	solvable
+211	search			148	solvable
+212	cipher	shift	2	133	solvable
+213	search			148	solvable
+214	gears	net		173	solvable
+215	ritual	reverse		94	solvable
+216	deduce	4	8	290	solvable
+217	ritual	normal		80	solvable
+218	cipher	shift	2	133	solvable
+219	gears	net		173	solvable
+220	deduce	4	8	290	solvable
+221	ritual	skip		94	solvable
+222	cipher	runes	3	154	solvable
+223	search			148	solvable
+224	cipher	runes	4	172	solvable
+225	gears	candles		175	solvable
+226	search			148	solvable
+227	deduce	4	6	262	solvable
+228	ritual	normal		87	solvable
+229	gears	net		173	solvable
+230	deduce	4	9	304	solvable
+231	gears	net		173	solvable
+232	search			149	solvable
+233	cipher	runes	5	190	solvable
+234	deduce	4	9	304	solvable
+235	gears	candles		189	solvable
+236	ritual	normal		87	solvable
+237	search			149	solvable
+238	ritual	reverse		101	solvable
+239	cipher	shift	2	133	solvable
+240	deduce	4	8	290	solvable
+241	ritual	skip		101	solvable
+242	cipher	runes	3	154	solvable
+243	gears	candles		189	solvable
+244	ritual	skip		101	solvable
+245	search			149	solvable
+246	deduce	4	8	290	solvable
+247	search			149	solvable
+248	cipher	runes	3	154	solvable
+249	gears	candles		189	solvable
+250	deduce	4	9	304	solvable
+251	cipher	shift	2	133	solvable
+252	search			149	solvable
+253	ritual	reverse		101	solvable
+254	gears	net		173	solvable
+255	cipher	lock	5	200	solvable
+256	ritual	reverse		101	solvable
+257	deduce	4	8	290	solvable
+258	gears	candles		189	solvable
+259	search			149	solvable
+260	deduce	4	8	290	solvable
+261	search			149	solvable
+262	cipher	lock	5	200	solvable
+263	gears	net		173	solvable
+264	ritual	normal		87	solvable
+265	deduce	4	6	262	solvable
+266	gears	net		173	solvable
+267	search			149	solvable
+268	cipher	shift	3	169	solvable
+269	ritual	normal		87	solvable
+270	deduce	4	9	304	solvable
+271	search			149	solvable
+272	deduce	4	7	276	solvable
+273	ritual	reverse		101	solvable
+274	cipher	runes	4	172	solvable
+275	ritual	reverse		101	solvable
+276	gears	candles		189	solvable
+277	cipher	runes	3	154	solvable
+278	gears	net		173	solvable
+279	search			149	solvable
+280	deduce	4	9	304	solvable
+281	ritual	reverse		101	solvable
+282	deduce	4	8	290	solvable
+283	cipher	shift	3	169	solvable
+284	search			149	solvable
+285	ritual	skip		101	solvable
+286	gears	net		173	solvable
+287	cipher	lock	4	180	solvable
+288	search			149	solvable
+289	gears	candles		189	solvable
+290	deduce	4	9	304	solvable
+291	ritual	skip		101	solvable
+292	search			149	solvable
+293	deduce	4	9	304	solvable
+294	cipher	lock	4	180	solvable
+295	ritual	skip		101	solvable
+296	gears	candles		189	solvable
+297	cipher	lock	3	160	solvable
+298	search			149	solvable
+299	gears	net		173	solvable
+300	deduce	5	12	418	solvable
+301	gears	candles		189	solvable
+302	cipher	lock	5	200	solvable
+303	search			149	solvable
+304	cipher	shift	3	188	solvable
+305	gears	candles		189	solvable
+306	search			149	solvable
+307	ritual	skip		101	solvable
+308	deduce	5	11	404	solvable
+309	ritual	skip		101	solvable
+310	deduce	5	11	404	solvable
+311	ritual	skip		101	solvable
+312	gears	net		173	solvable
+313	search			149	solvable
+314	deduce	5	12	418	solvable
+315	cipher	runes	3	154	solvable
+316	search			149	solvable
+317	cipher	shift	3	188	solvable
+318	ritual	skip		101	solvable
+319	gears	net		173	solvable
+320	deduce	5	12	418	solvable
+321	gears	candles		189	solvable
+322	ritual	skip		101	solvable
+323	cipher	runes	3	154	solvable
+324	deduce	5	11	404	solvable
+325	search			150	solvable
+326	gears	net		173	solvable
+327	search			150	solvable
+328	cipher	shift	3	169	solvable
+329	ritual	reverse		101	solvable
+330	deduce	5	10	390	solvable
+331	gears	candles		189	solvable
+332	search			150	solvable
+333	cipher	runes	3	154	solvable
+334	gears	candles		189	solvable
+335	search			150	solvable
+336	cipher	lock	4	180	solvable
+337	ritual	normal		87	solvable
+338	deduce	5	12	418	solvable
+339	ritual	normal		87	solvable
+340	deduce	5	11	404	solvable
+341	gears	candles		189	solvable
+342	deduce	4	6	262	solvable
+343	ritual	skip		101	solvable
+344	gears	net		173	solvable
+345	cipher	lock	5	200	solvable
+346	search			150	solvable
+347	ritual	skip		101	solvable
+348	search			150	solvable
+349	cipher	lock	5	200	solvable
+350	deduce	5	7	348	solvable
+351	gears	net		173	solvable
+352	cipher	runes	3	154	solvable
+353	search			150	solvable
+354	deduce	4	9	304	solvable
+355	gears	candles		207	solvable
+356	cipher	shift	2	133	solvable
+357	ritual	reverse		101	solvable
+358	search			150	solvable
+359	ritual	reverse		101	solvable
+360	deduce	5	12	418	solvable
+361	search			150	solvable
+362	ritual	normal		87	solvable
+363	gears	net		173	solvable
+364	search			150	solvable
+365	cipher	lock	5	200	solvable
+366	ritual	normal		87	solvable
+367	cipher	runes	4	182	solvable
+368	deduce	5	12	418	solvable
+369	gears	net		173	solvable
+370	deduce	5	10	390	solvable
+371	ritual	skip		101	solvable
+372	gears	net		173	solvable
+373	cipher	lock	4	180	solvable
+374	search			150	solvable
+375	ritual	reverse		101	solvable
+376	search			150	solvable
+377	cipher	lock	3	160	solvable
+378	deduce	5	11	404	solvable
+379	gears	net		173	solvable
+380	deduce	5	11	404	solvable
+381	search			150	solvable
+382	deduce	5	9	376	solvable
+383	search			150	solvable
+384	ritual	skip		101	solvable
+385	gears	net		173	solvable
+386	cipher	lock	5	200	solvable
+387	ritual	skip		101	solvable
+388	cipher	lock	4	180	solvable
+389	gears	candles		207	solvable
+390	deduce	5	11	404	solvable
+391	cipher	shift	3	169	solvable
+392	gears	candles		207	solvable
+393	search			150	solvable
+394	gears	net		173	solvable
+395	deduce	5	12	418	solvable
+396	cipher	lock	4	180	solvable
+397	ritual	normal		87	solvable
+398	search			150	solvable
+399	ritual	normal		87	solvable
+400	deduce	5	7	348	solvable
+401	ritual	reverse		101	solvable
+402	deduce	5	11	404	solvable
+403	search			150	solvable
+404	gears	net		173	solvable
+405	cipher	runes	4	182	solvable
+406	search			150	solvable
+407	gears	candles		207	solvable
+408	cipher	shift	3	188	solvable
+409	ritual	reverse		101	solvable
+410	deduce	5	12	418	solvable
+411	search			150	solvable
+412	ritual	reverse		101	solvable
+413	cipher	runes	5	200	solvable
+414	gears	net		173	solvable
+415	deduce	4	9	304	solvable
+416	search			150	solvable
+417	gears	candles		207	solvable
+418	cipher	lock	5	200	solvable
+419	ritual	normal		87	solvable
+420	deduce	5	10	390	solvable
+421	gears	candles		207	solvable
+422	cipher	shift	3	169	solvable
+423	deduce	4	9	304	solvable
+424	cipher	runes	4	182	solvable
+425	gears	net		228	solvable
+426	search			150	solvable
+427	ritual	normal		87	solvable
+428	search			150	solvable
+429	ritual	reverse		101	solvable
+430	deduce	5	11	404	solvable
+431	ritual	reverse		101	solvable
+432	search			150	solvable
+433	gears	net		228	solvable
+434	search			150	solvable
+435	cipher	runes	3	164	solvable
+436	gears	candles		207	solvable
+437	cipher	lock	6	220	solvable
+438	deduce	5	12	418	solvable
+439	ritual	skip		101	solvable
+440	deduce	5	12	418	solvable
+441	cipher	shift	2	159	solvable
+442	ritual	reverse		101	solvable
+443	gears	net		228	solvable
+444	ritual	normal		87	solvable
+445	search			151	solvable
+446	deduce	4	8	290	solvable
+447	search			151	solvable
+448	gears	net		228	solvable
+449	cipher	runes	4	182	solvable
+450	deduce	5	7	348	solvable
+451	ritual	reverse		101	solvable
+452	cipher	runes	3	164	solvable
+453	ritual	normal		87	solvable
+454	search			151	solvable
+455	gears	net		228	solvable
+456	cipher	lock	6	220	solvable
+457	gears	net		228	solvable
+458	deduce	5	10	390	solvable
+459	search			151	solvable
+460	deduce	5	8	362	solvable
+461	gears	net		228	solvable
+462	cipher	shift	3	169	solvable
+463	search			151	solvable
+464	deduce	5	11	404	solvable
+465	ritual	normal		87	solvable
+466	cipher	runes	4	182	solvable
+467	search			151	solvable
+468	gears	candles		207	solvable
+469	ritual	normal		87	solvable
+470	deduce	5	12	418	solvable
+471	ritual	skip		101	solvable
+472	deduce	5	12	418	solvable
+473	gears	net		228	solvable
+474	cipher	shift	3	169	solvable
+475	ritual	normal		87	solvable
+476	gears	candles		207	solvable
+477	search			151	solvable
+478	cipher	lock	3	160	solvable
+479	search			151	solvable
+480	deduce	5	8	362	solvable
+481	cipher	lock	4	180	solvable
+482	deduce	5	9	376	solvable
+483	search			151	solvable
+484	ritual	skip		101	solvable
+485	cipher	shift	3	188	solvable
+486	gears	net		228	solvable
+487	search			151	solvable
+488	ritual	reverse		101	solvable
+489	gears	net		228	solvable
+490	deduce	5	12	418	solvable
+491	search			151	solvable
+492	cipher	runes	4	182	solvable
+493	gears	net		228	solvable
+494	search			151	solvable
+495	ritual	skip		101	solvable
+496	gears	candles		207	solvable
+497	cipher	runes	5	200	solvable
+498	deduce	5	7	348	solvable
+499	ritual	reverse		101	solvable
+500	deduce	5	12	418	solvable
+501	ritual	skip		101	solvable
+502	cipher	lock	4	180	solvable
+503	ritual	reverse		101	solvable
+504	deduce	5	12	418	solvable
+505	search			151	solvable
+506	gears	candles		207	solvable
+507	search			151	solvable
+508	gears	candles		207	solvable
+509	cipher	runes	5	200	solvable
+510	deduce	5	12	418	solvable
+511	cipher	lock	3	160	solvable
+512	ritual	normal		87	solvable
+513	deduce	5	12	418	solvable
+514	gears	candles		207	solvable
+515	cipher	lock	5	200	solvable
+516	search			151	solvable
+517	gears	candles		207	solvable
+518	ritual	skip		101	solvable
+519	search			151	solvable
+520	deduce	5	12	418	solvable
+521	ritual	reverse		101	solvable
+522	deduce	5	12	418	solvable
+523	gears	candles		207	solvable
+524	search			151	solvable
+525	gears	net		228	solvable
+526	cipher	runes	4	182	solvable
+527	ritual	skip		101	solvable
+528	search			151	solvable
+529	cipher	shift	2	133	solvable
+530	deduce	5	10	390	solvable
+531	gears	net		228	solvable
+532	ritual	skip		101	solvable
+533	search			151	solvable
+534	cipher	lock	4	180	solvable
+535	gears	candles		207	solvable
+536	deduce	5	10	390	solvable
+537	cipher	lock	6	220	solvable
+538	search			151	solvable
+539	ritual	normal		87	solvable
+540	deduce	5	10	390	solvable
+541	ritual	reverse		101	solvable
+542	gears	net		228	solvable
+543	search			151	solvable
+544	cipher	shift	2	133	solvable
+545	deduce	5	12	418	solvable
+546	gears	net		228	solvable
+547	search			151	solvable
+548	ritual	normal		87	solvable
+549	cipher	runes	4	182	solvable
+550	deduce	5	12	418	solvable
+551	cipher	shift	3	207	solvable
+552	ritual	skip		101	solvable
+553	deduce	5	6	334	solvable
+554	cipher	shift	2	133	solvable
+555	search			151	solvable
+556	gears	candles		207	solvable
+557	ritual	skip		101	solvable
+558	gears	net		228	solvable
+559	search			151	solvable
+560	deduce	5	12	418	solvable
+561	cipher	lock	5	200	solvable
+562	ritual	skip		101	solvable
+563	gears	net		228	solvable
+564	search			162	solvable
+565	cipher	runes	4	182	solvable
+566	deduce	4	7	276	solvable
+567	ritual	reverse		101	solvable
+568	search			162	solvable
+569	gears	net		228	solvable
+570	deduce	5	12	418	solvable
+571	ritual	skip		101	solvable
+572	gears	net		228	solvable
+573	search			162	solvable
+574	deduce	5	9	376	solvable
+575	cipher	shift	3	188	solvable
+576	gears	net		228	solvable
+577	ritual	reverse		101	solvable
+578	cipher	lock	4	180	solvable
+579	search			162	solvable
+580	deduce	5	11	404	solvable
+581	gears	candles		207	solvable
+582	search			162	solvable
+583	ritual	skip		101	solvable
+584	search			162	solvable
+585	ritual	reverse		101	solvable
+586	cipher	runes	4	182	solvable
+587	gears	net		228	solvable
+588	deduce	4	8	290	solvable
+589	cipher	runes	4	182	solvable
+590	deduce	5	11	404	solvable
+591	cipher	runes	5	200	solvable
+592	ritual	reverse		101	solvable
+593	deduce	5	9	376	solvable
+594	search			162	solvable
+595	gears	net		228	solvable
+596	ritual	reverse		101	solvable
+597	gears	net		228	solvable
+598	cipher	shift	2	133	solvable
+599	search			162	solvable
+600	deduce	5	12	418	solvable
+601	ritual	normal		87	solvable
+602	gears	candles		207	solvable
+603	search			162	solvable
+604	cipher	lock	3	160	solvable
+605	ritual	reverse		101	solvable
+606	gears	net		228	solvable
+607	deduce	4	8	290	solvable
+608	cipher	runes	4	182	solvable
+609	search			162	solvable
+610	deduce	5	10	390	solvable
+611	gears	candles		221	solvable
+612	ritual	reverse		108	solvable
+613	deduce	5	10	390	solvable
+614	search			164	solvable
+615	cipher	lock	5	200	solvable
+616	ritual	normal		94	solvable
+617	cipher	runes	4	182	solvable
+618	search			164	solvable
+619	gears	net		228	solvable
+620	deduce	5	10	390	solvable
+621	gears	net		228	solvable
+622	cipher	lock	5	200	solvable
+623	ritual	reverse		108	solvable
+624	cipher	shift	3	188	solvable
+625	search			164	solvable
+626	ritual	skip		108	solvable
+627	search			164	solvable
+628	deduce	5	8	362	solvable
+629	gears	net		228	solvable
+630	deduce	5	10	390	solvable
+631	ritual	skip		108	solvable
+632	gears	candles		221	solvable
+633	search			164	solvable
+634	gears	candles		221	solvable
+635	deduce	5	10	390	solvable
+636	ritual	normal		94	solvable
+637	cipher	runes	4	182	solvable
+638	search			164	solvable
+639	cipher	runes	4	182	solvable
+640	deduce	5	9	376	solvable
+641	ritual	normal		94	solvable
+642	search			164	solvable
+643	deduce	5	11	404	solvable
+644	cipher	lock	5	200	solvable
+645	search			164	solvable
+646	ritual	skip		108	solvable
+647	gears	net		228	solvable
+648	cipher	runes	4	182	solvable
+649	gears	net		228	solvable
+650	deduce	5	10	390	solvable
+651	cipher	shift	2	146	solvable
+652	ritual	normal		94	solvable
+653	deduce	4	8	290	solvable
+654	ritual	skip		108	solvable
+655	cipher	shift	2	133	solvable
+656	gears	candles		221	solvable
+657	search			164	solvable
+658	gears	net		228	solvable
+659	search			164	solvable
+660	deduce	5	12	418	solvable
+661	search			164	solvable
+662	ritual	skip		108	solvable
+663	cipher	shift	3	226	solvable
+664	ritual	normal		94	solvable
+665	search			164	solvable
+666	gears	candles		221	solvable
+667	cipher	runes	4	182	solvable
+668	deduce	5	8	362	solvable
+669	gears	net		228	solvable
+670	deduce	5	7	348	solvable
+671	gears	candles		221	solvable
+672	deduce	4	9	304	solvable
+673	ritual	reverse		108	solvable
+674	search			164	solvable
+675	ritual	normal		94	solvable
+676	cipher	lock	4	180	solvable
+677	gears	net		228	solvable
+678	cipher	runes	4	182	solvable
+679	search			164	solvable
+680	deduce	5	12	418	solvable
+681	ritual	skip		108	solvable
+682	search			164	solvable
+683	deduce	5	10	390	solvable
+684	cipher	runes	4	182	solvable
+685	gears	net		228	solvable
+686	cipher	lock	5	200	solvable
+687	gears	net		228	solvable
+688	search			164	solvable
+689	ritual	normal		94	solvable
+690	deduce	5	12	418	solvable
+691	gears	net		228	solvable
+692	search			164	solvable
+693	ritual	reverse		108	solvable
+694	deduce	4	5	248	solvable
+695	cipher	runes	3	164	solvable
+696	ritual	normal		94	solvable
+697	search			164	solvable
+698	cipher	runes	3	164	solvable
+699	gears	net		228	solvable
+700	deduce	5	9	376	solvable
+701	ritual	skip		108	solvable
+702	gears	net		228	solvable
+703	ritual	reverse		108	solvable
+704	gears	net		228	solvable
+705	deduce	5	10	390	solvable
+706	cipher	runes	4	182	solvable
+707	search			164	solvable
+708	cipher	runes	4	182	solvable
+709	search			164	solvable
+710	deduce	5	9	376	solvable
+711	cipher	runes	4	182	solvable
+712	gears	net		228	solvable
+713	deduce	5	12	418	solvable
+714	search			164	solvable
+715	gears	net		228	solvable
+716	ritual	normal		94	solvable
+717	search			164	solvable
+718	cipher	shift	3	169	solvable
+719	ritual	normal		94	solvable
+720	deduce	5	11	404	solvable
+721	search			164	solvable
+722	gears	net		228	solvable
+723	ritual	skip		108	solvable
+724	cipher	shift	3	188	solvable
+725	search			164	solvable
+726	cipher	runes	4	182	solvable
+727	deduce	5	12	418	solvable
+728	gears	net		228	solvable
+729	ritual	reverse		108	solvable
+730	deduce	5	12	418	solvable
+731	cipher	lock	4	180	solvable
+732	search			164	solvable
+733	ritual	normal		94	solvable
+734	deduce	5	12	418	solvable
+735	search			164	solvable
+736	cipher	lock	5	200	solvable
+737	gears	net		228	solvable
+738	ritual	reverse		108	solvable
+739	gears	net		228	solvable
+740	deduce	5	9	376	solvable
+741	search			164	solvable
+742	cipher	runes	4	182	solvable
+743	gears	candles		221	solvable
+744	ritual	reverse		108	solvable
+745	search			164	solvable
+746	deduce	4	9	304	solvable
+747	cipher	shift	2	146	solvable
+748	ritual	skip		108	solvable
+749	gears	net		228	solvable
+750	deduce	5	12	418	solvable
+751	search			164	solvable
+752	gears	candles		221	solvable
+753	ritual	skip		108	solvable
+754	deduce	4	8	290	solvable
+755	cipher	shift	3	226	solvable
+756	ritual	normal		94	solvable
+757	cipher	lock	4	180	solvable
+758	search			164	solvable
+759	gears	net		228	solvable
+760	deduce	5	7	348	solvable
+761	search			164	solvable
+762	deduce	5	11	404	solvable
+763	ritual	normal		94	solvable
+764	gears	net		228	solvable
+765	cipher	shift	3	169	solvable
+766	gears	candles		221	solvable
+767	search			164	solvable
+768	ritual	reverse		108	solvable
+769	cipher	runes	4	182	solvable
+770	deduce	5	10	390	solvable
+771	cipher	lock	5	200	solvable
+772	gears	net		228	solvable
+773	ritual	normal		94	solvable
+774	gears	net		228	solvable
+775	search			164	solvable
+776	cipher	runes	4	182	solvable
+777	deduce	4	9	304	solvable
+778	ritual	skip		108	solvable
+779	search			164	solvable
+780	deduce	5	10	390	solvable
+781	gears	net		228	solvable
+782	cipher	shift	2	146	solvable
+783	ritual	normal		94	solvable
+784	deduce	5	8	362	solvable
+785	search			164	solvable
+786	ritual	normal		94	solvable
+787	gears	net		228	solvable
+788	search			164	solvable
+789	cipher	shift	2	133	solvable
+790	deduce	5	12	418	solvable
+791	gears	net		228	solvable
+792	deduce	4	8	290	solvable
+793	gears	candles		221	solvable
+794	ritual	reverse		108	solvable
+795	search			164	solvable
+796	ritual	reverse		108	solvable
+797	cipher	runes	4	182	solvable
+798	search			164	solvable
+799	cipher	runes	4	182	solvable
+800	deduce	5	11	404	solvable
+801	search			164	solvable
+802	deduce	5	11	404	solvable
+803	gears	net		228	solvable
+804	ritual	normal		94	solvable
+805	gears	net		228	solvable
+806	cipher	runes	4	182	solvable
+807	search			164	solvable
+808	ritual	normal		94	solvable
+809	cipher	runes	4	182	solvable
+810	deduce	5	11	404	solvable
+811	ritual	reverse		108	solvable
+812	cipher	lock	5	200	solvable
+813	gears	net		228	solvable
+814	search			164	solvable
+815	cipher	shift	2	146	solvable
+816	deduce	5	12	418	solvable
+817	gears	net		228	solvable
+818	search			164	solvable
+819	ritual	normal		94	solvable
+820	deduce	5	7	348	solvable
+821	gears	candles		221	solvable
+822	search			164	solvable
+823	ritual	reverse		108	solvable
+824	cipher	lock	5	200	solvable
+825	gears	net		228	solvable
+826	deduce	5	12	418	solvable
+827	search			164	solvable
+828	ritual	reverse		108	solvable
+829	cipher	shift	2	146	solvable
+830	deduce	5	12	418	solvable
+831	ritual	normal		94	solvable
+832	gears	net		228	solvable
+833	cipher	shift	2	146	solvable
+834	search			164	solvable
+835	ritual	normal		94	solvable
+836	search			164	solvable
+837	deduce	4	8	290	solvable
+838	gears	net		228	solvable
+839	cipher	runes	4	182	solvable
+840	deduce	5	12	418	solvable
+841	ritual	normal		94	solvable
+842	search			164	solvable
+843	gears	candles		221	solvable
+844	deduce	4	7	276	solvable
+845	cipher	lock	5	200	solvable
+846	search			164	solvable
+847	cipher	runes	5	200	solvable
+848	ritual	skip		108	solvable
+849	gears	net		228	solvable
+850	deduce	5	7	348	solvable
+851	gears	candles		221	solvable
+852	cipher	shift	2	133	solvable
+853	search			165	solvable
+854	gears	net		228	solvable
+855	ritual	reverse		108	solvable
+856	deduce	5	10	390	solvable
+857	ritual	reverse		108	solvable
+858	search			165	solvable
+859	cipher	runes	4	182	solvable
+860	deduce	5	6	334	solvable
+861	ritual	skip		108	solvable
+862	cipher	shift	3	188	solvable
+863	gears	candles		221	solvable
+864	cipher	shift	3	207	solvable
+865	search			165	solvable
+866	gears	net		228	solvable
+867	deduce	5	10	390	solvable
+868	search			165	solvable
+869	ritual	reverse		108	solvable
+870	deduce	5	8	362	solvable
+871	ritual	skip		108	solvable
+872	cipher	runes	4	182	solvable
+873	deduce	5	12	418	solvable
+874	ritual	skip		108	solvable
+875	gears	net		228	solvable
+876	cipher	lock	4	180	solvable
+877	search			165	solvable
+878	gears	net		228	solvable
+879	search			165	solvable
+880	deduce	5	12	418	solvable
+881	search			165	solvable
+882	gears	net		228	solvable
+883	cipher	shift	3	169	solvable
+884	ritual	normal		94	solvable
+885	search			165	solvable
+886	gears	net		228	solvable
+887	cipher	lock	4	180	solvable
+888	deduce	5	11	404	solvable
+889	ritual	skip		108	solvable
+890	deduce	5	10	390	solvable
+891	ritual	skip		108	solvable
+892	cipher	lock	3	160	solvable
+893	search			165	solvable
+894	gears	candles		221	solvable
+895	deduce	4	9	304	solvable
+896	ritual	skip		108	solvable
+897	search			165	solvable
+898	gears	net		228	solvable
+899	cipher	runes	3	164	solvable
+900	deduce	5	7	348	solvable
+901	cipher	runes	4	182	solvable
+902	search			165	solvable
+903	deduce	4	8	290	solvable
+904	gears	net		228	solvable
+905	cipher	shift	3	188	solvable
+906	gears	net		228	solvable
+907	ritual	normal		94	solvable
+908	search			165	solvable
+909	ritual	skip		108	solvable
+910	deduce	5	12	418	solvable
+911	cipher	runes	4	182	solvable
+912	deduce	5	12	418	solvable
+913	cipher	runes	4	182	solvable
+914	ritual	normal		94	solvable
+915	gears	candles		221	solvable
+916	search			165	solvable
+917	ritual	normal		94	solvable
+918	search			165	solvable
+919	gears	net		228	solvable
+920	deduce	5	12	418	solvable
+921	gears	candles		221	solvable
+922	ritual	reverse		108	solvable
+923	deduce	4	9	304	solvable
+924	gears	net		228	solvable
+925	search			165	solvable
+926	ritual	skip		108	solvable
+927	cipher	shift	3	188	solvable
+928	search			165	solvable
+929	cipher	runes	4	182	solvable
+930	deduce	5	9	376	solvable
+931	gears	candles		221	solvable
+932	cipher	shift	3	188	solvable
+933	ritual	reverse		108	solvable
+934	search			165	solvable
+935	cipher	runes	4	182	solvable
+936	gears	net		228	solvable
+937	ritual	reverse		108	solvable
+938	deduce	5	9	376	solvable
+939	search			165	solvable
+940	deduce	5	12	418	solvable
+941	ritual	reverse		108	solvable
+942	search			165	solvable
+943	gears	candles		221	solvable
+944	search			165	solvable
+945	cipher	shift	3	169	solvable
+946	deduce	5	10	390	solvable
+947	gears	net		228	solvable
+948	cipher	runes	4	182	solvable
+949	ritual	reverse		108	solvable
+950	deduce	5	11	404	solvable
+951	search			165	solvable
+952	cipher	lock	5	200	solvable
+953	deduce	5	12	418	solvable
+954	gears	net		228	solvable
+955	cipher	runes	4	182	solvable
+956	ritual	reverse		108	solvable
+957	search			165	solvable
+958	ritual	skip		108	solvable
+959	gears	net		228	solvable
+960	deduce	5	10	390	solvable
+961	gears	net		228	solvable
+962	cipher	shift	3	188	solvable
+963	search			165	solvable
+964	gears	net		228	solvable
+965	ritual	reverse		108	solvable
+966	cipher	lock	3	160	solvable
+967	search			165	solvable
+968	deduce	5	12	418	solvable
+969	ritual	skip		108	solvable
+970	deduce	5	9	376	solvable
+971	ritual	skip		108	solvable
+972	gears	net		228	solvable
+973	search			165	solvable
+974	gears	candles		221	solvable
+975	cipher	shift	2	133	solvable
+976	ritual	skip		108	solvable
+977	deduce	5	12	418	solvable
+978	cipher	shift	3	169	solvable
+979	search			165	solvable
+980	deduce	5	12	418	solvable
+981	cipher	shift	3	188	solvable
+982	ritual	reverse		108	solvable
+983	search			165	solvable
+984	deduce	5	11	404	solvable
+985	cipher	shift	3	169	solvable
+986	gears	net		228	solvable
+987	ritual	reverse		108	solvable
+988	search			165	solvable
+989	gears	candles		221	solvable
+990	deduce	5	12	418	solvable
+991	gears	net		228	solvable
+992	ritual	skip		108	solvable
+993	deduce	5	7	348	solvable
+994	cipher	lock	4	180	solvable
+995	ritual	reverse		108	solvable
+996	search			165	solvable
+997	cipher	lock	5	200	solvable
+998	gears	net		228	solvable
+999	search			165	solvable
+1000	deduce	5	8	362	solvable

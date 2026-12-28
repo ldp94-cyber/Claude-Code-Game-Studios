@@ -1,0 +1,65 @@
+time	2026-12-28 06:42:54
+keep	lines	0	pinned	0
+checklist	L1	unlisted	-	Look: mô hình phòng gothic thu nhỏ, tương phản sáng tối mạnh; nền xanh đen, ánh nến hổ phách, đỏ thẫm chỉ dành cho án mạng, xanh lục nhạt cho điều siêu nhiên; có sương, bụi bay và bóng đổ động. Mọi hình đều được vẽ, không emoji, không hình tròn trơn. *(provisional)*	
+checklist	L2	unlisted	-	Signature: một bóng người không có chủ, mỗi lần nến ngắn đi lại đứng ở chỗ khác. *(guessed)*	
+checklist	L3	unlisted	-	References: The Room (cơ quan, vật thể chạm được), Return of the Obra Dinn (xác nhận theo nhóm), The Case of the Golden Idol (điền chỗ trống). *(guessed)*	
+checklist	L4	unlisted	-	View: 3D · Camera: xoay quanh phòng, phóng to được *(provisional)*	
+checklist	F1	unlisted	-	1000 màn cố định theo số, khó dần, mỗi màn được kiểm tra là giải được	
+checklist	F2	unlisted	-	5 loại câu đố: suy luận ai/ở đâu/hung khí, tìm vật chứng trong phòng 3D, mật mã, xoay cơ quan, ghi nhớ nghi thức	
+checklist	F3	unlisted	-	Phòng 3D bằng three.js với nến, sương, bóng đổ và bóng người di chuyển	
+checklist	F4	unlisted	-	Sổ tay manh mối và xác nhận theo nhóm	
+checklist	F5	unlisted	-	Gợi ý chỉ nơi cần nhìn, không nói đáp án	
+checklist	F6	unlisted	-	Màn hình chọn 1000 phòng, chấm sao, tự lưu tiến độ	
+checklist	F7	unlisted	-	Chương mở đầu viết tay và âm thanh căng dần	
+checklist	S1	unlisted	-	1000 màn chơi · in the slice	
+checklist	S2	unlisted	-	nhiều thể loại câu đố · in the slice	
+checklist	S3	unlisted	-	phá án · in the slice	
+checklist	S4	unlisted	-	cốt truyện · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	Cửa dinh thự đóng sập, một ngọn nến bật sáng.	
+checklist	M2	unlisted	-	Người chơi xoay phòng, thấy một vật lấp lánh, bấm vào thì vật chứng bay vào sổ tay.	
+checklist	M3	unlisted	-	Đủ ba vật chứng, sổ tay hỏi: ai, ở đâu, bằng gì?	
+checklist	M4	unlisted	-	Điền đúng cả nhóm thì nến bùng lên, cảnh án mạng hiện lại bằng bóng đổ trên tường, và cánh cửa kế tiếp mở ra.	
+checklist	M5	unlisted	-	*(guessed)*	
+checklist	C1	unlisted	-	Màn 1–4 dạy từng loại câu đố.	
+checklist	C2	unlisted	-	Từ khoảng màn 5 thời gian bắt đầu gắt thật.	
+checklist	C3	unlisted	-	Nến tắt thì chơi lại màn đó.	
+checklist	C4	unlisted	-	Trả lời sai làm nến cháy ngắn đi.	
+checklist	C5	unlisted	-	Về sau có thêm nghi phạm, manh mối gián tiếp và mật mã dài hơn.	
+checklist	C6	unlisted	-	*(provisional)*	
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+console	play	1179	[.WebGL-0x3b44025aa000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	play
+measure	step-time	play	0.036	11.900	424
+lane	play	stop	7.1	723
+console	play	0	[.WebGL-0x3b44025aa000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x3b44025aa000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	24,22,243,47	15.0	12.48	inside	Phòng 1: Cửa đóng sập
+text	play	html	24,54,489,74	15.0	15.54	inside	Kéo để xoay phòng, bấm vào vật lấp lánh để thu manh mối (0/3
+text	play	html	70,668,123,701	15.0	15.54	inside	5:59
+text	play	html	865,78,923,103	15.0	12.48	inside	Sổ tay
+text	play	html	891,118,1087,138	15.0	5.29	inside	Manh mối 1: chưa tìm thấy
+text	play	html	891,150,1087,170	15.0	5.29	inside	Manh mối 2: chưa tìm thấy
+text	play	html	891,182,1087,202	15.0	5.29	inside	Manh mối 3: chưa tìm thấy
+text	play	html	865,215,1239,256	15.0	8.84	inside	Mỗi người ở một nơi khác nhau và giữ một vật khác nhau. Hung
+text	play	html	865,279,1057,298	15.0	8.84	inside	Ai đã giết người gác cổng?
+text	play	html	877,316,957,333	15.0	13.06	inside	Quản gia Bá
+text	play	html	987,316,1066,333	15.0	13.06	inside	Cô hầu Mận
+text	play	html	1096,316,1173,333	15.0	13.06	inside	Đốc tờ Lâm
+text	play	html	865,361,918,380	15.0	8.84	inside	Ở đâu?
+text	play	html	877,397,935,414	15.0	13.06	inside	Thư viện
+text	play	html	965,397,1024,414	15.0	13.06	inside	Nhà kính
+text	play	html	1054,397,1120,414	15.0	13.06	inside	Hầm rượu
+text	play	html	865,442,929,461	15.0	8.84	inside	Bằng gì?
+text	play	html	877,479,961,496	15.0	13.06	inside	Lọ thuốc độc
+text	play	html	991,479,1077,496	15.0	13.06	inside	Con dao găm
+text	play	html	1107,479,1197,496	15.0	13.06	inside	Sợi dây thừng
+text	play	html	884,539,946,559	15.0	4.38	inside	Buộc tội
+text	play	html	972,28,1034,45	15.0	13.06	inside	Gợi ý (H)
+text	play	html	1068,28,1135,45	15.0	13.06	inside	Sổ tay (N)
+text	play	html	1169,28,1243,45	15.0	13.06	inside	Dừng (Esc)
+screen	play	drawn
+shot	play	prototypes/dinh-thu-nghin-phong/evidence/play.png
+responds	changed	304

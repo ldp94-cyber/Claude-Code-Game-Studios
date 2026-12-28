@@ -1,0 +1,26 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Question: Năm loại câu đố thay phiên nhau dưới áp lực ngọn nến có khiến người chơi muốn mở "thêm một phòng nữa" không?
+// Date: 2026-12-28
+// Every tuning value lives here, each with value, min, max and step. The game reads them live
+// through tune.<name> (index.html); the tweak panel, an add-on, writes them back here.
+window.CONFIG = {
+  seed: 1, // which thousand rooms: every room is made from its number and this
+  candle_teach: { value: 2.2, min: 1, max: 5, step: 0.1 },        // rooms 1-4: candle time, in times of the room's estimated work
+  candle_early: { value: 1.55, min: 0.8, max: 3, step: 0.05 },    // room 5
+  candle_late: { value: 1.15, min: 0.6, max: 3, step: 0.05 },     // room 1000
+  wrong_cost: { value: 0.1, min: 0, max: 0.5, step: 0.01 },       // share of the whole candle a wrong answer burns
+  hint_cost: { value: 0.07, min: 0, max: 0.5, step: 0.01 },       // share of the candle a hint burns
+  stranger_burn: { value: 1.45, min: 1, max: 4, step: 0.05 },     // how much faster the candle burns while he stands there
+  stranger_gift: { value: 0.04, min: 0, max: 0.3, step: 0.01 },   // share of the candle given back for facing him
+  star3_left: { value: 0.45, min: 0, max: 1, step: 0.05 },        // candle left for three stars (and no hint used)
+  star2_left: { value: 0.2, min: 0, max: 1, step: 0.05 },         // candle left for two stars
+  skip_after: { value: 3, min: 1, max: 10, step: 1 },             // losses in one room before it can be passed over
+  ritual_beat: { value: 0.72, min: 0.25, max: 1.5, step: 0.01 },  // seconds a stone at room 1; it quickens with difficulty
+  candle_light: { value: 110, min: 10, max: 300, step: 5 },        // brightness of a full candle
+  dim_floor: { value: 0.34, min: 0.05, max: 1, step: 0.01 },      // share of that light left as the candle dies
+  room_light: { value: 1.5, min: 0, max: 4, step: 0.05 },         // the moonlight and the room's own glow
+  fog: { value: 0.028, min: 0, max: 0.12, step: 0.002 },          // density per metre
+  turn_speed: { value: 0.0065, min: 0.001, max: 0.02, step: 0.0005 }, // radians a pixel dragged
+  key_turn: { value: 1.7, min: 0.3, max: 5, step: 0.1 },          // radians a second on the arrow keys
+  volume: { value: 0.5, min: 0, max: 1, step: 0.05 },
+};

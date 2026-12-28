@@ -1,0 +1,444 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: Năm loại câu đố thay phiên nhau dưới áp lực ngọn nến có khiến người chơi muốn mở "thêm một phòng nữa" không? -->
+<!-- Date: 2026-12-28 -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinh Thự Nghìn Phòng</title>
+<meta name="claude:search" content="Game giải đố phá án kinh dị 3D bằng three.js, tiếng Việt. Người chơi là thám tử trong dinh thự gothic có 1000 phòng: suy luận hung thủ, tìm vật chứng, mật mã, cơ quan, nghi thức. Ngọn nến là đồng hồ. 3D detective escape-room puzzle game.">
+<style>
+  :root { --night: #070c12; --panel: #0e161ef2; --line: #6b5732; --amber: #ffc46b; --text: #f0e4c8; --dim: #b9ad93; --blood: #e0686a; --spirit: #86f5bd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; color: var(--text); font: 18px/1.5 "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif; font-variant-numeric: tabular-nums; }
+  canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #vignette { position: fixed; inset: 0; pointer-events: none; }
+  button { font: inherit; color: var(--text); background: #16202a; border: 1px solid var(--line); padding: 8px 18px; cursor: pointer; border-radius: 2px; }
+  button:hover, button:focus-visible { background: #2b2a22; border-color: var(--amber); outline: none; }
+  button.main { background: #7a4a16; border-color: var(--amber); color: #fff3d6; } button.main:hover { background: #95601f; }
+  button:disabled { opacity: .72; cursor: default; }
+  .rune { width: 1.25em; height: 1.25em; vertical-align: -.28em; fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #hud { position: fixed; inset: 0; pointer-events: none; } #hud button { pointer-events: auto; }
+  #where { position: absolute; left: 24px; top: 18px; max-width: min(560px, 60vw); text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+  #where b { color: var(--amber); font-size: 22px; font-weight: 600; } #task { font-size: 18px; }
+  #tools { position: absolute; right: 24px; top: 18px; display: flex; gap: 8px; }
+  #tools button { font-size: 16px; padding: 6px 12px; }
+  #time { position: absolute; left: 24px; bottom: 20px; display: flex; align-items: flex-end; gap: 12px; text-shadow: 0 1px 5px #000; }
+  #clock { font-size: 30px; line-height: 1; } #time.low #clock { color: var(--blood); } #why { font-size: 16px; color: var(--spirit); }
+  #act { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 10px; }
+  #say { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); width: max-content; max-width: min(620px, 86vw); background: var(--panel); border-left: 3px solid var(--amber); padding: 12px 20px; font-size: 19px; opacity: 0; transition: opacity .25s; }
+  #say.on { opacity: 1; } #say.bad { border-color: var(--blood); } #say.ghost { border-color: var(--spirit); }
+  #tip { position: absolute; padding: 2px 10px; background: var(--panel); font-size: 16px; transform: translate(-50%, -170%); white-space: nowrap; display: none; }
+  #note { position: fixed; right: 0; top: 0; bottom: 0; width: 440px; padding: 74px 24px 20px; background: linear-gradient(90deg, #0e161ee6, #0c131af7); border-left: 1px solid var(--line); overflow: auto; pointer-events: auto; transform: translateX(102%); transition: transform .28s ease-out; }
+  #note.on { transform: none; } #note h2 { margin: 0 0 8px; font-size: 22px; color: var(--amber); font-weight: 600; } #note h3 { margin: 16px 0 6px; font-size: 17px; color: var(--dim); font-weight: 600; }
+  #note ol { margin: 0; padding-left: 26px; } #note li { margin: 5px 0; } #note li.off { color: #8d846f; list-style: none; } #note li.got { color: #978d77; text-decoration: line-through; } #note li.mark { background: #1d4030; box-shadow: 0 0 0 4px #1d4030; }
+  #note p { margin: 6px 0; font-size: 16px; color: var(--dim); }
+  .grid { border-collapse: collapse; margin-top: 6px; font-size: 14px; } .grid th { font-weight: 400; color: var(--dim); text-align: left; padding: 2px 5px 2px 0; }
+  .grid thead th { height: 112px; vertical-align: bottom; padding: 0; } .grid thead span { writing-mode: vertical-rl; transform: rotate(180deg); display: block; margin: 0 auto; line-height: 1.1; max-height: 110px; }
+  .grid td { border: 1px solid #4b4330; padding: 0; } .grid td.gap { border: 0; width: 7px; } .grid td button { width: 30px; height: 28px; border: 0; padding: 0; background: #121b23; display: block; } .grid td button:hover { background: #2b2a22; }
+  .grid svg { width: 18px; height: 18px; fill: none; stroke-width: 3; stroke-linecap: round; display: block; margin: auto; }
+  .pick { display: flex; flex-wrap: wrap; gap: 6px; } .pick button { font-size: 16px; padding: 4px 11px; } .pick button.sel { background: #7a4a16; border-color: var(--amber); }
+  .abc { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; font-size: 16px; text-align: center; } .abc span { background: #16202a; padding: 2px 0; }
+  #over { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; background: radial-gradient(#070c1299, #04070bea); }
+  #over.on { display: flex; } #over.clear { background: linear-gradient(90deg, #04070bf0 0%, #04070bb0 38%, #04070b10 70%); justify-content: flex-start; text-align: left; padding-left: 7vw; }
+  .card { max-width: 660px; } .card h1 { font-size: clamp(40px, 6vw, 74px); line-height: 1.08; margin: 0 0 14px; font-weight: 600; color: #ffe0a6; text-wrap: balance; } .card h2 { font-size: 36px; margin: 0 0 10px; color: var(--amber); font-weight: 600; }
+  .card p { margin: 10px 0; font-size: 20px; } .card .small { font-size: 16px; color: var(--dim); } .row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; } #over:not(.clear) .row { justify-content: center; }
+  .stars svg { width: 46px; height: 46px; margin: 0 4px; } .stars svg, .cell .st svg { fill: #2a2f33; stroke: #6b5732; stroke-width: 1; } .stars svg.on, .cell .st svg.on { fill: var(--amber); }
+  #rooms { width: min(1120px, 96vw); max-height: 94vh; overflow: auto; text-align: left; background: var(--panel); border: 1px solid var(--line); padding: 22px 26px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; } .tabs button { font-size: 15px; padding: 4px 10px; } .tabs .sel { background: #7a4a16; border-color: var(--amber); }
+  .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; } .cell { padding: 5px 4px; font-size: 17px; line-height: 1.15; text-align: center; min-height: 60px; } .cell .rune { width: 18px; height: 18px; } .cell .st svg { width: 14px; height: 14px; } .cell.last { border-color: var(--blood); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .top h2 { margin: 0; color: var(--amber); }
+  .tag { position: fixed; transform: translate(-50%, 0); font-size: 18px; text-shadow: 0 1px 4px #000; white-space: nowrap; }
+  @media (max-width: 860px) { #note { width: 100%; top: auto; height: 52vh; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); } #tools button { font-size: 14px; padding: 5px 8px; } #where { top: 62px; max-width: 92vw; } #where b { font-size: 18px; } #task { font-size: 16px; } #over.clear { padding-left: 24px; background: #04070bb0; } .cells { grid-template-columns: repeat(5, 1fr); } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="hud" hidden>
+  <div id="where"><b id="name"></b><div id="task"></div></div>
+  <div id="time"><svg id="wick" width="34" height="84" viewBox="0 0 34 84"><path id="fl" d="M17 0C21 8 25 12 22 19C20 23 14 23 12 19C9 12 14 8 17 0Z" fill="#ffc46b"/><g id="body"><path d="M7 26H27V80H7Z" fill="#efe2c0"/><path d="M7 26H12V40Q9 44 7 38Z" fill="#fff6dd"/></g><path d="M1 78H33L28 84H6Z" fill="#8b6a34"/></svg><div><div id="clock"></div><div id="why"></div></div></div>
+  <div id="say" role="status"></div><div id="act"></div><div id="tip"></div>
+  <aside id="note"></aside>
+  <div id="tools"><button id="bHint">Gợi ý (H)</button><button id="bNote">Sổ tay (N)</button><button id="bPause">Dừng (Esc)</button></div>
+</div>
+<div id="over"></div>
+<script src="vendor/three.js"></script>
+<script src="config.js"></script>
+<script src="levels.js"></script>
+<script src="story.js"></script>
+<script src="world.js"></script>
+<script>
+'use strict';
+// ---- Built to be checked ----------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.volume is CONFIG.volume.value
+const STEP = 1 / 60; // simulation step in seconds
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // a check may inject one
+const CHEAP = params.get('render') === 'cheap'; // a headless shot or check: 3D draws cheap; players never see it
+const BASE = Number(params.get('seed')) || CONFIG.seed;
+const events = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const runeSvg = i => `<svg class="rune" viewBox="0 0 24 24" aria-hidden="true"><path d="${WORLD.RUNE_PATHS[i]}"/></svg>`;
+const rich = s => esc(s).replace(/\{r(\d)\}/g, (_, i) => runeSvg(i) + ' ' + LEVELS.RUNES[i]);
+const STAR = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 1.5L15.2 8.6L23 9.4L17.2 14.6L18.8 22.3L12 18.4L5.2 22.3L6.8 14.6L1 9.4L8.8 8.6Z"/></svg>`;
+const stars = n => [1, 2, 3].map(i => STAR(i <= n)).join('');
+const TYPE_RUNE = { deduce: 0, search: 3, cipher: 7, gears: 1, ritual: 2 };
+
+// ---- Progress, kept between visits -------------------------------------------------------
+const KEY = 'dinh-thu-nghin-phong';
+let save = { next: 1, stars: {}, lost: {}, all: false, muted: false };
+try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { /* a fresh house */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* private window: progress lasts the visit */ } };
+const isOpen = n => save.all || n <= save.next;
+
+// ---- Input ---------------------------------------------------------------------------------
+const down = new Set(), hit = new Set();
+const pressed = code => hit.has(code);
+addEventListener('keydown', e => {
+  startAudio();
+  if (e.target.tagName === 'BUTTON' && (e.code === 'Enter' || e.code === 'Space')) return; // the focused button takes it
+  if (!e.repeat) { down.add(e.code); hit.add(e.code); }
+  if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+});
+addEventListener('keyup', e => down.delete(e.code));
+addEventListener('blur', () => { down.clear(); if (scene === 'play' && state.phase === 'play' && !CHEAP) go('pause'); });
+const canvas = $('game'), touches = new Map();
+let drag = 0, pinch = 0, mouse = null;
+canvas.addEventListener('pointerdown', e => { startAudio(); touches.set(e.pointerId, [e.clientX, e.clientY]); drag = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* a pointer already gone */ } });
+canvas.addEventListener('pointermove', e => {
+  mouse = [e.clientX, e.clientY]; const p = touches.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p[0], dy = e.clientY - p[1]; touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (touches.size > 1) { const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; drag = 99; return; }
+  drag += Math.abs(dx) + Math.abs(dy);
+  if (drag > 6 && scene === 'play') { WORLD.cam.yaw -= dx * tune.turn_speed; WORLD.cam.pitch = Math.max(0.22, Math.min(1.35, WORLD.cam.pitch + dy * tune.turn_speed)); }
+});
+const release = (e, click) => { if (touches.delete(e.pointerId) && click && drag <= 6 && scene === 'play') clickWorld(e.clientX, e.clientY, e.button === 2 ? -1 : 1); pinch = 0; };
+canvas.addEventListener('pointerup', e => release(e, true)); canvas.addEventListener('pointercancel', e => release(e, false));
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+const zoom = k => { WORLD.cam.dist = Math.max(4.5, Math.min(17, WORLD.cam.dist * k)); };
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (scene === 'play') zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
+addEventListener('resize', () => WORLD.resize());
+
+// ---- Sound: all made here ------------------------------------------------------------------
+let audio = null, muted = save.muted;
+function startAudio() {
+  if (!audio) {
+    const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)();
+    const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume; out.connect(ac.destination); audio = { ac, out };
+    const len = ac.sampleRate * 2, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), r = LEVELS.makeRng(9); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; audio.noise = b;
+    const f = audio.low = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180; const g = audio.drone = ac.createGain(); g.gain.value = 0.16; f.connect(g); g.connect(out);
+    for (const [hz, v] of [[41.2, 0.5], [41.9, 0.5], [61.7, 0.28], [87.3, 0.12]]) { const o = ac.createOscillator(), q = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz; q.gain.value = v; o.connect(q); q.connect(f); o.start(); }
+    const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = b; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 420; wf.Q.value = 1.6; wg.gain.value = 0.05; w.connect(wf); wf.connect(wg); wg.connect(out); w.start(); audio.wind = wf;
+  }
+  if (audio.ac.state === 'suspended') audio.ac.resume();
+}
+function setMuted(m) { muted = save.muted = m; keep(); if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
+addEventListener('tune', () => setMuted(muted));
+function tone(freq, dur, type = 'sine', vol = 0.3, at = 0, to = 0) {
+  if (!audio || muted) return; const t = audio.ac.currentTime + at, o = audio.ac.createOscillator(), g = audio.ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(audio.out); o.start(t); o.stop(t + dur + 0.05);
+}
+function hiss(dur, hz, vol, at = 0, q = 0.8, to = 0) {
+  if (!audio || muted) return; const t = audio.ac.currentTime + at, s = audio.ac.createBufferSource(), f = audio.ac.createBiquadFilter(), g = audio.ac.createGain();
+  s.buffer = audio.noise; f.type = 'bandpass'; f.frequency.setValueAtTime(hz, t); if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur); f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(audio.out); s.start(t); s.stop(t + dur);
+}
+const SCALE = [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3];
+const sfx = {
+  slam() { hiss(0.5, 130, 1.4); tone(70, 0.7, 'sine', 0.8, 0, 30); hiss(0.9, 700, 0.08, 0.15); },
+  light() { hiss(0.6, 900, 0.25, 0, 0.7, 2600); }, out() { hiss(0.9, 2400, 0.3, 0, 0.8, 300); tone(55, 1.8, 'sawtooth', 0.25, 0.1, 28); },
+  find() { [659, 988, 1319].forEach((f, i) => tone(f, 0.9, 'sine', 0.14, i * 0.07)); }, wrong() { tone(98, 0.8, 'sawtooth', 0.2, 0, 82); tone(104, 0.8, 'sawtooth', 0.2, 0, 78); hiss(0.3, 200, 0.3); },
+  click() { hiss(0.05, 1900, 0.35, 0, 2); tone(170, 0.07, 'triangle', 0.2); }, stone(i) { tone(SCALE[i], 1.1, 'triangle', 0.3); tone(SCALE[i] * 2.01, 0.7, 'sine', 0.08); },
+  open() { hiss(0.7, 320, 0.3, 0, 5, 620); }, hint() { tone(1175, 1.2, 'sine', 0.08, 0, 880); tone(1480, 1.4, 'sine', 0.06, 0.15, 1100); },
+  sting() { for (const f of [932, 988, 1047, 1109]) tone(f, 1.5, 'sawtooth', 0.045, 0, f * 0.94); tone(46, 1.4, 'sine', 0.6, 0, 34); }, face() { tone(620, 0.9, 'sine', 0.16, 0, 150); hiss(0.8, 1500, 0.2, 0, 1, 250); },
+  win() { [220, 277, 330, 440, 554].forEach((f, i) => tone(f, 1.9, 'triangle', 0.15, i * 0.1)); hiss(1.2, 700, 0.15, 0, 0.7, 2800); }, stab() { hiss(0.25, 420, 0.8); tone(60, 0.9, 'sine', 0.7, 0, 32); },
+  heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); }, creak() { hiss(0.9, 260, 0.1, 0, 14, 420); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
+};
+
+// ---- The game ------------------------------------------------------------------------------
+let scene, state, L, tale, roomTab = 0;
+const view = { burn: 1, lightOn: 1, flare: 0, door: 0, shift: 0, t: 0 };
+function reset(n) {
+  L = LEVELS.make(n, BASE); tale = STORY.room(L);
+  const d5 = Math.log10(5) / 3, k = Math.max(0, (L.d - d5) / (1 - d5)), slack = n <= 4 ? tune.candle_teach : tune.candle_early + (tune.candle_late - tune.candle_early) * k;
+  const total = Math.round(L.work * slack);
+  state = { n, type: L.type, phase: 'intro', t: 0, total, left: total, found: [], hints: 0, wrong: 0, hinted: [], marks: {}, guess: { who: -1, place: -1, weapon: -1 }, wheels: [], pos: 0, show: null, stage: 0, stranger: false, score: 0, gained: '', yaw: 0 };
+  WORLD.build(L, STORY.WINGS[L.wing]); WORLD.cam.yaw = 0.62; WORLD.cam.pitch = 0.74; WORLD.cam.dist = 13.2; WORLD.cam.look = 1.05;
+  Object.assign(view, { burn: 1, lightOn: 0, flare: 0, door: 0.55, shift: 0 }); fly.length = 0; wispFor = 0;
+  if (L.type === 'cipher') { state.wheels = L.wheels.map((w, i) => { const s = w.findIndex(x => x !== L.goal[i]); return L.kind === 'shift' ? s : 0; }); state.wheels.forEach((_, i) => drawWheel(i)); }
+  if (L.type === 'gears') { state.masks = L.masks && L.masks.slice(); state.on = L.on && L.on.slice(); state.need = L.presses ? L.presses.slice() : []; relight(true); }
+  say(''); act(); $('note').classList.toggle('on', false); drawNote(); drawHud();
+}
+const fly = []; // small animations, all on the step: {t, dur, run(k), done}
+const animate = (dur, run, done) => fly.push({ t: 0, dur, run, done });
+let sayFor = 0, wispFor = 0, beat = 0, creakIn = 9;
+function say(html, kind = '', secs = 6) { const s = $('say'); if (html) { s.innerHTML = html; s.className = 'on ' + kind; sayFor = secs; } else { s.className = ''; sayFor = 0; } }
+const drawWheel = i => WORLD.wheel(i, L.wheels[i][state.wheels[i]], L.runes ? L.runes[i] : null);
+const total = () => L.type === 'search' ? L.items.filter(i => i.target).length : (L.clues || []).length + (L.kind === 'shift' ? 1 : 0);
+const wide = () => innerWidth > 860;
+
+function task() {
+  const all = total(), got = state.found.length;
+  if (L.type === 'deduce') return got < all ? `Kéo để xoay phòng, bấm vào vật lấp lánh để thu manh mối (${got}/${all})` : 'Đủ manh mối. Mở sổ tay: ai, ở đâu, bằng gì?';
+  if (L.type === 'search') return `Tìm đúng những vật trong sổ tay (${got}/${all}). Rương và tủ mở được.`;
+  if (L.type === 'cipher') return got < all ? `Thu manh mối trong phòng (${got}/${all}), rồi xoay các bánh số trên ổ khóa` : 'Xoay các bánh trên ổ khóa cho đúng, rồi kéo chốt';
+  if (L.type === 'gears') return L.kind === 'net' ? 'Bấm để xoay từng phiến. Nối dòng sáng từ viên đá hổ phách tới mọi phiến' : 'Bấm một ngọn nến: nó và các ngọn kề bên đổi trạng thái. Thắp sáng tất cả';
+  if (state.show) return 'Hãy nhìn. Đừng chạm.';
+  return { normal: 'Lặp lại đúng thứ tự các phiến đá', reverse: 'Lặp lại theo thứ tự ngược, từ cuối về đầu', skip: `Lặp lại đúng thứ tự, nhưng bỏ qua mọi lần ${runeSvg(L.runes[L.skip])} ${LEVELS.RUNES[L.runes[L.skip]]}` }[L.mod] + ` (${state.pos}/${L.expect.length})`;
+}
+function drawHud() {
+  $('name').textContent = `Phòng ${L.n}: ${tale.room}`; $('task').innerHTML = task();
+  $('bNote').hidden = L.type === 'gears' || L.type === 'ritual';
+}
+function act() { // the buttons under the room
+  const a = $('act'); a.innerHTML = '';
+  const b = (label, fn, main) => { const e = document.createElement('button'); e.textContent = label; if (main) e.className = 'main'; e.onclick = () => { e.blur(); fn(); }; a.append(e); };
+  if (!state || state.phase !== 'play') return;
+  if (L.type === 'cipher') b('Kéo chốt (Enter)', pull, true);
+  if (L.type === 'ritual') b('Xem lại', () => { if (!state.show) { state.pos = 0; showRitual(1); } });
+}
+const SVG_X = '<svg viewBox="0 0 24 24" stroke="#d98a7a"><path d="M5 5L19 19M19 5L5 19"/></svg>', SVG_V = '<svg viewBox="0 0 24 24" stroke="#86f5bd"><path d="M4 13L10 19L20 5"/></svg>';
+function drawNote() {
+  const n = $('note'), top = n.scrollTop; let h = '';
+  const line = (c, i) => state.found.includes(i) ? `<li class="${state.hinted.includes(i) ? 'mark' : ''}" value="${i + 1}">${rich(c.text)}</li>` : `<li class="off">Manh mối ${i + 1}: chưa tìm thấy</li>`;
+  if (L.type === 'deduce') {
+    h = `<h2>Sổ tay</h2><ol>${L.clues.map(line).join('')}</ol><p>Mỗi người ở một nơi khác nhau và giữ một vật khác nhau. Hung thủ ra tay tại nơi mình ở, bằng vật mình giữ.</p>`;
+    if (L.n > 1) {
+      const col = [...L.places.map((p, i) => ['p' + i, p]), null, ...L.weapons.map((w, i) => ['w' + i, w.name])];
+      h += `<h3>Bảng suy luận (bấm ô để đánh dấu)</h3><table class="grid"><thead><tr><th></th>${col.map(c => c ? `<th><span>${c[1]}</span></th>` : '<td class="gap"></td>').join('')}</tr></thead>${L.people.map((p, i) => `<tr><th>${p.name}</th>${col.map(c => c ? `<td><button data-mark="${i}${c[0]}" aria-label="${p.name}, ${c[1]}">${['', SVG_X, SVG_V][state.marks[i + c[0]] || 0]}</button></td>` : '<td class="gap"></td>').join('')}</tr>`).join('')}</table>`;
+    }
+    if (L.clues.some(c => c.trait)) h += `<h3>Đặc điểm</h3><p>${L.people.map(p => `${p.name}: ${p.trait}`).join('. ')}.</p>`;
+    const opt = (k, list) => `<div class="pick">${list.map((x, i) => `<button data-guess="${k}${i}" class="${state.guess[k] === i ? 'sel' : ''}">${x}</button>`).join('')}</div>`;
+    h += `<h3>Ai đã giết ${tale.victim}?</h3>${opt('who', L.people.map(p => p.name))}<h3>Ở đâu?</h3>${opt('place', L.places)}<h3>Bằng gì?</h3>${opt('weapon', L.weapons.map(w => w.name[0].toUpperCase() + w.name.slice(1)))}<div class="row"><button class="main" id="accuse" ${Object.values(state.guess).includes(-1) ? 'disabled' : ''}>Buộc tội</button></div>`;
+  } else if (L.type === 'search') {
+    h = `<h2>Cần tìm</h2><ol>${L.items.map((it, i) => it.target ? `<li class="${state.found.includes(i) ? 'got' : ''}">${esc(it.text)}</li>` : '').join('')}</ol><p>Nhặt nhầm sẽ làm nến cháy ngắn đi. Bấm vào đồ đạc thì không sao.</p>`;
+  } else if (L.type === 'cipher') {
+    const list = [...L.clues, ...(L.kind === 'shift' ? [{ text: L.clockClue }] : [])];
+    h = `<h2>Sổ tay</h2><ol>${list.map(line).join('')}</ol>${L.rule ? `<p>${L.rule}</p>` : ''}`;
+    if (L.kind === 'lock') h += '<p>Mật mã gồm các chữ số khác nhau, từ 0 đến 9.</p>';
+    if (L.kind === 'shift') h += `<h3>Bảng chữ cái</h3><div class="abc">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => `<span>${c}</span>`).join('')}</div><p>Lùi quá A thì vòng lại Z.</p>`;
+  }
+  n.innerHTML = h; n.scrollTop = top;
+  if (!state.score) n.querySelectorAll('.pick button, .grid button, #accuse').forEach(b => { b.disabled = b.disabled || state.phase !== 'play'; });
+}
+$('note').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || state.phase !== 'play') return; b.blur();
+  if (b.dataset.mark) { const k = b.dataset.mark; state.marks[k] = ((state.marks[k] || 0) + 1) % 3; sfx.tick(); drawNote(); }
+  else if (b.dataset.guess) { const [, k, i] = b.dataset.guess.match(/([a-z]+)(\d)/); state.guess[k] = +i; sfx.click(); drawNote(); }
+  else if (b.id === 'accuse') accuse();
+});
+const toggleNote = on => { const n = $('note'); if ($('bNote').hidden) return; n.classList.toggle('on', on); };
+
+function burn(share, why) { state.left = Math.max(0.01, state.left - state.total * share); if (why) { $('why').textContent = why; whyFor = 2.5; } }
+let whyFor = 0;
+function mistake(msg) { state.wrong++; burn(tune.wrong_cost, 'Nến cháy sụt xuống'); sfx.wrong(); view.flare = -0.5; say(msg, 'bad', 5); events.push('wrong'); }
+function accuse() {
+  const g = state.guess, a = L.answer; if (Object.values(g).includes(-1)) return;
+  if (g.who === a.who && g.place === a.place && g.weapon === a.weapon) solve();
+  else mistake('Có điều gì đó chưa khớp. Căn nhà không nói cho bạn biết chỗ nào sai.');
+}
+function pull() {
+  if (state.wheels.every((w, i) => L.wheels[i][w] === L.goal[i])) solve(); else mistake('Chốt không nhúc nhích. Một thứ bên trong cười khẽ.');
+}
+function relight(first) {
+  const on = L.kind === 'net' ? LEVELS.lit(L.size, state.masks, L.src) : state.on; on.forEach((o, i) => WORLD.litTile(i, o)); state.lit = on.filter(Boolean).length;
+  if (!first && on.every(Boolean)) solve();
+}
+function showRitual(slow) { state.show = { i: -1, wait: 0.5, slow }; drawHud(); }
+function collect(o, text) {
+  o.taken = true; if (o.glint) o.glint.visible = false; sfx.find(); view.flare = Math.max(view.flare, 0.25);
+  const g = o.group, a = g.position.clone(), sc = g.scale.x; g.traverse(m => { m.castShadow = false; });
+  animate(0.75, k => { const q = k * k * (3 - 2 * k), c = WORLD.camera.position; g.position.set(a.x + (c.x * 0.75 - a.x) * q, a.y + (c.y * 0.72 - a.y) * q + Math.sin(k * 3.14) * 0.4, a.z + (c.z * 0.75 - a.z) * q); g.rotation.y += 0.12; g.scale.setScalar(sc * (1 + 0.5 * Math.sin(k * 3.14)) * (k > 0.8 ? (1 - k) * 5 : 1) + 0.001); }, () => { g.visible = false; });
+  if (text) say(text, '', 7); drawNote(); drawHud(); events.push('found');
+  if (wispFor && !L.items) wispFor = 0.01;
+}
+function clickWorld(x, y, by) {
+  if (state.phase === 'intro') { introCard(false); return; } if (state.phase !== 'play') return;
+  const p = WORLD.pick(x, y); if (!p) return;
+  if (p.type === 'stranger') { leave(true); return; }
+  if (p.type === 'box') { const b = WORLD.boxes[p.i]; if (!b.isOpen) { b.isOpen = true; sfx.open(); WORLD.items.forEach(o => { if (o.box === b) o.group.visible = !o.taken; }); animate(0.55, k => { b.k = 1 - (1 - k) * (1 - k); b.open(b.k); }); } return; }
+  if (p.type === 'item') {
+    const o = WORLD.items.find(q => q.i === p.i); if (o.taken) return;
+    if (L.items) { const it = L.items[p.i]; if (it.target) { state.found.push(p.i); collect(o, `Đúng rồi: ${LEVELS.THINGS[it.kind].name.toLowerCase()} ${LEVELS.TINTS[it.tint].name}.`); if (state.found.length === total()) solve(); } else mistake(`Không phải ${LEVELS.THINGS[it.kind].name.toLowerCase()} này.`); return; }
+    state.found.push(p.i); collect(o, rich(L.clues[p.i].text)); if (state.found.length === total() && wide()) toggleNote(true); return;
+  }
+  if (p.type === 'clock') { const i = L.clues.length; say(L.clockClue); if (!state.found.includes(i)) { state.found.push(i); sfx.find(); drawNote(); drawHud(); if (state.found.length === total() && wide()) toggleNote(true); } return; }
+  if (p.type === 'person') { const q = L.people[p.i]; say(`${q.name}, ${q.trait}.`); sfx.tick(); return; }
+  if (p.type === 'wheel') { const n = L.wheels[p.i].length; state.wheels[p.i] = (state.wheels[p.i] + p.by * by + n) % n; drawWheel(p.i); sfx.click(); const m = WORLD.wheels[p.i].mesh; animate(0.12, k => { m.scale.y = 0.8 + 0.2 * k; }); return; }
+  if (p.type === 'tile') {
+    sfx.click(); const t = WORLD.tiles[p.i];
+    if (L.kind === 'net') { state.masks[p.i] = LEVELS.turn(state.masks[p.i], by > 0 ? 1 : 3); const from = t.spin.rotation.y; t.angle -= by * Math.PI / 2; const to = t.angle; animate(0.16, k => { t.spin.rotation.y = from + (to - from) * k; }); }
+    else { for (const j of LEVELS.near(p.i, L.size)) state.on[j] = !state.on[j]; state.need = state.need.includes(p.i) ? state.need.filter(q => q !== p.i) : [...state.need, p.i]; animate(0.15, k => { t.g.scale.y = 0.85 + 0.15 * k; }); }
+    relight(); return;
+  }
+  if (p.type === 'stone' && !state.show) {
+    WORLD.stones[p.i].on = 1; sfx.stone(L.runes[p.i]);
+    if (L.expect[state.pos] === p.i) { state.pos++; if (state.pos === L.expect.length) solve(); else drawHud(); } else { state.pos = 0; mistake('Sai nhịp. Những phiến đá bắt đầu lại từ đầu.'); showRitual(1); }
+  }
+}
+function hint() {
+  if (state.phase !== 'play') return;
+  state.hints++; burn(tune.hint_cost, 'Gợi ý đổi bằng sáp nến'); sfx.hint(); events.push('hint');
+  const lost = WORLD.items.find(o => !o.taken && (!L.items || L.items[o.i].target));
+  const go = v => { WORLD.wisp.position.copy(v); WORLD.wisp.visible = true; wispFor = 7; };
+  if (lost) { go(lost.home.clone().add(new THREE.Vector3(Math.sin(lost.i * 2.3) * 0.45, 0.75, Math.cos(lost.i * 2.3) * 0.45))); if (lost.box && !lost.box.isOpen) WORLD.wisp.position.copy(lost.home).y = 2.9; say(lost.box && !lost.box.isOpen ? 'Đốm lửa ma lơ lửng trên một thứ đang đóng kín.' : 'Đốm lửa ma dừng lại gần thứ bạn cần.', 'ghost'); return; }
+  if (L.kind === 'shift' && !state.found.includes(L.clues.length)) { const p = new THREE.Vector3(); WORLD.clock.getWorldPosition(p); p.y = 3.6; go(p); say('Có thứ trong phòng này đã ngừng đếm giờ.', 'ghost'); return; }
+  if (L.type === 'deduce') { // the clue that narrows it most, given those already pointed at
+    let left = LEVELS.worlds(L.N).filter(w => state.hinted.every(i => LEVELS.TEST[L.clues[i].k](L.clues[i], w))), best = -1, low = Infinity;
+    L.clues.forEach((c, i) => { if (state.hinted.includes(i)) return; const k = left.filter(w => LEVELS.TEST[c.k](c, w)).length; if (k < low) { low = k; best = i; } });
+    if (best < 0) say('Mọi manh mối đã được đánh dấu. Hãy đọc chúng cùng nhau.', 'ghost'); else { say(state.hinted.length ? `Đặt manh mối ${best + 1} cạnh những manh mối đã đánh dấu.` : `Hãy bắt đầu từ manh mối ${best + 1}.`, 'ghost'); state.hinted.push(best); }
+    toggleNote(true); drawNote(); return;
+  }
+  if (L.type === 'cipher') { const i = L.clues.findIndex((_, k) => !state.hinted.includes(k)); if (L.kind === 'shift') say('Lấy chữ đầu tiên trên dòng khắc, lùi từng bước trên bảng chữ cái, đúng bằng số giờ.' + (L.mirror ? ' Rồi mới soi gương.' : ''), 'ghost', 9); else if (i < 0) say('Mọi manh mối đã được đánh dấu. Hãy đọc chúng cùng nhau.', 'ghost'); else { state.hinted.push(i); say(`Đọc lại manh mối ${i + 1}: nó loại được nhiều khả năng.`, 'ghost'); } toggleNote(true); drawNote(); return; }
+  if (L.type === 'gears') { const i = L.kind === 'net' ? state.masks.findIndex((m, k) => m !== L.solved[k]) : state.need[0]; if (i >= 0 && i != null) { const v = new THREE.Vector3(); WORLD.tiles[i].g.getWorldPosition(v); v.y += 0.55; go(v); say('Đốm lửa ma dừng trên một chỗ còn sai.', 'ghost'); } return; }
+  state.pos = 0; showRitual(1.7); say('Những phiến đá đọc lại, chậm hơn.', 'ghost');
+}
+function appear() {
+  const s = state.stage++, r = LEVELS.makeRng(L.seed + s * 31), a = Math.PI / 4 + r.int(4) * Math.PI / 2, d = [4.5, 3.9, 3.2][s];
+  WORLD.figure.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); WORLD.figure.scale.setScalar(1.1); WORLD.figure.visible = true; state.stranger = true; sfx.sting(); events.push('stranger');
+  say(L.n === 3 || (s === 0 && L.n < 8) ? 'Kẻ Không Bóng đã vào phòng. Khi hắn đứng đó, nến cháy nhanh hơn. Tìm và bấm vào hắn để xua đi.' : ['Có ai đó vừa đứng vào phòng.', 'Hắn lại gần thêm.', 'Hắn đứng ngay sau ánh nến.'][s], 'ghost', 6);
+}
+function leave(faced) {
+  state.stranger = false; const f = WORLD.figure; if (faced) { sfx.face(); state.left = Math.min(state.total, state.left + state.total * tune.stranger_gift); $('why').textContent = 'Bạn nhìn thẳng vào hắn. Lửa đứng lại'; whyFor = 2.5; say(''); }
+  animate(0.7, k => { f.scale.set(1.1 * (1 - k), 1.1 + k * 0.9, 1.1 * (1 - k) + 0.001); }, () => { f.visible = false; });
+}
+function solve() {
+  if (state.phase !== 'play') return; state.phase = 'win'; const s = state.left / state.total;
+  state.score = !state.hints && s >= tune.star3_left ? 3 : s >= tune.star2_left ? 2 : 1;
+  save.stars[L.n] = Math.max(save.stars[L.n] || 0, state.score); if (L.n >= save.next) save.next = Math.min(LEVELS.TOTAL, L.n + 1); save.lost[L.n] = 0; keep(); events.push('solved');
+  state.gained = tale.bit; if (state.stranger) leave(false); toggleNote(false); act(); say(''); sfx.win(); drawNote();
+  const crime = L.type === 'deduce', w = crime && L.weapons[L.answer.weapon].id; let hitDone = false;
+  if (crime) { const a = L.answer; say(`${L.people[a.who].name}, tại ${L.places[a.place]}, bằng ${L.weapons[a.weapon].name}.`, '', 6); }
+  else if (L.meaning) say(`Ổ khóa bật mở. Lời giải là "${L.meaning}".`, '', 5);
+  animate(0.5, k => { view.flare = k; });
+  animate(crime ? 5.6 : 2.6, k => {
+    if (crime) { const q = (k - 0.1) / 0.72; WORLD.play.visible = q > 0 && q < 1; if (WORLD.play.visible) WORLD.shadowPlay(q, w); if (q > 0.5 && !hitDone) { hitDone = true; sfx.stab(); } }
+    const o = Math.max(0, (k - (crime ? 0.78 : 0.45)) / (crime ? 0.22 : 0.55)); view.door = o * o * (3 - 2 * o); view.flare = 1 - k * 0.6;
+  }, () => go('results'));
+}
+function loseRoom() {
+  state.phase = 'lost'; save.lost[L.n] = (save.lost[L.n] || 0) + 1; keep(); toggleNote(false); act(); say(''); sfx.out(); events.push('lost');
+  const f = WORLD.figure, a = WORLD.cam.yaw; f.visible = true; f.scale.setScalar(1.1); f.position.set(Math.sin(a) * 4.2, 0, Math.cos(a) * 4.2);
+  animate(2.4, k => { view.lightOn = Math.max(0, 1 - k * 5); const d = 4.2 + k * 1.6; f.position.set(Math.sin(a) * d, k * 1.5, Math.cos(a) * d); }, () => go('over'));
+}
+function introCard(on) { const o = $('over'); if (on) { o.className = 'on'; o.style.pointerEvents = 'none'; o.innerHTML = `<div class="card"><p class="small">${STORY.WINGS[L.wing].name}, phòng ${L.n} trên ${LEVELS.TOTAL}</p><h2>${tale.room}</h2><p>${tale.intro}</p></div>`; } else if (scene === 'play') { o.className = ''; o.style.pointerEvents = ''; } }
+
+// ---- Screens -------------------------------------------------------------------------------
+const screens = {
+  title() {
+    const has = save.next > 1, done = Object.keys(save.stars).length;
+    return ['clear', `<div class="card"><h1>Dinh Thự Nghìn Phòng</h1><p>Bạn là thám tử được mời tới một căn nhà không có lối ra. Mỗi phòng là một câu đố. Mỗi ngọn nến là quãng đời còn lại của bạn.</p>
+    <div class="row"><button class="main" data-go="next">${has ? `Vào phòng ${save.next}` : 'Bước vào'} (Enter)</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button></div>
+    <p class="small">Kéo chuột hoặc phím mũi tên: xoay phòng. Cuộn: phóng to. Bấm: xem xét.<br>H: gợi ý. N: sổ tay. Esc: tạm dừng.</p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
+  },
+  pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục (Esc)</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng (M)</button><button data-go="title">Về cửa chính</button></div></div>`]; },
+  over() { const skip = save.lost[L.n] >= tune.skip_after && L.n < LEVELS.TOTAL; return ['', `<div class="card"><h2>Nến đã tắt</h2><p>Trong bóng tối, có ai đó gọi đúng tên bạn.</p><p class="small">Câu đố của phòng ${L.n} vẫn như cũ. Những gì bạn đã suy luận ra vẫn còn đúng.</p><div class="row"><button class="main" data-go="retry">Thắp lại nến (Enter)</button>${skip ? '<button data-go="skip">Bỏ qua phòng này</button>' : ''}<button data-go="rooms">Chọn phòng</button></div></div>`]; },
+  results() {
+    const t = Math.ceil(state.left), end = L.n === 10 ? '<p>Chương mở đầu khép lại. Phía trước còn 990 cánh cửa.</p>' : '';
+    return ['', `<div class="card"><p class="small">Phòng ${L.n}: ${tale.room}</p><div class="stars">${stars(state.score)}</div><p>${tale.bit}</p>${end}<p class="small">Nến còn ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}. ${state.hints ? `Gợi ý đã dùng: ${state.hints}. ` : ''}${state.wrong ? `Sai: ${state.wrong} lần.` : 'Không sai lần nào.'}</p><div class="row"><button class="main" data-go="next">${L.n < LEVELS.TOTAL ? 'Mở cánh cửa kế tiếp' : 'Trở lại phòng 1'} (Enter)</button><button data-go="retry">Chơi lại</button><button data-go="rooms">Chọn phòng</button></div></div>`];
+  },
+  rooms() {
+    const from = roomTab * 100; let c = '';
+    for (let n = from + 1; n <= from + 100; n++) { const o = isOpen(n), ty = LEVELS.typeOf(n); c += `<button class="cell ${n % 10 ? '' : 'last'}" ${o ? `data-room="${n}"` : 'disabled'} title="${LEVELS.TYPE_NAMES[ty]}">${n} ${runeSvg(TYPE_RUNE[ty])}<div class="st">${stars(save.stars[n] || 0)}</div></button>`; }
+    return ['', `<div id="rooms"><div class="top"><h2>Nghìn cánh cửa</h2><div><button data-go="all">${save.all ? 'Khóa lại theo tiến độ' : 'Mở khóa mọi phòng'}</button> <button data-go="title">Quay ra (Esc)</button></div></div>
+    <div class="tabs">${STORY.WINGS.map((w, i) => `<button data-tab="${i}" class="${i === roomTab ? 'sel' : ''}">${w.name}</button>`).join('')}</div><div class="cells">${c}</div>
+    <p class="small">${Object.entries(LEVELS.TYPE_NAMES).map(([k, v]) => `${runeSvg(TYPE_RUNE[k])} ${v}`).join(' &nbsp; ')} &nbsp; Viền đỏ: phòng khép lại một vụ án.</p></div>`];
+  },
+};
+let current = 1, tags = [];
+function go(to) {
+  scene = to; const o = $('over'); o.style.pointerEvents = ''; $('hud').hidden = !(to === 'play' || to === 'pause'); $('tip').style.display = 'none';
+  if (screens[to]) { const [cls, html] = screens[to](); o.className = 'on ' + cls; o.innerHTML = html; } else o.className = '';
+  if (to === 'title' || to === 'rooms') backdrop();
+}
+function backdrop() { // the house behind the title
+  if (L && L.type === 'none') return; L = { n: 21, type: 'none', wing: 0, seed: 77 }; state = { ...(state || {}), n: 0, phase: 'idle', t: 0, left: 1, total: 1, stranger: false, score: 0 };
+  WORLD.build(L, STORY.WINGS[0]); WORLD.figure.visible = true; WORLD.figure.position.set(-1.1, 0, -1.3); WORLD.figure.scale.setScalar(1.35); Object.assign(view, { burn: 0.8, lightOn: 1, flare: 0, door: 0.35, shift: 0 }); Object.assign(WORLD.cam, { yaw: 0.35, pitch: 0.36, dist: 9, look: 1.5 }); fly.length = 0;
+}
+function enter(n) { current = n; reset(n); go('play'); introCard(true); }
+function choose(what) {
+  startAudio();
+  if (what === 'next') enter(scene === 'title' ? save.next : L.n < LEVELS.TOTAL ? L.n + 1 : 1);
+  else if (what === 'retry') enter(current); else if (what === 'resume') { go('play'); act(); }
+  else if (what === 'skip') { save.next = Math.max(save.next, L.n + 1); keep(); enter(L.n + 1); }
+  else if (what === 'mute') { setMuted(!muted); if (screens[scene]) go(scene); } else if (what === 'all') { save.all = !save.all; keep(); go('rooms'); }
+  else if (what === 'rooms') { roomTab = Math.floor(((state && state.n) || save.next) - 1 >= 0 ? (((state && state.n) || save.next) - 1) / 100 : 0); go('rooms'); } else go(what);
+}
+$('over').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sfx.click(); if (b.dataset.go) choose(b.dataset.go); else if (b.dataset.room) enter(+b.dataset.room); else if (b.dataset.tab) { roomTab = +b.dataset.tab; go('rooms'); } });
+$('bHint').onclick = e => { e.target.blur(); hint(); }; $('bNote').onclick = e => { e.target.blur(); toggleNote(); }; $('bPause').onclick = e => { e.target.blur(); if (state.phase === 'play') go('pause'); };
+
+const scenes = {
+  title: { update(dt) { view.t += dt; WORLD.cam.yaw = 0.35 + Math.sin(view.t * 0.12) * 0.25; if (pressed('Enter') || pressed('Space')) choose('next'); } },
+  rooms: { update(dt) { view.t += dt; if (pressed('Escape')) go('title'); } },
+  figures: { update() {} },
+  play: { update: play },
+  pause: { update() { if (pressed('Escape') || pressed('KeyP') || pressed('Enter')) choose('resume'); } },
+  over: { update(dt) { view.t += dt; if (pressed('Enter') || pressed('KeyR')) choose('retry'); } },
+  results: { update(dt) { view.t += dt; if (pressed('Enter')) choose('next'); } },
+};
+function play(dt) {
+  const s = state; s.t += dt; view.t += dt;
+  const C = WORLD.cam, turn = tune.key_turn * dt; if (down.has('ArrowLeft')) C.yaw -= turn; if (down.has('ArrowRight')) C.yaw += turn; if (down.has('ArrowUp')) C.pitch = Math.min(1.35, C.pitch + turn * 0.6); if (down.has('ArrowDown')) C.pitch = Math.max(0.22, C.pitch - turn * 0.6); s.yaw = C.yaw;
+  for (const a of fly.slice()) { a.t += dt; const k = Math.min(1, a.t / a.dur); a.run(k); if (k >= 1) { fly.splice(fly.indexOf(a), 1); if (a.done) a.done(); if (scene !== 'play') return; } }
+  if (sayFor > 0 && (sayFor -= dt) <= 0) say(''); if (whyFor > 0 && (whyFor -= dt) <= 0) $('why').textContent = '';
+  if (wispFor > 0) { wispFor -= dt; WORLD.wisp.position.y += Math.sin(view.t * 3) * 0.002; if (wispFor <= 0) WORLD.wisp.visible = false; }
+  WORLD.stones.forEach(q => { q.on = Math.max(0, q.on - dt * 2.2); });
+  const want = $('note').classList.contains('on') && wide() ? 205 : 0; view.shift += (want - view.shift) * Math.min(1, dt * 9);
+  if (s.phase === 'intro') { // the door slams, then one flame
+    const p = s.t - dt; if (p < 0.45 && s.t >= 0.45) sfx.slam(); if (p < 1.1 && s.t >= 1.1) sfx.light();
+    view.door = Math.max(0, 0.55 - Math.pow(Math.max(0, s.t - 0.2) / 0.27, 2) * 0.55); view.lightOn = Math.max(0, Math.min(1, (s.t - 1.1) / 0.7)); view.flare = Math.max(0, 0.7 - Math.abs(s.t - 1.7));
+    if (s.t >= 4.2 || pressed('Enter') || pressed('Space')) { s.phase = 'play'; view.door = 0; view.lightOn = 1; view.flare = 0; introCard(false); act(); drawNote(); if (L.type === 'search' && wide()) toggleNote(true); if (L.type === 'ritual') showRitual(1); events.push('start'); }
+    return;
+  }
+  if (s.phase === 'play') {
+    if (pressed('Escape') || pressed('KeyP')) { go('pause'); return; } if (pressed('KeyH')) hint(); if (pressed('KeyN')) toggleNote(); if (pressed('Enter') && L.type === 'cipher') pull();
+    if (s.phase !== 'play') return;
+    view.flare *= Math.exp(-dt * 3.5); s.left -= dt * (s.stranger ? tune.stranger_burn : 1); const f = Math.max(0, s.left / s.total); view.burn = f;
+    if (L.n >= 3 && s.stage < 3 && f < [0.7, 0.45, 0.22][s.stage]) appear();
+    if (s.show) { const q = s.show; if ((q.wait -= dt) <= 0) { q.i++; if (q.i >= L.seq.length) { s.show = null; drawHud(); } else { const i = L.seq[q.i]; WORLD.stones[i].on = 1; sfx.stone(L.runes[i]); q.wait = tune.ritual_beat * (1 - 0.35 * L.d) * q.slow; } } }
+    if ((beat -= dt) <= 0) { beat = 0.5 + f * 1.3; if (f < 0.6) sfx.heart(0.12 + 0.5 * (0.6 - f)); if (f < 0.2) sfx.tick(); }
+    if ((creakIn -= dt) <= 0) { creakIn = 8 + (Math.sin(s.t * 12.9) + 1) * 7; sfx.creak(); }
+    if (audio) { audio.low.frequency.value = 170 + (1 - f) * 520; audio.drone.gain.value = 0.13 + (1 - f) * 0.12; audio.wind.frequency.value = 380 + 160 * Math.sin(view.t * 0.4); }
+    if (s.left <= 0) loseRoom();
+  }
+}
+function drawFrame() {
+  if (scene === 'figures') { for (const t of tags) { const [x, y] = WORLD.toScreen(t.at); t.e.style.left = x + 'px'; t.e.style.top = y + 'px'; } WORLD.renderer.render(WORLD.scene, WORLD.camera); return; }
+  if (scene === 'play' && state.phase === 'play' && mouse && !touches.size && !CHEAP) { // what the pointer is over
+    const over = document.elementFromPoint(mouse[0], mouse[1]) === canvas, p = over ? WORLD.pick(mouse[0], mouse[1]) : null, tip = $('tip'); canvas.style.cursor = p ? 'pointer' : 'grab';
+    WORLD.halo.visible = !!p && p.type !== 'stranger'; if (p) { p.group.getWorldPosition(WORLD.halo.position); WORLD.halo.position.y += p.type === 'box' ? 0.9 : 0.3; }
+    const name = p && p.type === 'person' ? L.people[p.i].name : p && p.type === 'box' && !WORLD.boxes[p.i].isOpen ? 'Mở' : p && p.type === 'stone' ? LEVELS.RUNES[L.runes[p.i]] : ''; tip.style.display = name ? 'block' : 'none'; if (name) { tip.textContent = name; tip.style.left = mouse[0] + 'px'; tip.style.top = mouse[1] + 'px'; }
+  } else WORLD.halo.visible = false;
+  WORLD.frame(view, tune);
+  if (scene === 'play') {
+    const f = view.burn, t = Math.ceil(Math.max(0, state.left)); $('clock').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; $('time').classList.toggle('low', f < 0.22);
+    $('body').setAttribute('transform', `translate(0 ${78 - 52 * f - 0}) scale(1 ${Math.max(0.03, f)}) translate(0 -26)`); $('fl').setAttribute('transform', `translate(0 ${52 * (1 - f)})`);
+    $('vignette').style.background = `radial-gradient(ellipse at 50% 48%, transparent ${34 + 22 * f}%, rgba(2,4,7,${0.86 - 0.3 * f}) 100%)`;
+  } else $('vignette').style.background = 'none';
+}
+
+// ---- Loop: fixed step, frame time clamped ---------------------------------------------------
+function step() { if (pressed('KeyM')) { hit.delete('KeyM'); choose('mute'); } scenes[scene].update(STEP); hit.clear(); }
+let last, acc = 0;
+function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } drawFrame(); }
+function frame() { tick(); requestAnimationFrame(frame); }
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+window.game = {
+  get scene() { return scene; }, get state() { return state; }, get events() { return events; },
+  press(code) { hit.add(code); }, hold(code, on) { on ? down.add(code) : down.delete(code); },
+  step(n = 1, draw = true) { for (let i = 0; i < n; i++) step(); if (draw) drawFrame(); },
+};
+
+WORLD.init(canvas, CHEAP);
+if (params.get('scene') === 'figures') {
+  scene = 'figures'; state = {}; tags = WORLD.gallery().map(f => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = f.name; document.body.append(e); return { e, at: f.at }; });
+} else if (params.get('scene') === 'play') enter(Math.max(1, Math.min(LEVELS.TOTAL, Number(params.get('room')) || 1)));
+else { go('title'); if (params.get('scene') === 'rooms') choose('rooms'); }
+last = clock.now();
+if (params.get('manual') === '1') drawFrame(); else { requestAnimationFrame(frame); setInterval(timer, 50); }
+</script>
+</body>
+</html>

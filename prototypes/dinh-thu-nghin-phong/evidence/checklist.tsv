@@ -1,0 +1,26 @@
+L1	pass	evidence/room-1.png	phòng gothic thu nhỏ, nến hổ phách, bóng đổ, nền xanh đen
+L2	pass	evidence/stranger.png	Kẻ Không Bóng đứng góc phòng khi nến ngắn
+L3	pass	index.html:237	xác nhận theo nhóm, điền ba chỗ trống, ổ khóa chạm được
+L4	pass	evidence/room-1.png	3D, kéo xoay, cuộn phóng to
+F1	pass	evidence/levels-check.tsv	1000 dòng, tất cả solvable
+F2	pass	evidence/rooms.png	năm loại, năm biểu tượng
+F3	pass	evidence/stranger.png	nến, sương, bụi, bóng người; bóng đổ ở room-1.png
+F4	pass	index.html:203	sổ tay và buộc tội cả nhóm
+F5	pass	evidence/room-2-hint.png	đốm lửa ma chỉ chỗ cần nhìn
+F6	pass	evidence/rooms.png	1000 ô, sao, lưu localStorage
+F7	not_assessed	story.js:19	10 phòng viết tay có đủ; âm thanh chưa được nghe
+S1	pass	evidence/levels-check.tsv	1000 màn khác nhau
+S2	pass	evidence/rooms.png	năm loại xen kẽ
+S3	pass	evidence/shadow-play.png	buộc tội và tái hiện
+S4	pass	story.js:42	mảnh hồ sơ từng phòng, kết mỗi cánh
+M1	pass	index.html:389	cửa đóng, nến bật sáng
+M2	pass	evidence/room-1.png	vật lấp lánh; nhặt bằng chuột thật đã chạy
+M3	pass	evidence/play.png	ba câu hỏi trong sổ tay
+M4	pass	evidence/shadow-play.png	bóng đổ tái hiện, cửa mở sau đó
+M5	not_assessed	-	chỉ là nhãn (guessed), không phải nội dung
+C1	pass	levels.js:78	phòng 1-5 giới thiệu đủ năm loại
+C2	pass	config.js:9	hệ số thời gian 2.2 xuống 1.55 từ phòng 5
+C3	pass	evidence/lost.png	nến tắt, thắp lại cùng phòng
+C4	pass	index.html:236	sai mất 10% nến
+C5	pass	levels.js:164	3 lên 5 nghi phạm, đặc điểm thay tên, mã dài hơn
+C6	not_assessed	-	chỉ là nhãn (provisional), không phải nội dung

@@ -1,0 +1,147 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-28 06:42:54"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/room-1.png"
+    item: "Look: mô hình phòng gothic thu nhỏ, tương phản sáng tối mạnh; nền xanh đen, ánh nến hổ phách, đỏ thẫm chỉ dành cho án mạng, xanh lục nhạt cho điều siêu nhiên; có sương, bụi bay và bóng đổ động. Mọi hình đều được vẽ, không emoji, không hình tròn trơn. *(provisional)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/stranger.png"
+    item: "Signature: một bóng người không có chủ, mỗi lần nến ngắn đi lại đứng ở chỗ khác. *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "index.html:237"
+    item: "References: The Room (cơ quan, vật thể chạm được), Return of the Obra Dinn (xác nhận theo nhóm), The Case of the Golden Idol (điền chỗ trống). *(guessed)*"
+  - id: L4
+    result: pass
+    evidence: "evidence/room-1.png"
+    item: "View: 3D · Camera: xoay quanh phòng, phóng to được *(provisional)*"
+  - id: F1
+    result: pass
+    evidence: "evidence/levels-check.tsv"
+    item: "1000 màn cố định theo số, khó dần, mỗi màn được kiểm tra là giải được"
+  - id: F2
+    result: pass
+    evidence: "evidence/rooms.png"
+    item: "5 loại câu đố: suy luận ai/ở đâu/hung khí, tìm vật chứng trong phòng 3D, mật mã, xoay cơ quan, ghi nhớ nghi thức"
+  - id: F3
+    result: pass
+    evidence: "evidence/stranger.png"
+    item: "Phòng 3D bằng three.js với nến, sương, bóng đổ và bóng người di chuyển"
+  - id: F4
+    result: pass
+    evidence: "index.html:203"
+    item: "Sổ tay manh mối và xác nhận theo nhóm"
+  - id: F5
+    result: pass
+    evidence: "evidence/room-2-hint.png"
+    item: "Gợi ý chỉ nơi cần nhìn, không nói đáp án"
+  - id: F6
+    result: pass
+    evidence: "evidence/rooms.png"
+    item: "Màn hình chọn 1000 phòng, chấm sao, tự lưu tiến độ"
+  - id: F7
+    result: not_run
+    mark: not assessed
+    why: "10 phòng viết tay có đủ; âm thanh chưa được nghe"
+    evidence: "story.js:19"
+    item: "Chương mở đầu viết tay và âm thanh căng dần"
+  - id: S1
+    result: pass
+    evidence: "evidence/levels-check.tsv"
+    item: "1000 màn chơi · in the slice"
+  - id: S2
+    result: pass
+    evidence: "evidence/rooms.png"
+    item: "nhiều thể loại câu đố · in the slice"
+  - id: S3
+    result: pass
+    evidence: "evidence/shadow-play.png"
+    item: "phá án · in the slice"
+  - id: S4
+    result: pass
+    evidence: "story.js:42"
+    item: "cốt truyện · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "index.html:389"
+    item: "Cửa dinh thự đóng sập, một ngọn nến bật sáng."
+  - id: M2
+    result: pass
+    evidence: "evidence/room-1.png"
+    item: "Người chơi xoay phòng, thấy một vật lấp lánh, bấm vào thì vật chứng bay vào sổ tay."
+  - id: M3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Đủ ba vật chứng, sổ tay hỏi: ai, ở đâu, bằng gì?"
+  - id: M4
+    result: pass
+    evidence: "evidence/shadow-play.png"
+    item: "Điền đúng cả nhóm thì nến bùng lên, cảnh án mạng hiện lại bằng bóng đổ trên tường, và cánh cửa kế tiếp mở ra."
+  - id: M5
+    result: not_run
+    mark: not assessed
+    why: "chỉ là nhãn (guessed), không phải nội dung"
+    item: "*(guessed)*"
+  - id: C1
+    result: pass
+    evidence: "levels.js:78"
+    item: "Màn 1–4 dạy từng loại câu đố."
+  - id: C2
+    result: pass
+    evidence: "config.js:9"
+    item: "Từ khoảng màn 5 thời gian bắt đầu gắt thật."
+  - id: C3
+    result: pass
+    evidence: "evidence/lost.png"
+    item: "Nến tắt thì chơi lại màn đó."
+  - id: C4
+    result: pass
+    evidence: "index.html:236"
+    item: "Trả lời sai làm nến cháy ngắn đi."
+  - id: C5
+    result: pass
+    evidence: "levels.js:164"
+    item: "Về sau có thêm nghi phạm, manh mối gián tiếp và mật mã dài hơn."
+  - id: C6
+    result: not_run
+    mark: not assessed
+    why: "chỉ là nhãn (provisional), không phải nội dung"
+    item: "*(provisional)*"
+measures:
+  - id: step-time
+    value: 11.900
+    unit: ms
+    by: browser
+    detail: "mean 0.036 ms, slowest 11.900 ms, 424 steps"
