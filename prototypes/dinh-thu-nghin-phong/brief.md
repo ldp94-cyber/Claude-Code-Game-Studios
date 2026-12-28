@@ -15,6 +15,8 @@ After play: "Nhúng sẵn Three.js, dùng WebGL để dựng hình, JavaScript �
 
 After play: "/lam-game-3d" · "Nâng cấp Dinh Thự"
 
+After play: "Tiếng nhỏ, tối ưu lại menu cho ma mị, bắt mắt"
+
 **Pitch:** Bạn là thám tử bị nhốt trong dinh thự có 1000 căn phòng; mỗi phòng giấu một mảnh của chuỗi án mạng, và phải giải xong trước khi ngọn nến cuối cùng tắt. *(provisional)*
 
 **Genre:** Phá án + giải đố logic + thoát khỏi phòng kín
@@ -62,6 +64,8 @@ Màn 1–4 dạy từng loại câu đố. Từ khoảng màn 5 thời gian bắ
 - [x] Lưu tiến trình, xuất và nhập bằng mã; chơi tiếp hoặc chơi mới
 - [x] Điều khiển cảm ứng: nút từ 48 px, một ngón xoay hoặc kéo đồ, hai ngón phóng to
 - [x] Cài đặt đồ họa Thấp / Vừa / Cao, 30 hoặc 60 hình/giây, bảng đo
+- [x] Menu ma mị: chữ cháy như nến, sấm chớp, Kẻ Không Bóng lại gần, nghìn cánh cửa, bước vào phòng qua lỗ khóa
+- [x] Âm thanh to hơn, có tiếng vọng, nhạc hộp ở cửa chính, thanh âm lượng
 - [ ] Hình chân thực: phòng, sàn, tường, ghế, bàn, cây, sách, khung tranh đã dùng mẫu quét thật; nhân vật, vật chứng và đồ gỗ còn lại vẫn là hình dựng tạm
 - [ ] Chương mở đầu viết tay và âm thanh căng dần
 

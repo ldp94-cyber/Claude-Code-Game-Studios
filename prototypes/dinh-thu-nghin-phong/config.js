@@ -30,5 +30,8 @@ window.CONFIG = {
   heap_share: { value: 0.4, min: 0, max: 0.7, step: 0.05 },       // share of a search room's objects that fall in a heap
   ghost_push: { value: 4.2, min: 0, max: 9, step: 0.2 },          // how hard he throws things about when he appears
   jolt: { value: 1.5, min: 0, max: 5, step: 0.1 },                // how high things jump at a wrong answer
-  volume: { value: 0.5, min: 0, max: 1, step: 0.05 },
+  volume: { value: 0.95, min: 0, max: 1, step: 0.05 },             // the whole mix; the player's own slider multiplies it
+  loudness: { value: 1.6, min: 0.5, max: 6, step: 0.1 },          // push into the limiter: higher is louder and denser
+  echo: { value: 0.22, min: 0, max: 0.8, step: 0.02 },            // how much of the hall answers each sound
+  storm_every: { value: 11, min: 5, max: 40, step: 1 },           // seconds between lightning on the title
 };

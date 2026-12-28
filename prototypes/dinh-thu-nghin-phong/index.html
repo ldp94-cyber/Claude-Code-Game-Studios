@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dinh Thự Nghìn Phòng</title>
 <meta name="claude:search" content="Game giải đố phá án kinh dị 3D bằng three.js, tiếng Việt. Người chơi là thám tử trong dinh thự gothic có 1000 phòng: suy luận hung thủ, tìm vật chứng, mật mã, cơ quan, nghi thức. Ngọn nến là đồng hồ. 3D detective escape-room puzzle game.">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
   :root { --night: #070c12; --panel: #0e161ef2; --line: #6b5732; --amber: #ffc46b; --text: #f0e4c8; --dim: #b9ad93; --blood: #e0686a; --spirit: #86f5bd; }
   :root { --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); }
@@ -57,6 +58,50 @@
   .set { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; text-align: left; margin-top: 14px; } .set .pick button { font-size: 17px; } textarea { width: 100%; height: 84px; background: #0b1219; color: var(--text); border: 1px solid var(--line); font: 16px/1.4 monospace; padding: 8px; user-select: text; -webkit-user-select: text; touch-action: auto; }
   @media (pointer: coarse) { .grid td button { width: 48px; height: 48px; } .grid svg { width: 26px; height: 26px; } .grid tbody th { position: sticky; left: 0; background: #0c131a; z-index: 1; min-width: 74px; } .pick button { min-width: 48px; } .kbd { display: none; } .cells { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } }
   @media (max-height: 520px) { #tools button { font-size: 15px; } #where { max-width: 44vw; } #where b { font-size: 18px; line-height: 1.2; } #task { font-size: 15px; line-height: 1.35; } #note { width: calc(min(400px, 47vw) + var(--r)); font-size: 16px; } #wick { height: 56px; width: 23px; } #clock { font-size: 24px; } #say { bottom: 78px; font-size: 16px; padding: 8px 14px; } .card h1 { font-size: 34px; margin-bottom: 6px; } .card h2 { font-size: 26px; margin-bottom: 4px; } .card p { font-size: 16px; margin: 6px 0; } .card .small { font-size: 14px; } .row { margin-top: 12px; gap: 8px; } .stars svg { width: 34px; height: 34px; } }
+
+  /* ---- The house's own look: iron, candle, blood ---- */
+  html, body { font-family: 'Dinh Van', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif; font-size: 20px; line-height: 1.4; }
+  h1, h2, .way b, #where b, #note h2, .cell, #clock { font-family: 'Dinh Chu', 'Dinh Van', serif; font-weight: 600; }
+  button { background: linear-gradient(#1a1518, #0d0b10); border-color: #7a5f35; box-shadow: inset 0 0 0 3px #0b090d, inset 0 0 0 4px #7a5f3555; transition: box-shadow .2s, background .2s, color .2s; }
+  button:hover:enabled, button:focus-visible { background: linear-gradient(#2c1a14, #160d0c); color: #ffe7b8; box-shadow: inset 0 0 0 3px #0b090d, inset 0 0 0 4px #ffc46b88, 0 0 22px #ff9c3a55; }
+  button.main, .pick button.sel, .tabs .sel { background: linear-gradient(#7d2419, #3f0f0e); border-color: #e0a24d; color: #ffeccb; } button.main:hover:enabled, button.main:focus-visible { background: linear-gradient(#9c3120, #55150f); }
+  #over { background: radial-gradient(ellipse at 50% 42%, #14090bb8, #030407f2 78%); }
+  #over.clear { background: radial-gradient(ellipse at 0% 55%, #050307f5 0%, #070408c9 34%, #0a050800 66%); padding-left: calc(6vw + var(--l)); }
+  .card h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; color: #ffd48a; text-shadow: 0 0 26px #ff8a2a66; margin: 0; }
+  .card h2::after { content: ''; display: block; height: 14px; margin: 10px auto 14px; width: min(360px, 70%); background: radial-gradient(circle at 50% 50%, #c4392b 0 3px, transparent 4px), linear-gradient(90deg, transparent, #b98a45 30%, transparent 47%, transparent 53%, #b98a45 70%, transparent) center / 100% 1px no-repeat; }
+  /* the front door */
+  .gate { position: relative; } .gate h1 { position: relative; margin: 0; font-size: clamp(58px, min(9.4vw, 17vh), 128px); white-space: nowrap; line-height: .86; letter-spacing: -.005em; color: #ffcf82; }
+  .gate h1 span { display: block; } .gate h1 .ink { background: linear-gradient(#fff0c9 8%, #ffbe5c 42%, #b8431f 78%, #5a1410); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .1em .06em .12em 0; }
+  .gate h1 .ink + .ink { margin-top: -.12em; }
+  .gate h1 .glow { position: absolute; inset: 0; color: #ff9a3c; opacity: var(--f, .7); filter: blur(16px); padding-top: .1em; } .gate h1 .glow span + span { margin-top: .1em; }
+  .lure { margin: 4px 0 14px; font-size: 22px; font-style: normal; color: #d8c6a2; text-shadow: 0 1px 6px #000; }
+  .menu { display: grid; justify-items: start; } 
+  .way { position: relative; display: flex; align-items: baseline; gap: 14px; min-height: 50px; padding: 3px 26px 3px 40px; background: none; border: 0; box-shadow: none; text-align: left; color: #cdb78d; text-shadow: 0 1px 8px #000; }
+  .gate h1 u { font-family: 'Dinh Van', serif; text-decoration: none; } .way b { font-size: 31px; line-height: 1.35; white-space: nowrap; } .way em { font-style: normal; font-size: 18px; color: #b3a27f; }
+  .way::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: linear-gradient(90deg, #c4392b, #ffbe5c 30%, transparent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }
+  .way:hover:enabled, .way:focus-visible, .way.lit, .way:active { background: linear-gradient(90deg, #7d24193d, transparent 80%); box-shadow: none; color: #ffe3ae; } .way:hover::after, .way:focus-visible::after, .way.lit::after, .way:active::after { transform: none; }
+  .way i { position: absolute; left: 11px; top: 9px; width: 15px; height: 28px; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; background: radial-gradient(ellipse at 50% 78%, #fff8dc 0 22%, #ffc24f 48%, #e2571c 80%, transparent); box-shadow: 0 0 20px 6px #ff8a2a70; transform-origin: 50% 100%; opacity: 0; transform: scale(.3); transition: opacity .25s, transform .25s; }
+  .way:hover i, .way:focus-visible i, .way.lit i, .way:active i { opacity: 1; transform: none; animation: lick 1.3s infinite ease-in-out; } .menu:has(.way:hover) .way.lit:not(:hover) i, .menu:has(.way:focus-visible) .way.lit:not(:focus-visible) i { opacity: .25; }
+  @keyframes lick { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(.88, 1.1) skewX(-4deg); } 55% { transform: scale(1.05, .93) skewX(3deg); } 78% { transform: scale(.93, 1.06) skewX(-2deg); } }
+  .oath { position: fixed; right: calc(30px + var(--r)); bottom: calc(22px + var(--b)); margin: 0; font-size: 17px; color: #e6d6b2; text-align: right; padding: 6px 12px; background: radial-gradient(ellipse, #050307d9 30%, transparent 72%); }
+  .hush { position: fixed; right: calc(24px + var(--r)); top: calc(18px + var(--t)); width: 52px; height: 52px; padding: 12px; border-radius: 50%; } .hush svg { display: block; width: 100%; height: 100%; fill: none; stroke: #ffcf82; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fog { position: fixed; left: -30%; bottom: -26%; width: 160%; height: 62%; pointer-events: none; opacity: .5; background: radial-gradient(ellipse at 25% 60%, #6f93b84a, transparent 42%), radial-gradient(ellipse at 62% 70%, #86a5b83d, transparent 38%), radial-gradient(ellipse at 88% 55%, #5d7c9a40, transparent 34%); animation: creep 26s infinite alternate ease-in-out; } .fog + .fog { animation-duration: 41s; animation-direction: alternate-reverse; opacity: .35; }
+  @keyframes creep { from { transform: translateX(-9%) scale(1); } to { transform: translateX(11%) scale(1.12); } }
+  .gate, .oath, .hush { z-index: 1; } #over.rise .gate > *, #over.rise .menu > * { animation: rise .9s both ease-out; } #over.rise .menu > * { animation-delay: calc(.25s + var(--n) * .09s); } #over.rise .lure { animation-delay: .15s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  #iris { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; } #iris.on { display: block; } #iris path { fill: #020205; animation: peep 1.25s both cubic-bezier(.7, 0, .9, .5); }
+  @keyframes peep { from { transform: scale(.04); } 35% { transform: scale(.55); } 50% { transform: scale(.6); } to { transform: scale(14); } }
+  /* the hall of doors */
+  #rooms { background: linear-gradient(#120d10f2, #08080cf7); border-color: #7a5f35; box-shadow: inset 0 0 0 5px #0a080c, inset 0 0 0 6px #7a5f3555, 0 0 60px #000; } #rooms h2 { font-size: 40px; line-height: 1; color: #ffd48a; text-shadow: 0 0 26px #ff8a2a66; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; touch-action: pan-x pan-y; padding-bottom: 6px; } .tabs button { flex: none; font-size: 17px; }
+  .cells { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; } .cell { min-height: 104px; padding: 16px 4px 8px; font-size: 25px; line-height: 1.1; border-radius: 46px 46px 2px 2px; background: radial-gradient(ellipse at 50% 100%, #8a4a18 0, #3a1c12 45%, #150e10 85%); color: #ffdfa6; } .cell .rune { display: block; margin: 3px auto 2px; width: 22px; height: 22px; opacity: .75; }
+  .cell.done { background: radial-gradient(ellipse at 50% 70%, #d98a35 0, #73380f 45%, #1f120f 90%); } .cell.now { border-color: var(--spirit); box-shadow: inset 0 0 0 3px #0b090d, 0 0 18px #86f5bd77; } .cell.last { border-color: #c4392b; } .cell:disabled { background: #0c0b0f; border-color: #3a3230; color: #92866f; opacity: 1; box-shadow: none; } .cell:disabled .rune { opacity: .35; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; min-width: 180px; height: 48px; margin: 0; background: none; touch-action: pan-y; cursor: pointer; } input[type=range]::-webkit-slider-runnable-track { height: 6px; border: 1px solid #7a5f35; background: linear-gradient(90deg, #ffbe5c var(--v), #130f13 var(--v)); } input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 34px; margin-top: -21px; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; background: radial-gradient(ellipse at 50% 78%, #fff8dc 0 22%, #ffc24f 48%, #e2571c 85%); box-shadow: 0 0 16px 4px #ff8a2a80; } input[type=range]::-moz-range-track { height: 6px; background: linear-gradient(90deg, #ffbe5c var(--v), #130f13 var(--v)); } input[type=range]::-moz-range-thumb { width: 20px; height: 32px; border: 0; border-radius: 50%; background: #ffc24f; } input[type=range]:focus-visible { outline: 1px solid var(--amber); }
+  .how { text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin: 0; } .how dt { color: #ffcf82; font-weight: 600; } .how dd { margin: 0; }
+  .bar { height: 6px; border-color: #7a5f35; } .bar i { background: linear-gradient(90deg, #c4392b, #ffbe5c); box-shadow: 0 0 18px #ff8a2a; }
+  @media (max-height: 520px) { .gate h1 { font-size: 68px; } .gate h1 span { display: inline-block; padding-right: .22em !important; } .gate h1 .ink + .ink, .gate h1 .glow span + span { margin-top: 0; } .gate { max-width: none; } .lure { font-size: 18px; margin: 0 0 8px; } .way { min-height: 48px; } .way b { font-size: 26px; } .card h2 { font-size: 34px; } .card h2::after { margin: 5px auto 7px; } .oath { font-size: 15px; max-width: 40vw; } #rooms { padding: 14px 18px; } .cell { min-height: 92px; padding-top: 12px; } .set { grid-template-columns: auto 1fr auto 1fr; } .set .wide { grid-column: 2 / -1; } }
+  @media (max-aspect-ratio: 4/5) { #over.clear { align-items: flex-end; background: linear-gradient(#05030700 20%, #050307d9 55%, #050307f7); padding-bottom: calc(76px + var(--b)); } .oath { left: calc(24px + var(--l)); } }
+  @media (prefers-reduced-motion: reduce) { .way i, .fog, #iris path, #over.rise * { animation: none !important; } #iris { display: none !important; } }
 </style>
 </head>
 <body>
@@ -70,6 +115,7 @@
   <div id="tools"><button id="bHint">Gợi ý<span class="kbd"> (H)</span></button><button id="bNote">Sổ tay<span class="kbd"> (N)</span></button><button id="bPause">Dừng<span class="kbd"> (Esc)</span></button></div>
 </div>
 <div id="over"></div>
+<svg id="iris" viewBox="-50 -50 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M-99999 -99999H99999V99999H-99999ZM-5 1L-11 26H11L5 1A13 13 0 1 0 -5 1Z"/></svg>
 <script src="vendor/three.js"></script>
 <script src="vendor/cannon.js"></script>
 <script src="config.js"></script>
@@ -101,7 +147,7 @@ const TYPE_RUNE = { deduce: 0, search: 3, cipher: 7, gears: 1, ritual: 2 };
 
 // ---- Progress, kept between visits -------------------------------------------------------
 const TESTING = ['manual', 'seed', 'scene'].some(k => params.has(k)); // a check neither reads nor writes the player's progress
-const FRESH = () => ({ next: 1, stars: {}, lost: {}, all: false, muted: false, level: 'vua', fps: 60, meter: false });
+const FRESH = () => ({ next: 1, stars: {}, lost: {}, all: false, muted: false, vol: 100, level: 'vua', fps: 60, meter: false });
 let save = FRESH(), saveBad = false;
 const keep = () => { if (!TESTING) Save.set(save).then(() => { if (!Save.ok && !saveBad) { saveBad = true; say('Không lưu được tiến trình trên máy này. Hãy vào Cài đặt để xuất mã tiến trình.', 'bad', 9); } }); };
 async function loadSave() {
@@ -111,7 +157,7 @@ async function loadSave() {
 }
 function adopt(d) { // takes only what has the right shape
   const f = FRESH(), o = d && typeof d === 'object' ? d : {}; for (const k in f) if (typeof o[k] === typeof f[k] && o[k] !== null) f[k] = o[k];
-  f.next = Math.max(1, Math.min(LEVELS.TOTAL, Math.floor(f.next) || 1)); if (!['thap', 'vua', 'cao'].includes(f.level)) f.level = 'vua'; if (f.fps !== 30) f.fps = 60; save = f; muted = f.muted; if (audio) audio.out.gain.value = muted ? 0 : tune.volume;
+  f.next = Math.max(1, Math.min(LEVELS.TOTAL, Math.floor(f.next) || 1)); if (!['thap', 'vua', 'cao'].includes(f.level)) f.level = 'vua'; if (f.fps !== 30) f.fps = 60; f.vol = Math.max(0, Math.min(100, Math.round(f.vol) || 0)); save = f; muted = f.muted; loud();
 }
 const isOpen = n => save.all || n <= save.next;
 
@@ -119,7 +165,7 @@ const isOpen = n => save.all || n <= save.next;
 const down = new Set(), hit = new Set();
 const pressed = code => hit.has(code);
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'TEXTAREA') return;
+  if (e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.code !== 'Escape')) return;
   startAudio();
   if (e.target.tagName === 'BUTTON' && (e.code === 'Enter' || e.code === 'Space')) return; // the focused button takes it
   if (!e.repeat) { down.add(e.code); hit.add(e.code); }
@@ -145,7 +191,7 @@ canvas.addEventListener('pointerup', e => release(e, true)); canvas.addEventList
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 const zoom = k => { WORLD.cam.dist = Math.max(4.5, Math.min(17, WORLD.cam.dist * k)); };
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (scene === 'play') zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
-addEventListener('resize', () => WORLD.resize());
+addEventListener('resize', () => { WORLD.resize(); if (scene !== 'play' && L && L.type === 'none') view.shift = porchShift(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { keep(); if (audio) audio.ac.suspend(); if (scene === 'play' && state.phase === 'play' && !CHEAP) go('pause'); } else if (audio) audio.ac.resume();
 });
@@ -155,15 +201,23 @@ let audio = null, muted = false;
 function startAudio() {
   if (!audio) {
     const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)();
-    const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume; out.connect(ac.destination); audio = { ac, out };
+    // every sound -> bus (and the hall's echo) -> squeeze -> push -> limit -> soft edge -> the player's volume
+    const node = (k, set) => { const n = ac['create' + k](); for (const p in set) if (n[p] && n[p].setValueAtTime) n[p].value = set[p]; else n[p] = set[p]; return n; };
+    const out = ac.createGain(), squeeze = node('DynamicsCompressor', { threshold: -16, knee: 10, ratio: 2.5, attack: 0.005, release: 0.2 }), push = ac.createGain(), limit = node('DynamicsCompressor', { threshold: -6, knee: 4, ratio: 20, attack: 0.001, release: 0.09 }), master = ac.createGain();
+    const curve = new Float32Array(2049); for (let i = 0; i < 2049; i++) { const x = i / 1024 - 1, a = Math.abs(x); curve[i] = Math.sign(x) * (a < 0.7 ? a : 0.7 + 0.22 * Math.tanh((a - 0.7) / 0.22)); } const edge = node('WaveShaper', { curve });
+    out.connect(squeeze); squeeze.connect(push); push.connect(limit); limit.connect(edge); edge.connect(master); master.connect(ac.destination);
+    const hall = ac.createConvolver(), ir = ac.createBuffer(2, ac.sampleRate * 2.4, ac.sampleRate), hr = LEVELS.makeRng(31), send = ac.createGain(); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < d.length; i++) { const k = i / d.length; lp += ((hr() * 2 - 1) - lp) * (0.6 - 0.5 * k); d[i] = lp * Math.pow(1 - k, 3.2); } } hall.buffer = ir; send.connect(hall); hall.connect(squeeze); out.connect(send);
+    audio = { ac, out, push, send, master }; loud();
     const len = ac.sampleRate * 2, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), r = LEVELS.makeRng(9); for (let i = 0; i < len; i++) d[i] = r() * 2 - 1; audio.noise = b;
-    const f = audio.low = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180; const g = audio.drone = ac.createGain(); g.gain.value = 0.16; f.connect(g); g.connect(out);
+    const f = audio.low = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180; const g = audio.drone = ac.createGain(); g.gain.value = 0.075; f.connect(g); g.connect(out);
     for (const [hz, v] of [[41.2, 0.5], [41.9, 0.5], [61.7, 0.28], [87.3, 0.12]]) { const o = ac.createOscillator(), q = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz; q.gain.value = v; o.connect(q); q.connect(f); o.start(); }
     const w = ac.createBufferSource(), wf = ac.createBiquadFilter(), wg = ac.createGain(); w.buffer = b; w.loop = true; wf.type = 'bandpass'; wf.frequency.value = 420; wf.Q.value = 1.6; wg.gain.value = 0.05; w.connect(wf); wf.connect(wg); wg.connect(out); w.start(); audio.wind = wf;
+    const grit = node('WaveShaper', { curve: curve.map((_, i) => Math.tanh((i / 1024 - 1) * 9)) }), mid = node('BiquadFilter', { type: 'bandpass', frequency: 330, Q: 0.7 }), mg = ac.createGain(); mg.gain.value = 0.03; g.connect(grit); grit.connect(mid); mid.connect(mg); mg.connect(out); // a phone speaker has no bass: this carries the drone higher up
   }
   if (audio.ac.state === 'suspended') audio.ac.resume();
 }
-function setMuted(m) { muted = save.muted = m; keep(); if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
+function loud() { if (audio) { audio.master.gain.value = muted ? 0 : tune.volume * (save.vol / 100) ** 1.6; audio.push.gain.value = tune.loudness; audio.send.gain.value = tune.echo; } }
+function setMuted(m) { muted = save.muted = m; keep(); loud(); }
 addEventListener('tune', () => setMuted(muted));
 function tone(freq, dur, type = 'sine', vol = 0.3, at = 0, to = 0) {
   if (!audio || muted) return; const t = audio.ac.currentTime + at, o = audio.ac.createOscillator(), g = audio.ac.createGain();
@@ -184,7 +238,8 @@ const sfx = {
   sting() { for (const f of [932, 988, 1047, 1109]) tone(f, 1.5, 'sawtooth', 0.045, 0, f * 0.94); tone(46, 1.4, 'sine', 0.6, 0, 34); }, face() { tone(620, 0.9, 'sine', 0.16, 0, 150); hiss(0.8, 1500, 0.2, 0, 1, 250); },
   win() { [220, 277, 330, 440, 554].forEach((f, i) => tone(f, 1.9, 'triangle', 0.15, i * 0.1)); hiss(1.2, 700, 0.15, 0, 0.7, 2800); }, stab() { hiss(0.25, 420, 0.8); tone(60, 0.9, 'sine', 0.7, 0, 32); },
   knock(kind, v) { const k = Math.min(1, v / 5) ** 1.4 + 0.001; if (kind === 'glass') { tone(1900, 0.22, 'sine', 0.13 * k); tone(2870, 0.14, 'sine', 0.07 * k); } else if (kind === 'metal') { tone(720, 0.28, 'triangle', 0.14 * k); tone(1130, 0.2, 'sine', 0.09 * k); hiss(0.04, 3000, 0.2 * k); } else if (kind === 'wood') { tone(240, 0.09, 'triangle', 0.3 * k); hiss(0.05, 700, 0.4 * k); } else hiss(0.09, 260, 0.6 * k); },
-  heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); }, creak() { hiss(0.9, 260, 0.1, 0, 14, 420); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
+  thunder() { hiss(2.8, 110, 1.1, 0.35, 0.6, 50); hiss(0.5, 900, 0.22, 0.3, 0.5, 200); hiss(1.6, 260, 0.4, 0.5, 0.7, 80); }, breath() { hiss(0.45, 1300, 0.05, 0, 3, 700); }, box(f) { tone(f, 2.2, 'sine', 0.075); tone(f * 2.98, 0.7, 'sine', 0.022); tone(f * 5.1, 0.12, 'sine', 0.02); },
+  heart(v) { tone(58, 0.14, 'sine', v, 0, 42); tone(52, 0.16, 'sine', v * 0.75, 0.17, 38); tone(150, 0.09, 'triangle', v * 0.45, 0, 70); tone(135, 0.1, 'triangle', v * 0.34, 0.17, 62); }, creak() { hiss(0.9, 260, 0.1, 0, 14, 420); }, tick() { hiss(0.03, 3200, 0.2, 0, 4); },
 };
 
 // ---- The game ------------------------------------------------------------------------------
@@ -366,18 +421,20 @@ const screens = {
   fresh() { return ['', `<div class="card"><h2>Chơi mới từ phòng 1?</h2><p>Tiến trình hiện tại (phòng ${save.next}, ${Object.keys(save.stars).length} phòng đã giải) sẽ bị ghi đè.</p><p class="small">Muốn giữ lại, hãy vào Cài đặt và xuất mã tiến trình trước.</p><div class="row"><button data-go="wipe">Ghi đè, chơi mới</button><button class="main" data-go="title">Giữ tiến trình</button></div></div>`]; },
   settings() {
     const opt = (k, list) => `<div class="pick">${list.map(([v, t]) => `<button data-set="${k}:${v}" class="${String(save[k]) === String(v) ? 'sel' : ''}">${t}</button>`).join('')}</div>`;
-    return ['', `<div class="card"><h2>Cài đặt</h2><div class="set"><span>Đồ họa</span>${opt('level', Object.entries(LEVEL_NAMES))}<span>Hình mỗi giây</span>${opt('fps', [[30, '30'], [60, '60']])}<span>Bảng đo</span>${opt('meter', [[true, 'Hiện'], [false, 'Ẩn']])}<span>Âm thanh</span>${opt('muted', [[false, 'Bật'], [true, 'Tắt']])}</div>
+    return ['', `<div class="card"><h2>Cài đặt</h2><div class="set"><span>Đồ họa</span>${opt('level', Object.entries(LEVEL_NAMES))}<span>Hình mỗi giây</span>${opt('fps', [[30, '30'], [60, '60']])}<span>Bảng đo</span>${opt('meter', [[true, 'Hiện'], [false, 'Ẩn']])}<span>Âm thanh</span>${opt('muted', [[false, 'Bật'], [true, 'Tắt']])}<label for="vol">Âm lượng</label><input id="vol" class="wide" type="range" min="0" max="100" step="5" value="${save.vol}" style="--v:${save.vol}%"></div>
     <div class="row"><button data-go="export">Xuất tiến trình</button><button data-go="import">Nhập tiến trình</button><button class="main" data-go="back">Xong${K('Esc')}</button></div></div>`];
   },
   export() { return ['', `<div class="card"><h2>Xuất tiến trình</h2><p class="small">Chép mã này, rồi dán vào mục Nhập tiến trình trên máy khác.</p><textarea id="code" readonly>${code}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="copy">Chép mã</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
   import() { return ['', `<div class="card"><h2>Nhập tiến trình</h2><p class="small">Dán mã đã xuất. Tiến trình đang có trên máy này sẽ bị ghi đè.</p><textarea id="code" ${sure ? 'readonly' : ''}>${esc(typed)}</textarea><p class="small">${told}</p><div class="row"><button class="main" data-go="take">${sure ? 'Đúng, ghi đè' : 'Nhập'}</button><button data-go="settings">Quay lại${K('Esc')}</button></div></div>`]; },
+  help() { return ['', `<div class="card"><h2>Cách chơi</h2><dl class="how"><dt>Kéo nền</dt><dd>xoay căn phòng<span class="kbd"> (hoặc phím mũi tên)</span></dd><dt>Chụm hai ngón</dt><dd>lại gần, ra xa<span class="kbd"> (hoặc cuộn chuột)</span></dd><dt>Bấm</dt><dd>xem xét, mở rương và tủ, thu manh mối</dd><dt>Kéo đồ vật</dt><dd>cầm lên, dời đi, ném</dd><dt>Ngọn nến</dt><dd>là thời gian. Đoán sai và xin gợi ý đều làm nến ngắn đi.</dd><dt>Kẻ Không Bóng</dt><dd>bấm vào hắn để xua đi, nếu không nến cháy nhanh hơn</dd></dl><div class="row"><button class="main" data-go="back">Đã hiểu${K('Esc')}</button></div></div>`]; },
   title() {
-    const has = save.next > 1, done = Object.keys(save.stars).length;
-    return ['clear', `<div class="card"><h1>Dinh Thự Nghìn Phòng</h1><p>Bạn là thám tử được mời tới một căn nhà không có lối ra. Mỗi phòng là một câu đố. Mỗi ngọn nến là quãng đời còn lại của bạn.</p>
-    <div class="row"><button class="main" data-go="next">${has ? `Chơi tiếp: phòng ${save.next}` : 'Bước vào'}${K('Enter')}</button>${has ? '<button data-go="fresh">Chơi mới</button>' : ''}<button data-go="rooms">Chọn phòng</button><button data-go="settings">Cài đặt</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng${K('M')}</button></div>
-    <p class="small">Kéo nền<span class="kbd"> hoặc phím mũi tên</span>: xoay phòng. Chụm hai ngón<span class="kbd"> hoặc cuộn</span>: phóng to. Bấm: xem xét. Kéo một đồ vật: cầm lên, dời đi, ném.<span class="kbd"> H: gợi ý. N: sổ tay. Esc: tạm dừng.</span></p><p class="small">Dành cho người trưởng thành: án mạng, kinh dị tâm lý.${has ? ` Đã giải ${done} trên ${LEVELS.TOTAL} phòng.` : ''}</p></div>`];
+    const has = save.next > 1, done = Object.keys(save.stars).length, name = ['<u>D</u>inh Thự', 'Nghìn Phòng'] /* the gothic D reads as a V */, next = STORY.room(LEVELS.make(save.next, BASE)).room;
+    const way = (go, t, sub = '', cls = '') => `<button class="way ${cls}" data-go="${go}"><i></i><b>${t}</b>${sub ? `<em>${sub}</em>` : ''}</button>`;
+    const list = [has ? way('next', 'Chơi tiếp', `phòng ${save.next}: ${next}`, 'lit') : way('next', 'Bước vào', 'phòng 1: ' + next, 'lit'), has ? way('fresh', 'Chơi mới') : '', way('rooms', 'Nghìn cánh cửa', has ? `đã giải ${done} trên ${LEVELS.TOTAL}` : ''), way('help', 'Cách chơi'), way('settings', 'Cài đặt')].filter(Boolean);
+    return ['clear', `<div class="fog"></div><div class="fog"></div><div class="gate"><h1 aria-label="Dinh Thự Nghìn Phòng"><div class="glow" aria-hidden="true">${name.map(n => `<span>${n}</span>`).join('')}</div>${name.map(n => `<span class="ink" aria-hidden="true">${n}</span>`).join('')}</h1><p class="lure">Mỗi ngọn nến là quãng đời còn lại của bạn.</p><nav class="menu">${list.map((b, i) => b.replace('<button', `<button style="--n:${i}"`)).join('')}</nav></div>
+    <button class="hush" data-go="mute" aria-label="${muted ? 'Bật tiếng' : 'Tắt tiếng'}"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path d="${muted ? 'M17 9L22 15M22 9L17 15' : 'M16.5 9Q18.5 12 16.5 15M19 6.5Q22.5 12 19 17.5'}"/></svg></button><p class="oath">Dành cho người trưởng thành:<br>án mạng, kinh dị tâm lý</p>`];
   },
-  pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục${K('Esc')}</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="settings">Cài đặt</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng${K('M')}</button><button data-go="title">Về cửa chính</button></div></div>`]; },
+  pause() { return ['', `<div class="card"><h2>Tạm dừng</h2><p>Ngọn nến nín thở chờ bạn.</p><div class="row"><button class="main" data-go="resume">Tiếp tục${K('Esc')}</button><button data-go="retry">Chơi lại phòng</button><button data-go="rooms">Chọn phòng</button><button data-go="help">Cách chơi</button><button data-go="settings">Cài đặt</button><button data-go="mute">${muted ? 'Bật' : 'Tắt'} tiếng${K('M')}</button><button data-go="title">Về cửa chính</button></div></div>`]; },
   over() { const skip = save.lost[L.n] >= tune.skip_after && L.n < LEVELS.TOTAL; return ['', `<div class="card"><h2>Nến đã tắt</h2><p>Trong bóng tối, có ai đó gọi đúng tên bạn.</p><p class="small">Câu đố của phòng ${L.n} vẫn như cũ. Những gì bạn đã suy luận ra vẫn còn đúng.</p><div class="row"><button class="main" data-go="retry">Thắp lại nến${K('Enter')}</button>${skip ? '<button data-go="skip">Bỏ qua phòng này</button>' : ''}<button data-go="rooms">Chọn phòng</button></div></div>`]; },
   results() {
     const t = Math.ceil(state.left), end = L.n === 10 ? '<p>Chương mở đầu khép lại. Phía trước còn 990 cánh cửa.</p>' : '';
@@ -385,23 +442,34 @@ const screens = {
   },
   rooms() {
     const from = roomTab * 100; let c = '';
-    for (let n = from + 1; n <= from + 100; n++) { const o = isOpen(n), ty = LEVELS.typeOf(n); c += `<button class="cell ${n % 10 ? '' : 'last'}" ${o ? `data-room="${n}"` : 'disabled'} title="${LEVELS.TYPE_NAMES[ty]}">${n} ${runeSvg(TYPE_RUNE[ty])}<div class="st">${stars(save.stars[n] || 0)}</div></button>`; }
+    for (let n = from + 1; n <= from + 100; n++) { const o = isOpen(n), ty = LEVELS.typeOf(n); c += `<button class="cell ${n % 10 ? '' : 'last'} ${save.stars[n] ? 'done' : ''} ${n === save.next ? 'now' : ''}" ${o ? `data-room="${n}"` : 'disabled'} title="${LEVELS.TYPE_NAMES[ty]}">${n} ${runeSvg(TYPE_RUNE[ty])}<div class="st">${stars(save.stars[n] || 0)}</div></button>`; }
     return ['', `<div id="rooms"><div class="top"><h2>Nghìn cánh cửa</h2><div><button data-go="all">${save.all ? 'Khóa lại theo tiến độ' : 'Mở khóa mọi phòng'}</button> <button data-go="title">Quay ra${K('Esc')}</button></div></div>
     <div class="tabs">${STORY.WINGS.map((w, i) => `<button data-tab="${i}" class="${i === roomTab ? 'sel' : ''}">${w.name}</button>`).join('')}</div><div class="cells">${c}</div>
     <p class="small">${Object.entries(LEVELS.TYPE_NAMES).map(([k, v]) => `${runeSvg(TYPE_RUNE[k])} ${v}`).join(' &nbsp; ')} &nbsp; Viền đỏ: phòng khép lại một vụ án.</p></div>`];
   },
 };
+// A lullaby from a music box that is running down, for the front door only.
+const LULL = [0, 7, 12, 15, 14, 12, 7, 0, 8, 12, 15, 17, 15, 12, 7, 0, 5, 12, 14, 15, 12, 8, 7, 0, 7, 11, 14, 17, 14, 11, 0, 0]; let lullIn = 1, lullAt = 0, storm = 0;
+function porch(dt) { // the title: storm outside, and he is nearer after each flash
+  view.t += dt; WORLD.cam.yaw = 0.35 + Math.sin(view.t * 0.12) * 0.2;
+  if ((lullIn -= dt) <= 0) { const n = LULL[lullAt % 32]; lullIn = 0.52 + (lullAt % 32 > 27 ? 0.35 : 0) + 0.05 * Math.sin(lullAt * 1.7); lullAt++; if (n || lullAt % 8 === 1) sfx.box(220 * 2 ** (n / 12)); }
+  const every = tune.storm_every, p = storm % every; storm += dt; const q = storm % every, F = WORLD.figure; view.bolt = calm || q > 1 ? 0 : Math.max(0, 1 - Math.abs(q - 0.07) / 0.07, 0.8 * Math.exp(-(q - 0.24) * 6) * (q > 0.24));
+  if (q < p) sfx.thunder(); if (p < 0.16 && q >= 0.16 && !calm) { const [x, z, k] = [[-1.1, -1.3, 1.35], [0.2, 0.7, 1.35], [0, 0, 0], [-2.6, -2.9, 1.35]][Math.floor(storm / every) % 4]; F.visible = k > 0; F.position.set(x, 0, z); }
+}
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current = 1, tags = [];
+let scene0 = '';
 function go(to) {
   scene = to; const o = $('over'); o.style.pointerEvents = ''; $('hud').hidden = !(to === 'play' || to === 'pause'); $('tip').style.display = 'none';
-  if (screens[to]) { const [cls, html] = screens[to](); o.className = 'on ' + cls; o.innerHTML = html; } else o.className = '';
+  const from = scene0; scene0 = to; if (screens[to]) { const [cls, html] = screens[to](); o.className = 'on ' + cls + (from !== to && !TESTING ? ' rise' : ''); o.innerHTML = html; } else o.className = '';
   if (to === 'title' || to === 'rooms') backdrop(); $('over').scrollTop = 0;
 }
+const porchShift = () => (innerWidth > innerHeight ? -innerWidth * 0.17 : 0);
 function backdrop() { // the house behind the title
-  if (L && L.type === 'none') return; L = { n: 21, type: 'none', wing: 0, seed: 77 }; state = { ...(state || {}), n: 0, phase: 'idle', t: 0, left: 1, total: 1, stranger: false, score: 0 };
-  WORLD.build(L, STORY.WINGS[0]); WORLD.figure.visible = true; WORLD.figure.position.set(-1.1, 0, -1.3); WORLD.figure.scale.setScalar(1.35); Object.assign(view, { burn: 0.8, lightOn: 1, flare: 0, door: 0.35, shift: 0 }); Object.assign(WORLD.cam, { yaw: 0.35, pitch: 0.36, dist: 9, look: 1.5 }); fly.length = 0;
+  if (L && L.type === 'none') { view.shift = porchShift(); return; } L = { n: 21, type: 'none', wing: 0, seed: 77 }; state = { ...(state || {}), n: 0, phase: 'idle', t: 0, left: 1, total: 1, stranger: false, score: 0 };
+  WORLD.build(L, STORY.WINGS[0]); WORLD.figure.visible = true; WORLD.figure.position.set(-1.1, 0, -1.3); WORLD.figure.scale.setScalar(1.35); Object.assign(view, { burn: 0.8, lightOn: 1, flare: 0, door: 0.35, shift: porchShift(), bolt: 0 }); storm = 3; Object.assign(WORLD.cam, { yaw: 0.35, pitch: 0.36, dist: 9, look: 1.5 }); fly.length = 0;
 }
-function enter(n) { current = n; reset(n); go('play'); introCard(true); }
+function enter(n) { current = n; view.bolt = 0; if (!TESTING && !CHEAP) { const e = $('iris'); e.classList.remove('on'); void e.getBoundingClientRect(); e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1300); } reset(n); go('play'); introCard(true); }
 function setting(k, v) {
   save[k] = v === 'true' ? true : v === 'false' ? false : k === 'fps' ? +v : v; if (k === 'muted') setMuted(save.muted); else keep();
   WORLD.q.set(save.level, save.fps); WORLD.q.meter(save.meter); go('settings');
@@ -410,13 +478,14 @@ async function take() { // the second press overwrites; a bad code changes nothi
   if (!sure) { typed = $('code').value; if (!typed.trim()) { told = 'Chưa có mã nào trong ô.'; go('import'); return; } sure = true; told = 'Bạn chắc chứ? Bấm lần nữa để ghi đè tiến trình trên máy này.'; go('import'); return; }
   const had = JSON.parse(JSON.stringify(save)), ok = await Save.import(typed); sure = false;
   if (!ok) { told = 'Mã không đúng hoặc không lưu được. Tiến trình cũ vẫn còn nguyên.'; go('import'); return; }
-  adopt({ ...Save.data, level: had.level, fps: had.fps, meter: had.meter, muted: had.muted }); keep(); typed = ''; back = 'title'; told = ''; L = null; go('title');
+  adopt({ ...Save.data, level: had.level, fps: had.fps, meter: had.meter, muted: had.muted, vol: had.vol }); keep(); typed = ''; back = 'title'; told = ''; L = null; go('title');
 }
 function choose(what) {
   startAudio();
+  if (what === 'help') { if (scene === 'title' || scene === 'pause') back = scene; go('help'); return; }
   if (what === 'settings') { if (scene === 'title' || scene === 'pause') back = scene; sure = false; told = ''; go('settings'); return; }
   if (what === 'back') { go(back); return; } if (what === 'reload') { location.reload(); return; } if (what === 'plain') { open(); return; }
-  if (what === 'wipe') { const s = save; save = { ...FRESH(), level: s.level, fps: s.fps, meter: s.meter, muted: s.muted }; keep(); enter(1); return; }
+  if (what === 'wipe') { const s = save; save = { ...FRESH(), level: s.level, fps: s.fps, meter: s.meter, muted: s.muted, vol: s.vol }; keep(); enter(1); return; }
   if (what === 'export') { Save.set(save); code = Save.export(); told = ''; go('export'); return; }
   if (what === 'import') { typed = ''; sure = false; told = ''; go('import'); return; } if (what === 'take') { take(); return; }
   if (what === 'copy') { const t = $('code'); t.focus(); t.select(); const say2 = m => { told = m; go('export'); }; try { navigator.clipboard.writeText(code).then(() => say2('Đã chép mã.'), () => say2('Máy không cho chép tự động: nhấn giữ vào ô để chép.')); } catch (e) { say2('Máy không cho chép tự động: nhấn giữ vào ô để chép.'); } return; }
@@ -432,7 +501,8 @@ for (const [id, key] of [['bHint', 'KeyH'], ['bNote', 'KeyN'], ['bPause', 'Escap
 const leaveTo = to => ({ update(dt) { view.t += dt; if (pressed('Escape')) go(typeof to === 'function' ? to() : to); } });
 const scenes = {
   loading: { update() {} }, settings: leaveTo(() => back), export: leaveTo('settings'), import: leaveTo('settings'), fresh: leaveTo('title'),
-  title: { update(dt) { view.t += dt; WORLD.cam.yaw = 0.35 + Math.sin(view.t * 0.12) * 0.25; if (pressed('Enter') || pressed('Space')) choose('next'); } },
+  help: leaveTo(() => back),
+  title: { update(dt) { porch(dt); if (pressed('Enter') || pressed('Space')) choose('next'); } },
   rooms: { update(dt) { view.t += dt; if (pressed('Escape')) go('title'); } },
   figures: { update() {} },
   play: { update: play },
@@ -464,7 +534,7 @@ function play(dt) {
     if (s.show) { const q = s.show; if ((q.wait -= dt) <= 0) { q.i++; if (q.i >= L.seq.length) { s.show = null; drawHud(); } else { const i = L.seq[q.i]; WORLD.stones[i].on = 1; sfx.stone(L.runes[i]); q.wait = tune.ritual_beat * (1 - 0.35 * L.d) * q.slow; } } }
     if ((beat -= dt) <= 0) { beat = 0.5 + f * 1.3; if (f < 0.6) sfx.heart(0.12 + 0.5 * (0.6 - f)); if (f < 0.2) sfx.tick(); }
     if ((creakIn -= dt) <= 0) { creakIn = 8 + (Math.sin(s.t * 12.9) + 1) * 7; sfx.creak(); }
-    if (audio) { audio.low.frequency.value = 170 + (1 - f) * 520; audio.drone.gain.value = 0.13 + (1 - f) * 0.12; audio.wind.frequency.value = 380 + 160 * Math.sin(view.t * 0.4); }
+    if (audio) { audio.low.frequency.value = 170 + (1 - f) * 520; audio.drone.gain.value = 0.06 + (1 - f) * 0.08; audio.wind.frequency.value = 380 + 160 * Math.sin(view.t * 0.4); }
     if (s.left <= 0) loseRoom();
   }
 }
@@ -477,6 +547,7 @@ function drawFrame() {
     const name = p && p.type === 'person' ? L.people[p.i].name : p && p.type === 'box' && !WORLD.boxes[p.i].isOpen ? 'Mở' : p && p.type === 'stone' ? LEVELS.RUNES[L.runes[p.i]] : ''; tip.style.display = name ? 'block' : 'none'; if (name) { tip.textContent = name; tip.style.left = mouse[0] + 'px'; tip.style.top = mouse[1] + 'px'; }
   } else WORLD.halo.visible = false;
   WORLD.frame(view, tune);
+  if (scene === 'title') $('over').style.setProperty('--f', (0.62 + 0.14 * Math.sin(view.t * 11) + 0.1 * Math.sin(view.t * 23.7) + (view.bolt || 0) * 0.3).toFixed(2));
   if (scene === 'play') {
     const f = view.burn, t = Math.ceil(Math.max(0, state.left)); $('clock').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; $('time').classList.toggle('low', f < 0.22);
     $('body').setAttribute('transform', `translate(0 ${78 - 52 * f - 0}) scale(1 ${Math.max(0.03, f)}) translate(0 -26)`); $('fl').setAttribute('transform', `translate(0 ${52 * (1 - f)})`);
@@ -484,8 +555,20 @@ function drawFrame() {
   } else $('vignette').style.background = 'none';
 }
 
+// ---- Menus: a breath when the light moves, arrows to walk the list, a flame for the volume -----
+let lastWay = null;
+function touchWay(e) { const b = e.target.closest && e.target.closest('button'); if (b && b !== lastWay && scene !== 'play') sfx.breath(); lastWay = b; }
+$('over').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') touchWay(e); }); $('over').addEventListener('focusin', touchWay);
+addEventListener('pointerdown', () => startAudio(), { capture: true });
+$('over').addEventListener('input', e => { if (e.target.id !== 'vol') return; save.vol = +e.target.value; e.target.style.setProperty('--v', save.vol + '%'); loud(); });
+$('over').addEventListener('change', e => { if (e.target.id === 'vol') { keep(); sfx.box(440); } });
+function walk() {
+  const d = hit.has('ArrowDown') ? 1 : hit.has('ArrowUp') ? -1 : 0; if (!d || !screens[scene]) return;
+  const all = [...$('over').querySelectorAll('button:enabled')], i = all.indexOf(document.activeElement); if (all.length) all[i < 0 ? (d > 0 ? 0 : all.length - 1) : (i + d + all.length) % all.length].focus();
+}
+
 // ---- Loop: fixed step, frame time clamped ---------------------------------------------------
-function step() { if (pressed('KeyM')) { hit.delete('KeyM'); choose('mute'); } scenes[scene].update(STEP); hit.clear(); }
+function step() { walk(); if (pressed('KeyM')) { hit.delete('KeyM'); choose('mute'); } scenes[scene].update(STEP); hit.clear(); }
 let last, acc = 0;
 function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } if (WORLD.q.due(performance.now())) drawFrame(); }
 function frame() { tick(); requestAnimationFrame(frame); }

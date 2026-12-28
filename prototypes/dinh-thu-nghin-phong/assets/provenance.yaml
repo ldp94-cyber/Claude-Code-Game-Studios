@@ -129,3 +129,9 @@
   tool: "drawn as SVG by the assistant, rendered to PNG"
   date: 2026-12-28
   ships: true
+- path: assets/fonts.css
+  origin: licensed
+  source: {product: "Grenze Gotisch and Grenze (Omnibus-Type)", version: "6.0.1", url: "https://github.com/Omnibus-Type/Grenze-Gotisch", through: "npm @fontsource/grenze-gotisch, @fontsource/grenze"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-28
+  ships: true
