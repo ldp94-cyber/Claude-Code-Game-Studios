@@ -1,0 +1,1148 @@
+{
+ "textures": {
+  "cloth_n": {
+   "file": "cloth_n.webp",
+   "source": "Poly Haven: denim_fabric_03"
+  },
+  "dirt": {
+   "file": "dirt.webp",
+   "source": "Poly Haven: dry_ground_rocks"
+  },
+  "dirt_n": {
+   "file": "dirt_n.webp",
+   "source": "Poly Haven: dry_ground_rocks"
+  },
+  "grass": {
+   "file": "grass.webp",
+   "source": "Poly Haven: withered_grass"
+  },
+  "namaqualand_boulder_02": {
+   "file": "namaqualand_boulder_02.webp",
+   "source": "Poly Haven: namaqualand_boulder_02"
+  },
+  "namaqualand_boulder_02_n": {
+   "file": "namaqualand_boulder_02_n.webp",
+   "source": "Poly Haven: namaqualand_boulder_02"
+  },
+  "namaqualand_cliff_01": {
+   "file": "namaqualand_cliff_01.webp",
+   "source": "Poly Haven: namaqualand_cliff_01"
+  },
+  "namaqualand_cliff_01_n": {
+   "file": "namaqualand_cliff_01_n.webp",
+   "source": "Poly Haven: namaqualand_cliff_01"
+  },
+  "namaqualand_cliff_02": {
+   "file": "namaqualand_cliff_02.webp",
+   "source": "Poly Haven: namaqualand_cliff_02"
+  },
+  "namaqualand_cliff_02_n": {
+   "file": "namaqualand_cliff_02_n.webp",
+   "source": "Poly Haven: namaqualand_cliff_02"
+  },
+  "plants": {
+   "file": "plants.webp",
+   "source": "Poly Haven: island_tree_02, jacaranda_tree, searsia_burchellii, searsia_lucida, wild_rooibos_bush, grass_medium_02"
+  },
+  "plants_sun": {
+   "file": "plants_sun.webp",
+   "source": "Poly Haven: island_tree_02, jacaranda_tree, searsia_burchellii, searsia_lucida, wild_rooibos_bush, grass_medium_02"
+  },
+  "road": {
+   "file": "road.webp",
+   "source": "Poly Haven: asphalt_02"
+  },
+  "road_n": {
+   "file": "road_n.webp",
+   "source": "Poly Haven: asphalt_02"
+  },
+  "rock": {
+   "file": "rock.webp",
+   "source": "Poly Haven: cliff_side"
+  },
+  "rock_face_01": {
+   "file": "rock_face_01.webp",
+   "source": "Poly Haven: rock_face_01"
+  },
+  "rock_face_01_n": {
+   "file": "rock_face_01_n.webp",
+   "source": "Poly Haven: rock_face_01"
+  },
+  "rock_n": {
+   "file": "rock_n.webp",
+   "source": "Poly Haven: cliff_side"
+  },
+  "sky": {
+   "file": "sky.jpg",
+   "source": "Poly Haven: table_mountain_2_puresky"
+  },
+  "water_n": {
+   "file": "water_n.webp",
+   "source": "made by script"
+  },
+  "wrinkle_n": {
+   "file": "wrinkle_n.webp",
+   "source": "made by script"
+  }
+ },
+ "geo": {
+  "namaqualand_boulder_02": {
+   "file": "namaqualand_boulder_02.bin",
+   "P": [
+    "f4",
+    0,
+    2781
+   ],
+   "N": [
+    "i1",
+    11124,
+    3708
+   ],
+   "U": [
+    "f4",
+    14832,
+    1854
+   ],
+   "I": [
+    "u2",
+    22248,
+    2697
+   ]
+  },
+  "namaqualand_boulder_02_low": {
+   "file": "namaqualand_boulder_02_low.bin",
+   "P": [
+    "f4",
+    0,
+    594
+   ],
+   "N": [
+    "i1",
+    2376,
+    792
+   ],
+   "U": [
+    "f4",
+    3168,
+    396
+   ],
+   "I": [
+    "u2",
+    4752,
+    324
+   ]
+  },
+  "namaqualand_boulder_05": {
+   "file": "namaqualand_boulder_05.bin",
+   "P": [
+    "f4",
+    0,
+    1197
+   ],
+   "N": [
+    "i1",
+    4788,
+    1596
+   ],
+   "U": [
+    "f4",
+    6384,
+    798
+   ],
+   "I": [
+    "u2",
+    9576,
+    1500
+   ]
+  },
+  "namaqualand_boulder_05_low": {
+   "file": "namaqualand_boulder_05_low.bin",
+   "P": [
+    "f4",
+    0,
+    357
+   ],
+   "N": [
+    "i1",
+    1428,
+    476
+   ],
+   "U": [
+    "f4",
+    1904,
+    238
+   ],
+   "I": [
+    "u2",
+    2856,
+    330
+   ]
+  },
+  "namaqualand_cliff_01": {
+   "file": "namaqualand_cliff_01.bin",
+   "P": [
+    "f4",
+    0,
+    4692
+   ],
+   "N": [
+    "i1",
+    18768,
+    6256
+   ],
+   "U": [
+    "f4",
+    25024,
+    3128
+   ],
+   "I": [
+    "u2",
+    37536,
+    6000
+   ]
+  },
+  "namaqualand_cliff_01_low": {
+   "file": "namaqualand_cliff_01_low.bin",
+   "P": [
+    "f4",
+    0,
+    960
+   ],
+   "N": [
+    "i1",
+    3840,
+    1280
+   ],
+   "U": [
+    "f4",
+    5120,
+    640
+   ],
+   "I": [
+    "u2",
+    7680,
+    780
+   ]
+  },
+  "namaqualand_cliff_02": {
+   "file": "namaqualand_cliff_02.bin",
+   "P": [
+    "f4",
+    0,
+    6828
+   ],
+   "N": [
+    "i1",
+    27312,
+    9104
+   ],
+   "U": [
+    "f4",
+    36416,
+    4552
+   ],
+   "I": [
+    "u2",
+    54624,
+    7200
+   ]
+  },
+  "namaqualand_cliff_02_low": {
+   "file": "namaqualand_cliff_02_low.bin",
+   "P": [
+    "f4",
+    0,
+    1338
+   ],
+   "N": [
+    "i1",
+    5352,
+    1784
+   ],
+   "U": [
+    "f4",
+    7136,
+    892
+   ],
+   "I": [
+    "u2",
+    10704,
+    777
+   ]
+  },
+  "rock_face_01": {
+   "file": "rock_face_01.bin",
+   "P": [
+    "f4",
+    0,
+    3306
+   ],
+   "N": [
+    "i1",
+    13224,
+    4408
+   ],
+   "U": [
+    "f4",
+    17632,
+    2204
+   ],
+   "I": [
+    "u2",
+    26448,
+    4794
+   ]
+  },
+  "rock_face_01_low": {
+   "file": "rock_face_01_low.bin",
+   "P": [
+    "f4",
+    0,
+    717
+   ],
+   "N": [
+    "i1",
+    2868,
+    956
+   ],
+   "U": [
+    "f4",
+    3824,
+    478
+   ],
+   "I": [
+    "u2",
+    5736,
+    777
+   ]
+  },
+  "car_chrome": {
+   "file": "car_chrome.bin",
+   "P": [
+    "f4",
+    0,
+    2688
+   ],
+   "N": [
+    "i1",
+    10752,
+    3584
+   ],
+   "I": [
+    "u2",
+    14336,
+    2016
+   ]
+  },
+  "car_glass": {
+   "file": "car_glass.bin",
+   "P": [
+    "f4",
+    0,
+    72
+   ],
+   "N": [
+    "i1",
+    288,
+    96
+   ],
+   "I": [
+    "u2",
+    384,
+    36
+   ]
+  },
+  "car_head": {
+   "file": "car_head.bin",
+   "P": [
+    "f4",
+    0,
+    864
+   ],
+   "N": [
+    "i1",
+    3456,
+    1152
+   ],
+   "I": [
+    "u2",
+    4608,
+    648
+   ]
+  },
+  "car_paint": {
+   "file": "car_paint.bin",
+   "P": [
+    "f4",
+    0,
+    5325
+   ],
+   "N": [
+    "i1",
+    21300,
+    7100
+   ],
+   "I": [
+    "u2",
+    28400,
+    5580
+   ]
+  },
+  "car_plate": {
+   "file": "car_plate.bin",
+   "P": [
+    "f4",
+    0,
+    480
+   ],
+   "N": [
+    "i1",
+    1920,
+    640
+   ],
+   "I": [
+    "u2",
+    2560,
+    324
+   ]
+  },
+  "car_tail": {
+   "file": "car_tail.bin",
+   "P": [
+    "f4",
+    0,
+    864
+   ],
+   "N": [
+    "i1",
+    3456,
+    1152
+   ],
+   "I": [
+    "u2",
+    4608,
+    648
+   ]
+  },
+  "car_trim": {
+   "file": "car_trim.bin",
+   "P": [
+    "f4",
+    0,
+    2592
+   ],
+   "N": [
+    "i1",
+    10368,
+    3456
+   ],
+   "I": [
+    "u2",
+    13824,
+    1944
+   ]
+  },
+  "car_tyre": {
+   "file": "car_tyre.bin",
+   "P": [
+    "f4",
+    0,
+    3168
+   ],
+   "N": [
+    "i1",
+    12672,
+    4224
+   ],
+   "I": [
+    "u2",
+    16896,
+    3120
+   ]
+  },
+  "person": {
+   "file": "person.bin",
+   "P": [
+    "f4",
+    0,
+    58134
+   ],
+   "N": [
+    "i1",
+    232536,
+    77512
+   ],
+   "U": [
+    "f4",
+    310048,
+    38756
+   ],
+   "SI": [
+    "u1",
+    465072,
+    77512
+   ],
+   "SW": [
+    "u1",
+    542584,
+    77512
+   ],
+   "IX": [
+    "u2",
+    620096,
+    113802
+   ]
+  }
+ },
+ "models": {
+  "namaqualand_boulder_02": {
+   "parts": [
+    {
+     "geo": "namaqualand_boulder_02",
+     "map": "namaqualand_boulder_02",
+     "normalMap": "namaqualand_boulder_02_n",
+     "roughness": 0.92
+    }
+   ],
+   "low": [
+    {
+     "geo": "namaqualand_boulder_02_low",
+     "map": "namaqualand_boulder_02",
+     "normalMap": "namaqualand_boulder_02_n",
+     "roughness": 0.92
+    }
+   ],
+   "size": [
+    2.5199999809265137,
+    0.8399999737739563,
+    1.2100000381469727
+   ],
+   "source": "Poly Haven: namaqualand_boulder_02"
+  },
+  "namaqualand_boulder_05": {
+   "parts": [
+    {
+     "geo": "namaqualand_boulder_05",
+     "map": "rock",
+     "normalMap": "rock_n",
+     "roughness": 0.92
+    }
+   ],
+   "low": [
+    {
+     "geo": "namaqualand_boulder_05_low",
+     "map": "rock",
+     "normalMap": "rock_n",
+     "roughness": 0.92
+    }
+   ],
+   "size": [
+    1.350000023841858,
+    0.5299999713897705,
+    0.7300000190734863
+   ],
+   "source": "Poly Haven: namaqualand_boulder_05"
+  },
+  "namaqualand_cliff_01": {
+   "parts": [
+    {
+     "geo": "namaqualand_cliff_01",
+     "map": "namaqualand_cliff_01",
+     "normalMap": "namaqualand_cliff_01_n",
+     "roughness": 0.92
+    }
+   ],
+   "low": [
+    {
+     "geo": "namaqualand_cliff_01_low",
+     "map": "namaqualand_cliff_01",
+     "normalMap": "namaqualand_cliff_01_n",
+     "roughness": 0.92
+    }
+   ],
+   "size": [
+    8.270000457763672,
+    4.949999809265137,
+    4.389999866485596
+   ],
+   "source": "Poly Haven: namaqualand_cliff_01"
+  },
+  "namaqualand_cliff_02": {
+   "parts": [
+    {
+     "geo": "namaqualand_cliff_02",
+     "map": "namaqualand_cliff_02",
+     "normalMap": "namaqualand_cliff_02_n",
+     "roughness": 0.92
+    }
+   ],
+   "low": [
+    {
+     "geo": "namaqualand_cliff_02_low",
+     "map": "namaqualand_cliff_02",
+     "normalMap": "namaqualand_cliff_02_n",
+     "roughness": 0.92
+    }
+   ],
+   "size": [
+    20.18000030517578,
+    7.199999809265137,
+    6.590000152587891
+   ],
+   "source": "Poly Haven: namaqualand_cliff_02"
+  },
+  "rock_face_01": {
+   "parts": [
+    {
+     "geo": "rock_face_01",
+     "map": "rock_face_01",
+     "normalMap": "rock_face_01_n",
+     "roughness": 0.92
+    }
+   ],
+   "low": [
+    {
+     "geo": "rock_face_01_low",
+     "map": "rock_face_01",
+     "normalMap": "rock_face_01_n",
+     "roughness": 0.92
+    }
+   ],
+   "size": [
+    4.949999809265137,
+    3.569999933242798,
+    3.8299999237060547
+   ],
+   "source": "Poly Haven: rock_face_01"
+  },
+  "car": {
+   "parts": [
+    {
+     "name": "chrome",
+     "geo": "car_chrome",
+     "color": "#b8bcc0",
+     "roughness": 0.25,
+     "metalness": 0.95
+    },
+    {
+     "name": "glass",
+     "geo": "car_glass",
+     "color": "#0c1418",
+     "roughness": 0.06,
+     "metalness": 0.2
+    },
+    {
+     "name": "head",
+     "geo": "car_head",
+     "color": "#fff3d8",
+     "roughness": 0.15,
+     "emissive": "#ffe2a8",
+     "emissiveIntensity": 1.6
+    },
+    {
+     "name": "paint",
+     "geo": "car_paint",
+     "color": "#8d9299",
+     "roughness": 0.34,
+     "metalness": 0.25
+    },
+    {
+     "name": "plate",
+     "geo": "car_plate",
+     "color": "#d8d4c6",
+     "roughness": 0.6
+    },
+    {
+     "name": "tail",
+     "geo": "car_tail",
+     "color": "#6a0d0a",
+     "roughness": 0.3,
+     "emissive": "#9a1008",
+     "emissiveIntensity": 0.5
+    },
+    {
+     "name": "trim",
+     "geo": "car_trim",
+     "color": "#17181a",
+     "roughness": 0.7
+    },
+    {
+     "name": "tyre",
+     "geo": "car_tyre",
+     "color": "#121213",
+     "roughness": 0.9
+    }
+   ],
+   "size": [
+    2.059999942779541,
+    1.5099999904632568,
+    4.880000114440918
+   ],
+   "source": "made by script",
+   "note": "simple shape: fine passing by, weak close up"
+  }
+ },
+ "plants": {
+  "plants": {
+   "treeA": {
+    "uv": [
+     0.0009765625,
+     0.56298828125,
+     0.435546875,
+     0.43603515625
+    ],
+    "size": [
+     4.292,
+     4.292
+    ]
+   },
+   "treeB": {
+    "uv": [
+     0.4384765625,
+     0.56298828125,
+     0.435546875,
+     0.43603515625
+    ],
+    "size": [
+     4.353,
+     4.353
+    ]
+   },
+   "treeC": {
+    "uv": [
+     0.0009765625,
+     0.12548828125,
+     0.435546875,
+     0.43603515625
+    ],
+    "size": [
+     24.402,
+     24.402
+    ]
+   },
+   "bushA": {
+    "uv": [
+     0.4384765625,
+     0.37548828125,
+     0.248046875,
+     0.18603515625
+    ],
+    "size": [
+     4.405,
+     3.304
+    ]
+   },
+   "bushB": {
+    "uv": [
+     0.6884765625,
+     0.37548828125,
+     0.248046875,
+     0.18603515625
+    ],
+    "size": [
+     3.647,
+     2.735
+    ]
+   },
+   "bushC": {
+    "uv": [
+     0.4384765625,
+     0.12548828125,
+     0.185546875,
+     0.24853515625
+    ],
+    "size": [
+     1.842,
+     2.456
+    ]
+   },
+   "bushD": {
+    "uv": [
+     0.6259765625,
+     0.12548828125,
+     0.185546875,
+     0.24853515625
+    ],
+    "size": [
+     1.285,
+     1.713
+    ]
+   },
+   "rooi": {
+    "uv": [
+     0.8134765625,
+     0.21923828125,
+     0.185546875,
+     0.15478515625
+    ],
+    "size": [
+     0.711,
+     0.592
+    ]
+   },
+   "grassA": {
+    "uv": [
+     0.0009765625,
+     0.00048828125,
+     0.248046875,
+     0.12353515625
+    ],
+    "size": [
+     1.346,
+     0.673
+    ]
+   },
+   "grassB": {
+    "uv": [
+     0.2509765625,
+     0.00048828125,
+     0.248046875,
+     0.12353515625
+    ],
+    "size": [
+     1.346,
+     0.673
+    ]
+   },
+   "grassC": {
+    "uv": [
+     0.5009765625,
+     0.00048828125,
+     0.248046875,
+     0.12353515625
+    ],
+    "size": [
+     1.346,
+     0.673
+    ]
+   }
+  }
+ },
+ "person": {
+  "names": [
+   "pelvis",
+   "spine_01",
+   "spine_02",
+   "spine_03",
+   "neck_01",
+   "head",
+   "clavicle_l",
+   "upperarm_l",
+   "lowerarm_l",
+   "hand_l",
+   "thigh_l",
+   "calf_l",
+   "foot_l",
+   "ball_l",
+   "clavicle_r",
+   "upperarm_r",
+   "lowerarm_r",
+   "hand_r",
+   "thigh_r",
+   "calf_r",
+   "foot_r",
+   "ball_r"
+  ],
+  "parent": [
+   -1,
+   0,
+   1,
+   2,
+   3,
+   4,
+   3,
+   6,
+   7,
+   8,
+   0,
+   10,
+   11,
+   12,
+   3,
+   14,
+   15,
+   16,
+   0,
+   18,
+   19,
+   20
+  ],
+  "heads": [
+   [
+    -5.421010862427522e-20,
+    0.9666403528341714,
+    0.006950284017779
+   ],
+   [
+    0.0,
+    1.0570712704432736,
+    -0.026076435963000466
+   ],
+   [
+    0.0,
+    1.1297454994765834,
+    -0.01634088997957818
+   ],
+   [
+    0.0,
+    1.1928901168677386,
+    -0.02489746185924388
+   ],
+   [
+    0.0,
+    1.549089598599647,
+    0.015475965746254573
+   ],
+   [
+    0.0,
+    1.648370544524721,
+    0.04839457019786859
+   ],
+   [
+    0.02377769387860171,
+    1.4716557121037908,
+    0.027543718144531593
+   ],
+   [
+    0.19375847334008345,
+    1.441133668548678,
+    0.022052993770486175
+   ],
+   [
+    0.3658281992757977,
+    1.2438369858076916,
+    0.01979672564397385
+   ],
+   [
+    0.5027346364400818,
+    1.1136349985412983,
+    0.2129669990218119
+   ],
+   [
+    0.11302191484614992,
+    0.9610080486005046,
+    -0.003943642635273122
+   ],
+   [
+    0.1570532511884128,
+    0.5222675087093065,
+    0.03166240496988211
+   ],
+   [
+    0.2021837620771911,
+    0.07447358034013485,
+    0.019476240325376266
+   ],
+   [
+    0.2050565461378731,
+    0.008572016955260702,
+    0.15107343275385704
+   ],
+   [
+    -0.02377769387860171,
+    1.4716557121037908,
+    0.027543718144531593
+   ],
+   [
+    -0.19375847334008345,
+    1.441133668548678,
+    0.022052993770486175
+   ],
+   [
+    -0.3658281992757977,
+    1.2438369858076916,
+    0.01979672564397385
+   ],
+   [
+    -0.5027346364400818,
+    1.1136349985412983,
+    0.2129669990218119
+   ],
+   [
+    -0.11302191484614992,
+    0.9610080486005046,
+    -0.003943642635273122
+   ],
+   [
+    -0.1570532511884128,
+    0.5222675087093065,
+    0.03166240496988211
+   ],
+   [
+    -0.2021837620771911,
+    0.07447358034013485,
+    0.019476240325376266
+   ],
+   [
+    -0.2050565461378731,
+    0.008572016955260702,
+    0.15107343275385704
+   ]
+  ],
+  "tips": {
+   "pelvis": [
+    0.0,
+    1.0570712704432736,
+    -0.026076435963000466
+   ],
+   "spine_01": [
+    0.0,
+    1.1297454994765834,
+    -0.01634088997957818
+   ],
+   "spine_02": [
+    0.0,
+    1.1928901168677386,
+    -0.02489746185924388
+   ],
+   "spine_03": [
+    0.0,
+    1.3344596797720996,
+    -0.04767380000343226
+   ],
+   "neck_01": [
+    0.0,
+    1.648370544524721,
+    0.04839457019786859
+   ],
+   "head": [
+    0.0,
+    1.8068009816203603,
+    0.04787458598616809
+   ],
+   "clavicle_l": [
+    0.19375847334008345,
+    1.441133668548678,
+    0.022052993770486175
+   ],
+   "upperarm_l": [
+    0.3658281992757977,
+    1.2438369858076916,
+    0.01979672564397385
+   ],
+   "lowerarm_l": [
+    0.5027346364400818,
+    1.1136349985412983,
+    0.2129669990218119
+   ],
+   "hand_l": [
+    0.5159324535360644,
+    1.0974241046146456,
+    0.24404249111908158
+   ],
+   "thigh_l": [
+    0.1570532511884128,
+    0.5222675087093065,
+    0.03166240496988211
+   ],
+   "calf_l": [
+    0.2021837620771911,
+    0.07447358034013485,
+    0.019476240325376266
+   ],
+   "foot_l": [
+    0.2050565461378731,
+    0.008572016955260702,
+    0.15107343275385704
+   ],
+   "ball_l": [
+    0.2007190540749258,
+    0.014732027938425516,
+    0.2253590980075853
+   ],
+   "clavicle_r": [
+    -0.19375847334008345,
+    1.441133668548678,
+    0.022052993770486175
+   ],
+   "upperarm_r": [
+    -0.3658281992757977,
+    1.2438369858076916,
+    0.01979672564397385
+   ],
+   "lowerarm_r": [
+    -0.5027346364400818,
+    1.1136349985412983,
+    0.2129669990218119
+   ],
+   "hand_r": [
+    -0.5159324535360644,
+    1.0974241046146456,
+    0.24404249111908158
+   ],
+   "thigh_r": [
+    -0.1570532511884128,
+    0.5222675087093065,
+    0.03166240496988211
+   ],
+   "calf_r": [
+    -0.2021837620771911,
+    0.07447358034013485,
+    0.019476240325376266
+   ],
+   "foot_r": [
+    -0.2050565461378731,
+    0.008572016955260702,
+    0.15107343275385704
+   ],
+   "ball_r": [
+    -0.2007190540749258,
+    0.014732027938425516,
+    0.2253590980075853
+   ]
+  },
+  "parts": [
+   {
+    "name": "skin",
+    "v0": 0,
+    "vn": 5301,
+    "i0": 0,
+    "in": 31374
+   },
+   {
+    "name": "gloves",
+    "v0": 5301,
+    "vn": 3246,
+    "i0": 31374,
+    "in": 19308
+   },
+   {
+    "name": "shirt",
+    "v0": 8547,
+    "vn": 4554,
+    "i0": 50682,
+    "in": 26736
+   },
+   {
+    "name": "jeans",
+    "v0": 13101,
+    "vn": 4309,
+    "i0": 77418,
+    "in": 25344
+   },
+   {
+    "name": "shoes",
+    "v0": 17410,
+    "vn": 480,
+    "i0": 102762,
+    "in": 2640
+   },
+   {
+    "name": "soles",
+    "v0": 17890,
+    "vn": 480,
+    "i0": 105402,
+    "in": 2640
+   },
+   {
+    "name": "helmet",
+    "v0": 18370,
+    "vn": 1008,
+    "i0": 108042,
+    "in": 5760
+   }
+  ],
+  "geo": "person",
+  "source": "MakeHuman base body and rig (CC0), reshaped and dressed by script"
+ }
+}
