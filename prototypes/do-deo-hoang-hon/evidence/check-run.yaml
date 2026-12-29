@@ -1,0 +1,107 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-29 14:32:46"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/re-van-trai.jpg"
+    item: "Look: chân thực, nắng chiều ngược sáng, nhựa đường loáng nắng, cỏ khô vàng, vách đá sa thạch, biển xanh, sương ấm phía xa; nhòe tốc độ ở rìa màn hình."
+  - id: L2
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "References: video người chơi gửi (không khí, góc máy, ánh sáng). Tên, nhân vật, áo, tuyến đường và giao diện làm riêng."
+  - id: L3
+    result: pass
+    evidence: "evidence/lach-xe.jpg"
+    item: "View: 3D · Camera: thấp, sau lưng, bám trễ nhẹ, mở rộng khi nhanh."
+  - id: F1
+    result: pass
+    evidence: "world.js:28"
+    item: "Một con đèo ven biển dài khoảng 1,5 phút, có cua rộng và cua gắt"
+  - id: F2
+    result: pass
+    evidence: "evidence/re-van-phai.jpg"
+    item: "Nhân vật chuyển tư thế mượt: đứng, cúi, nghiêng, rê ván chạm tay, ngã, ăn mừng"
+  - id: F3
+    result: pass
+    evidence: "evidence/lach-xe.jpg"
+    item: "Đối thủ chạy cùng đường"
+  - id: F4
+    result: pass
+    evidence: "evidence/lach-xe.jpg"
+    item: "Xe ngược chiều, điểm lách xe sát"
+  - id: F5
+    result: pass
+    evidence: "evidence/re-van-trai.jpg"
+    item: "Điểm rê ván, thời gian, tốc độ, bản đồ khúc cua sắp tới"
+  - id: F6
+    result: pass
+    evidence: "evidence/re-van-trai.jpg"
+    item: "Điều khiển cảm ứng và bàn phím"
+  - id: F7
+    result: pass
+    evidence: "game.js:210"
+    item: "Tự lưu kỷ lục, xuất và nhập tiến trình, mức đồ họa, âm thanh"
+  - id: M1
+    result: pass
+    evidence: "evidence/man-hinh-chinh.jpg"
+    item: "Người chơi thấy con đèo dốc xuống biển, bấm là lao đi."
+  - id: M2
+    result: pass
+    evidence: "world.js:28"
+    item: "Đoạn đầu thẳng để thử cúi người tăng tốc."
+  - id: M3
+    result: pass
+    evidence: "world.js:28"
+    item: "Khúc cua đầu rộng để thử nghiêng."
+  - id: M4
+    result: pass
+    evidence: "evidence/re-van-phai.jpg"
+    item: "Khúc cua gắt đầu tiên có biển mũi tên: giữ TRƯỢT, tay chạm đường, điểm nhảy lên."
+  - id: C1
+    result: pass
+    evidence: "evidence/nga.jpg"
+    item: "*(provisional)* Cua gắt đầu tiên trong khoảng 20 giây; vào quá nhanh mà không rê ván sẽ văng khỏi đường."
+  - id: C2
+    result: pass
+    evidence: "game.js:101"
+    item: "Sau đó thêm xe ngược chiều và cua liên tiếp."
+  - id: C3
+    result: pass
+    evidence: "game.js:110"
+    item: "Ngã mất vài giây rồi đi tiếp, không phải chơi lại từ đầu."
+measures:
+  - id: step-time
+    value: 2.600
+    unit: ms
+    by: browser
+    detail: "mean 0.050 ms, slowest 2.600 ms, 346 steps"

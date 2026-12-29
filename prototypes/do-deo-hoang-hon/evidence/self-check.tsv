@@ -1,0 +1,37 @@
+time	2026-12-29 14:32:46
+keep	lines	0	pinned	0
+checklist	L1	unlisted	-	Look: chân thực, nắng chiều ngược sáng, nhựa đường loáng nắng, cỏ khô vàng, vách đá sa thạch, biển xanh, sương ấm phía xa; nhòe tốc độ ở rìa màn hình.	
+checklist	L2	unlisted	-	References: video người chơi gửi (không khí, góc máy, ánh sáng). Tên, nhân vật, áo, tuyến đường và giao diện làm riêng.	
+checklist	L3	unlisted	-	View: 3D · Camera: thấp, sau lưng, bám trễ nhẹ, mở rộng khi nhanh.	
+checklist	F1	unlisted	-	Một con đèo ven biển dài khoảng 1,5 phút, có cua rộng và cua gắt	
+checklist	F2	unlisted	-	Nhân vật chuyển tư thế mượt: đứng, cúi, nghiêng, rê ván chạm tay, ngã, ăn mừng	
+checklist	F3	unlisted	-	Đối thủ chạy cùng đường	
+checklist	F4	unlisted	-	Xe ngược chiều, điểm lách xe sát	
+checklist	F5	unlisted	-	Điểm rê ván, thời gian, tốc độ, bản đồ khúc cua sắp tới	
+checklist	F6	unlisted	-	Điều khiển cảm ứng và bàn phím	
+checklist	F7	unlisted	-	Tự lưu kỷ lục, xuất và nhập tiến trình, mức đồ họa, âm thanh	
+checklist	M1	unlisted	-	Người chơi thấy con đèo dốc xuống biển, bấm là lao đi.	
+checklist	M2	unlisted	-	Đoạn đầu thẳng để thử cúi người tăng tốc.	
+checklist	M3	unlisted	-	Khúc cua đầu rộng để thử nghiêng.	
+checklist	M4	unlisted	-	Khúc cua gắt đầu tiên có biển mũi tên: giữ TRƯỢT, tay chạm đường, điểm nhảy lên.	
+checklist	C1	unlisted	-	*(provisional)* Cua gắt đầu tiên trong khoảng 20 giây; vào quá nhanh mà không rê ván sẽ văng khỏi đường.	
+checklist	C2	unlisted	-	Sau đó thêm xe ngược chiều và cua liên tiếp.	
+checklist	C3	unlisted	-	Ngã mất vài giây rồi đi tiếp, không phải chơi lại từ đầu.	
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+console	play	820	[.WebGL-0x2bac0259a400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	play
+measure	step-time	play	0.050	2.600	346
+lane	play	stop	5.8	5246
+console	play	0	[.WebGL-0x2bac0259a400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x2bac0259a400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	24,8,110,93	15.0	16.55	inside	58
+text	play	html	116,57,165,81	15.0	16.55	inside	km/h
+text	play	html	24,93,201,117	15.0	16.55	inside	đối thủ trước 32 m
+text	play	html	610,11,670,57	15.0	16.55	inside	5,7
+text	play	html	1207,13,1256,59	15.0	16.55	inside	73
+screen	play	drawn
+shot	play	prototypes/do-deo-hoang-hon/evidence/play.png
+responds	changed	4

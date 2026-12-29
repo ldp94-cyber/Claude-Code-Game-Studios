@@ -1,0 +1,17 @@
+L1	pass	evidence/re-van-trai.jpg	Nắng ngược, đường loáng, cỏ khô, biển, vách đá, nhòe ở rìa
+L2	pass	evidence/figures.png	Tên, áo in đường đèo, mũ, tuyến đường và giao diện riêng
+L3	pass	evidence/lach-xe.jpg	Máy quay thấp sau lưng, góc mở rộng khi nhanh
+F1	pass	world.js:28	Đèo 2.368 m, 8 cua gắt; một lượt chạy sạch khoảng 82 giây
+F2	pass	evidence/re-van-phai.jpg	Đủ các tư thế; ngã ở nga.jpg, ăn mừng ở ve-dich.jpg
+F3	pass	evidence/lach-xe.jpg	Đối thủ chạy phía trước
+F4	pass	evidence/lach-xe.jpg	Xe ngược chiều; điểm ở game.js:140
+F5	pass	evidence/re-van-trai.jpg	Điểm, giờ, tốc độ, bản đồ cua
+F6	pass	evidence/re-van-trai.jpg	Nút cảm ứng; bàn phím chạy trong lần kiểm tra
+F7	pass	game.js:210	Lưu, tải lại, xuất, nhập đã thử; âm thanh đo có tín hiệu, chưa ai nghe
+M1	pass	evidence/man-hinh-chinh.jpg	Bấm Lao dốc là chạy
+M2	pass	world.js:28	Cua gắt đầu tiên ở mét 532
+M3	pass	world.js:28	Cua rộng đứng trước cua gắt
+M4	pass	evidence/re-van-phai.jpg	Biển mũi tên, tay chạm đường, điểm tăng
+C1	pass	evidence/nga.jpg	Tới cua gắt đầu sau khoảng 18 giây; văng ra thì ngã
+C2	pass	game.js:101	Xe từ mét 330, ba cua liền nhau ở mét 1412-1591
+C3	pass	game.js:110	Ngã 1,9 giây rồi chạy tiếp tại chỗ
